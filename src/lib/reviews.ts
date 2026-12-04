@@ -1,4 +1,5 @@
 import { getLocalDb, type LocalEvent } from "@/lib/db";
+import { replaySchedule } from "./scheduler";
 import {
   replayReviewState,
   type Rating,
@@ -39,6 +40,7 @@ export async function getReviewProgress(profileId: string) {
     .map(toReviewEvent)
     .filter((event): event is ReviewRatedEvent => event !== null);
   const reviews = replayReviewState(reviewEvents);
+  const cards = replaySchedule(reviewEvents);
   const completedSentenceIds = new Set(
     reviews.map((review) => review.sentenceId),
   );
@@ -70,6 +72,7 @@ export async function getReviewProgress(profileId: string) {
 
   return {
     reviews,
+    cards,
     completedSentenceIds: [...completedSentenceIds].sort(),
     completedCount: completedSentenceIds.size,
     reviewCount: reviews.reduce((sum, review) => sum + review.reviewCount, 0),

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SpeechSession } from "@/components/speech-session";
+import { ReflexSession } from "@/components/reflex-session";
 import type { Sentence } from "@/lib/content";
 import { getLocalSentences } from "@/lib/db";
 
@@ -23,5 +23,5 @@ export function LocalSpeechSession() {
 
   if (result?.id !== sentenceId) return <p>Đang mở bài học…</p>;
   if (!result.sentence) return <Link href="/reflex">Về bài học</Link>;
-  return <SpeechSession key={sentenceId} sentence={result.sentence} />;
+  return <ReflexSession key={sentenceId} sentence={result.sentence} />;
 }

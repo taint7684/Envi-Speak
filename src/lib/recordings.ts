@@ -5,6 +5,7 @@ export async function saveRecording(
   sentenceId: string,
   blob: Blob,
   onsetLatencyMs: number | null,
+  details?: { module: string; duration: number; completeSentence?: boolean },
 ) {
   if (!profileId.trim() || !sentenceId.trim()) {
     throw new Error("A profile and sentence are required to save a recording.");
@@ -42,12 +43,13 @@ export async function saveRecording(
         profileId,
         device_id: deviceId,
         ts: createdAt,
-        type: "sentence_completed",
+        type: details?.completeSentence === false ? "practice_recorded" : "sentence_completed",
         payload: {
           v: 1,
           sentence_id: sentenceId,
           recording_id: id,
           onset_latency_ms: onsetLatencyMs,
+          ...(details ? { module: details.module, speech_seconds: details.duration } : {}),
         },
       });
       await db.outbox.add({

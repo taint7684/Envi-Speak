@@ -21,6 +21,7 @@ export type SpeechStatus =
   | "error";
 
 export function useSpeechMetrics() {
+  const [speechSeconds, setSpeechSeconds] = useState(0);
   const [status, setStatus] = useState<SpeechStatus>("idle");
   const [error, setError] = useState<SpeechError>(null);
   const [onsetLatencyMs, setOnsetLatencyMs] = useState<number | null>(null);
@@ -151,7 +152,11 @@ export function useSpeechMetrics() {
           setStatus("error");
           releaseMedia();
         };
+        let voicedMs = 0;
+        let lastFrame = performance.now();
+        let voicedThreshold = 0.018;
         recorder.onstop = () => {
+          setSpeechSeconds(voicedMs / 1000);
           const blob = new Blob(chunksRef.current, {
             type: recorder.mimeType || "audio/webm",
           });
@@ -203,6 +208,10 @@ export function useSpeechMetrics() {
           }
 
           const now = performance.now();
+          if (cueEndAtRef.current !== null && rms >= voicedThreshold) {
+            voicedMs += Math.min(50, now - lastFrame);
+          }
+          lastFrame = now;
           if (now - lastLevelUpdateRef.current >= 80) {
             setSpeakingLevel(Math.min(1, rms * 8));
             lastLevelUpdateRef.current = now;
@@ -219,7 +228,8 @@ export function useSpeechMetrics() {
           const averageNoise =
             noiseSamples.reduce((sum, sample) => sum + sample, 0) /
             Math.max(1, noiseSamples.length);
-          detectorRef.current.setThreshold(Math.max(0.018, averageNoise * 3));
+          voicedThreshold = Math.max(0.018, averageNoise * 3);
+          detectorRef.current.setThreshold(voicedThreshold);
 
           const utterance = new SpeechSynthesisUtterance(cueText);
           utterance.lang = "en-US";
@@ -292,6 +302,7 @@ export function useSpeechMetrics() {
 
   return {
     status,
+    speechSeconds,
     error,
     onsetLatencyMs,
     heardSpeech,

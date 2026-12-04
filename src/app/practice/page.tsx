@@ -8,6 +8,7 @@ export default function PracticePage() {
       </section>
 
       <section className="mode-grid">
+        <article className="mode-card"><h2>Luyện nói ngắn</h2><Link className="button button-outline" href="/drill">Voice Diary và Sentence Builder</Link></article>
         <article className="mode-card">
           <h2>Luyện thường</h2>
           <p>Cứ nói theo cách của bạn.</p>

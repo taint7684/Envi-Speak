@@ -4,6 +4,20 @@ import { useEffect, useState } from "react";
 import { SentenceCard } from "@/components/sentence-card";
 import type { Sentence } from "@/lib/content";
 import { getLocalSentences, importSentenceFiles } from "@/lib/db";
+import { getActiveProfileId } from "@/lib/profile";
+import { getReviewProgress } from "@/lib/reviews";
+
+async function loadQueue() {
+  const [rows, progress] = await Promise.all([
+    getLocalSentences(), getActiveProfileId().then(getReviewProgress),
+  ]);
+  const now = Date.now();
+  const priority = (id: string) => {
+    const card = progress.cards.get(id);
+    return !card ? 1 : card.due.getTime() <= now ? 0 : 2;
+  };
+  return rows.sort((left, right) => priority(left.id) - priority(right.id));
+}
 
 export default function ReflexPage() {
   const [sentences, setSentences] = useState<Sentence[]>([]);
@@ -13,7 +27,7 @@ export default function ReflexPage() {
 
   useEffect(() => {
     let active = true;
-    void getLocalSentences().then((rows) => {
+    void loadQueue().then((rows) => {
       if (active) setSentences(rows);
     }).catch(() => {
       if (active) setNotice("Bạn có thể mở lại bài để thử tiếp.");
@@ -26,7 +40,7 @@ export default function ReflexPage() {
     setBusy(true);
     try {
       const count = await importSentenceFiles(files);
-      setSentences(await getLocalSentences());
+      setSentences(await loadQueue());
       setNotice(`Đã lưu ${count} câu trên thiết bị này.`);
     } catch {
       setNotice("Hãy chọn các tệp JSON từ bộ câu đã trích xuất rồi thử lại.");

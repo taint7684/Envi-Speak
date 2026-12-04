@@ -1,0 +1,60 @@
+{
+  "model_policy": "DO NOT auto-discover model in production — only in dev probe script. Runtime must use pinned model from config.",
+  "routing": {
+    "conversation": ["groq", "gemini", "openrouter"],
+    "openrouter_only_after": ["groq", "gemini"],
+    "ollama": "dev_only"
+  },
+  "providers": {
+    "groq": {
+      "role": "primary",
+      "model": "openai/gpt-oss-20b",
+      "probe_verified": true,
+      "quota_measurement": "partial; RPM and TPD were not exposed in the probe",
+      "limits_observed": {
+        "rpm": null,
+        "rpd": 1000,
+        "tpm": 8000,
+        "tpd": null
+      },
+      "latency_ms": {
+        "p50": 426,
+        "p95": 2059,
+        "samples": 5
+      },
+      "probe_result": "OK"
+    },
+    "gemini": {
+      "role": "secondary",
+      "model": "gemini-flash-latest",
+      "probe_verified": false,
+      "quota_unverified": true,
+      "reason": "Probe failed with HTTP 503 overload previously and timed out (aborted) on the latest run. This does not indicate an invalid key. Verify quota in the provider console when P3 enables AI."
+    },
+    "openrouter": {
+      "role": "tertiary",
+      "model": "~recursive/flint-latest:free",
+      "probe_verified": true,
+      "quota_measurement": "partial; only the free daily request limit was exposed",
+      "free_requests_per_day": 50,
+      "requests_used_in_probe": 5,
+      "limits_observed": {
+        "rpm": null,
+        "rpd": 50,
+        "tpm": null,
+        "tpd": null
+      },
+      "latency_ms": {
+        "p50": 741,
+        "p95": 1154,
+        "samples": 5
+      },
+      "probe_result": "OK",
+      "use_only_when": "Groq and Gemini both fail"
+    },
+    "ollama": {
+      "role": "dev_only",
+      "enabled_in_production": false
+    }
+  }
+}

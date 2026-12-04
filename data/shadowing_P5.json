@@ -1,0 +1,158 @@
+[
+  {
+    "id": "morning",
+    "title": "A quiet morning",
+    "topic": 1,
+    "lines": [
+      "I get up before the rest of my family.",
+      "First, I open the window.",
+      "Then I make a cup of tea.",
+      "I write down one thing I want to do.",
+      "After breakfast, I walk to the bus stop.",
+      "A quiet start helps me feel ready."
+    ]
+  },
+  {
+    "id": "family",
+    "title": "Sunday dinner",
+    "topic": 2,
+    "lines": [
+      "My sister comes over on Sunday.",
+      "We make dinner together.",
+      "She cuts the vegetables while I cook the rice.",
+      "Our father sets the table.",
+      "We talk about our week over dinner.",
+      "Before she leaves, we choose what to cook next time."
+    ]
+  },
+  {
+    "id": "friends",
+    "title": "Meeting an old friend",
+    "topic": 3,
+    "lines": [
+      "I met an old friend after work.",
+      "We had not seen each other for a long time.",
+      "At first, we talked about our jobs.",
+      "Then she told me about her new home.",
+      "We agreed to meet again next month.",
+      "It was good to spend some time together."
+    ]
+  },
+  {
+    "id": "work",
+    "title": "A short work update",
+    "topic": 4,
+    "lines": [
+      "Our team meets every morning.",
+      "Today I gave a short update.",
+      "I finished the first part yesterday.",
+      "I need one answer before I can finish the rest.",
+      "My teammate offered to help.",
+      "We agreed to check in again after lunch."
+    ]
+  },
+  {
+    "id": "hobby",
+    "title": "Learning to play",
+    "topic": 5,
+    "lines": [
+      "I got a guitar last year.",
+      "At first, I could only play one song.",
+      "I practiced for ten minutes after dinner.",
+      "My friend showed me a better way to hold it.",
+      "Now I can play a few songs without looking.",
+      "I still enjoy learning a little every week."
+    ]
+  },
+  {
+    "id": "food",
+    "title": "Making soup",
+    "topic": 6,
+    "lines": [
+      "It was cold, so I decided to make soup.",
+      "I cut a few vegetables into small pieces.",
+      "Then I put them in a pot with water.",
+      "While the soup cooked, I made some bread.",
+      "My neighbor came by just as it was ready.",
+      "We shared the soup and talked for a while."
+    ]
+  },
+  {
+    "id": "home",
+    "title": "A better place to work",
+    "topic": 7,
+    "lines": [
+      "My desk used to face the wall.",
+      "Last weekend I moved it near the window.",
+      "Now there is more light in the room.",
+      "I also put a small plant on the desk.",
+      "The room feels different even though it is the same size.",
+      "I find it easier to work there now."
+    ]
+  },
+  {
+    "id": "relationships",
+    "title": "Helping a neighbor",
+    "topic": 8,
+    "lines": [
+      "My neighbor was carrying a large box.",
+      "I asked if she wanted some help.",
+      "We carried it upstairs together.",
+      "She told me she had just moved in.",
+      "I showed her where to put the empty box.",
+      "We said we would have tea another day."
+    ]
+  },
+  {
+    "id": "health",
+    "title": "A walk after work",
+    "topic": 9,
+    "lines": [
+      "I had a long day at work.",
+      "After dinner, I went for a short walk.",
+      "I left my phone at home.",
+      "The park was quiet, and the air felt cool.",
+      "I stayed out for about twenty minutes.",
+      "By the time I got home, I felt better."
+    ]
+  },
+  {
+    "id": "travel",
+    "title": "A change of plans",
+    "topic": 10,
+    "lines": [
+      "We reached the station early.",
+      "Then we learned that our train was late.",
+      "We asked someone when the next train would leave.",
+      "There was time to get something to eat.",
+      "We sat near the station and watched people go by.",
+      "In the end, we arrived just before dinner."
+    ]
+  },
+  {
+    "id": "shopping",
+    "title": "At the market",
+    "topic": 11,
+    "lines": [
+      "I went to the market to buy some fruit.",
+      "One seller offered me a large bag of apples.",
+      "I only needed a few, so I asked for a smaller bag.",
+      "She asked how many people I was buying for.",
+      "We found an amount that worked for me.",
+      "On the way home, I gave one apple to a friend."
+    ]
+  },
+  {
+    "id": "plans",
+    "title": "One small goal",
+    "topic": 13,
+    "lines": [
+      "I want to speak more English this year.",
+      "I used to wait until I had a free evening.",
+      "Now I set aside five minutes each morning.",
+      "I talk about one thing I did the day before.",
+      "At the end of the week, I listen to one recording.",
+      "It is a small habit, but it helps me keep going."
+    ]
+  }
+]

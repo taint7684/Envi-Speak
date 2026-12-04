@@ -22,6 +22,9 @@ export type SpeechStatus =
 
 export function useSpeechMetrics() {
   const [speechSeconds, setSpeechSeconds] = useState(0);
+  const [longestSpeechSeconds, setLongestSpeechSeconds] = useState(0);
+  const [cueReady, setCueReady] = useState(false);
+  const [longPause, setLongPause] = useState(false);
   const [status, setStatus] = useState<SpeechStatus>("idle");
   const [error, setError] = useState<SpeechError>(null);
   const [onsetLatencyMs, setOnsetLatencyMs] = useState<number | null>(null);
@@ -83,6 +86,8 @@ export function useSpeechMetrics() {
       setStatus("requesting");
       setError(null);
       setOnsetLatencyMs(null);
+      setCueReady(false);
+      setLongPause(false);
       setHeardSpeech(false);
       setSpeakingLevel(0);
       setRecordingBlob(null);
@@ -97,8 +102,7 @@ export function useSpeechMetrics() {
       if (
         !navigator.mediaDevices?.getUserMedia ||
         typeof window.MediaRecorder === "undefined" ||
-        typeof window.AudioContext === "undefined" ||
-        !window.speechSynthesis
+        typeof window.AudioContext === "undefined"
       ) {
         setError("unsupported");
         setStatus("error");
@@ -153,10 +157,15 @@ export function useSpeechMetrics() {
           releaseMedia();
         };
         let voicedMs = 0;
+        let longestVoicedMs = 0;
+        let segmentVoicedMs = 0;
+        let lastVoiceAt = 0;
+        let cueWasSpoken = false;
         let lastFrame = performance.now();
         let voicedThreshold = 0.018;
         recorder.onstop = () => {
           setSpeechSeconds(voicedMs / 1000);
+          setLongestSpeechSeconds(longestVoicedMs / 1000);
           const blob = new Blob(chunksRef.current, {
             type: recorder.mimeType || "audio/webm",
           });
@@ -201,7 +210,7 @@ export function useSpeechMetrics() {
             const latency = detectorRef.current.observe(rms, performance.now());
             if (latency !== null) {
               speakingDetectedRef.current = true;
-              setOnsetLatencyMs(latency);
+              if (cueWasSpoken) setOnsetLatencyMs(latency);
               setHeardSpeech(true);
               if ("vibrate" in navigator) navigator.vibrate(12);
             }
@@ -209,11 +218,18 @@ export function useSpeechMetrics() {
 
           const now = performance.now();
           if (cueEndAtRef.current !== null && rms >= voicedThreshold) {
-            voicedMs += Math.min(50, now - lastFrame);
+            const frameMs = Math.min(50, now - lastFrame);
+            if (now - lastVoiceAt > 3000) segmentVoicedMs = 0;
+            segmentVoicedMs += frameMs;
+            longestVoicedMs = Math.max(longestVoicedMs, segmentVoicedMs);
+            lastVoiceAt = now;
+            voicedMs += frameMs;
           }
           lastFrame = now;
           if (now - lastLevelUpdateRef.current >= 80) {
             setSpeakingLevel(Math.min(1, rms * 8));
+            const startOfPause = lastVoiceAt || cueEndAtRef.current;
+            setLongPause(startOfPause !== null && now - startOfPause >= 3000);
             lastLevelUpdateRef.current = now;
           }
           animationRef.current = requestAnimationFrame(measure);
@@ -231,20 +247,21 @@ export function useSpeechMetrics() {
           voicedThreshold = Math.max(0.018, averageNoise * 3);
           detectorRef.current.setThreshold(voicedThreshold);
 
-          const utterance = new SpeechSynthesisUtterance(cueText);
-          utterance.lang = "en-US";
-          utterance.onend = () => {
+          const beginTurn = (hadAudio: boolean) => {
+            if (recorder.state !== "recording") return;
+            cueWasSpoken = hadAudio;
             cueEndAtRef.current = performance.now();
             detectorRef.current.markCueEnd(cueEndAtRef.current);
+            setCueReady(true);
           };
-          utterance.onerror = () => {
-            interruptedRef.current = true;
-            setError("cue");
-            stop();
-          };
+          cueTimerRef.current = null;
+          if (!window.speechSynthesis) { beginTurn(false); return; }
+          const utterance = new SpeechSynthesisUtterance(cueText);
+          utterance.lang = "en-US";
+          utterance.onend = () => beginTurn(true);
+          utterance.onerror = () => beginTurn(false);
           window.speechSynthesis.cancel();
           window.speechSynthesis.speak(utterance);
-          cueTimerRef.current = null;
         }, 350);
       } catch (caught) {
         releaseMedia();
@@ -303,6 +320,9 @@ export function useSpeechMetrics() {
   return {
     status,
     speechSeconds,
+    longestSpeechSeconds,
+    cueReady,
+    longPause,
     error,
     onsetLatencyMs,
     heardSpeech,

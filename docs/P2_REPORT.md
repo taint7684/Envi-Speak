@@ -12,4 +12,6 @@ Từ **Luyện → Reflex**, mở một câu đã nhập. Vòng học gồm nghe
 
 Pin `ts-fsrs` phiên bản 5.2.3 cho môi trường Node 22. Lịch được dựng lại từ event theo thứ tự ổn định. Các bài nói lưu bản ghi địa phương và thời lượng nói ước tính từ RMS. Câu gốc trong catalog được giữ để luyện.
 
+Hồi quy ở P6 đã chạy trọn sáu bước với mic và TTS giả lập trong Playwright. Câu đã nhập nhận được lịch ôn và số request API hội thoại bằng 0.
+
 Push failed do auth. Commit được giữ local.

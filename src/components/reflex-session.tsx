@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "./practice-recorder";
 import type { Sentence } from "@/lib/content";
-import { appendReviewEvent } from "@/lib/db";
+import { appendEvent, appendReviewEvent } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import type { Rating } from "@/lib/replay";
@@ -52,7 +52,7 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
 
   async function record(turn: CapturedTurn) {
     await saveRecording(await getActiveProfileId(), sentence.id, turn.blob, turn.onset, {
-      module: "reflex", duration: turn.duration, completeSentence: false,
+      module: "reflex", duration: turn.duration, longest: turn.longest, layer: sentence.layer, completeSentence: false,
     });
     if (step === 2) setLatency(turn.onset);
     setReady(true);
@@ -83,7 +83,10 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
       {step === 1 && imitation === 0 && <p lang="en">{sentence.en}</p>}
       {step >= 1 && step <= 4 && <PracticeRecorder key={`${step}:${imitation}`} cue={cues[step]} onSave={record} />}
       {step === 2 && sentence.vi_hint && ready && <>
-        <button type="button" className="button button-outline" onClick={() => { setUsedHint(true); setHint(!hint); }}>
+        <button type="button" className="button button-outline" onClick={() => {
+          if (!usedHint) void getActiveProfileId().then((id) => appendEvent(id, "lifeline_used", { v: 1, sentence_id: sentence.id })).catch(() => {});
+          setUsedHint(true); setHint(!hint);
+        }}>
           Xem gợi ý tiếng Việt
         </button>
         {hint && <p>{sentence.vi_hint}</p>}

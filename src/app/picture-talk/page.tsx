@@ -76,7 +76,7 @@ export default function PictureTalkPage() {
       </div>}
     </>}
     {(!drill || round < 3) && <PracticeRecorder key={`${set.id}:${level}:${drill}:${long}:${round}`}
-      cue={cue} onSave={record} maxSeconds={drill ? durations[round] : undefined} />}
+      cue={cue} onSave={record} pauseHints maxSeconds={drill ? durations[round] : undefined} />}
     {drill && results.length > 0 && <section className="sentence-card">
       <h2>Nhịp nói qua từng lượt</h2>
       {results.map((result, i) => {

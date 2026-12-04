@@ -1,4 +1,4 @@
-const CACHE_NAME = "envi-speak-shell-v5";
+const CACHE_NAME = "envi-speak-shell-v6";
 const SPEECH_ROUTES = Array.from(
   { length: 20 },
   (_, index) => `/speak/MOCK-S-${String(index + 1).padStart(4, "0")}`,
@@ -11,6 +11,7 @@ const APP_ROUTES = [
   "/conversation",
   "/picture-talk",
   "/shadowing",
+  "/milestones",
   "/progress",
   "/settings",
   "/onboarding",
@@ -79,6 +80,23 @@ self.addEventListener("activate", (event) => {
       )
       .then(() => self.clients.claim()),
   );
+});
+
+self.addEventListener("push", (event) => {
+  let kind;
+  try { kind = event.data?.json()?.kind; } catch { return; }
+  if (kind === "daily-practice") {
+    event.waitUntil(self.registration.showNotification("EnVi Speak", {
+      body: "30 giây voice note thôi",
+      tag: "daily-practice",
+      data: "/drill",
+    }));
+  }
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  if (event.notification.data === "/drill") event.waitUntil(self.clients.openWindow("/drill"));
 });
 
 self.addEventListener("fetch", (event) => {

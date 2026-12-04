@@ -14,3 +14,5 @@ AI bật gửi lượt ghi tới Groq Whisper sau khi lưu cục bộ. Router l�
 Để bật AI, cấu hình Supabase, đăng nhập bằng tài khoản học, lấy UUID tài khoản từ Supabase Auth và đặt `ENVI_AI_USER_ID` trên server. Thêm key provider đã được xác minh vào biến môi trường server. Dùng `AI_FORCE_FAIL=1` để xác minh đường quay lại Luyện thường.
 
 Push failed do auth ở P2. Commit P3 được giữ local theo chỉ đạo.
+
+Hồi quy ở P6 ghi và lưu một lượt với mic giả lập khi AI tắt. Playwright ghi nhận 0 request tới API hội thoại.

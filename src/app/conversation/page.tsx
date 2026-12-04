@@ -6,6 +6,7 @@ import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { ConversationMode } from "@/lib/ai-router";
+import { appendEvent } from "@/lib/db";
 
 const scenarios = {
   free: {
@@ -96,8 +97,9 @@ export default function ConversationPage() {
     const controller = new AbortController();
     active.current?.abort();
     active.current = controller;
-    await saveRecording(await getActiveProfileId(), `conversation-${mode}`, capture.blob, capture.onset, {
-      module: "conversation", duration: capture.duration, completeSentence: false,
+    const profileId = await getActiveProfileId();
+    const recordingId = await saveRecording(profileId, `conversation-${mode}`, capture.blob, capture.onset, {
+      module: `conversation-${mode}`, duration: capture.duration, longest: capture.longest, completeSentence: false,
     });
     setLearnerSeconds((seconds) => seconds + capture.duration);
     if (!useAi || !enabledRef.current || controller.signal.aborted) return;
@@ -108,6 +110,13 @@ export default function ConversationPage() {
       audio.append("enabled", "true");
       audio.append("audio", capture.blob, capture.blob.type.includes("mp4") ? "turn.mp4" : "turn.webm");
       const transcript = await ask(audio, controller.signal);
+      void appendEvent(profileId, "speech_analysis", {
+        v: 1, recording_id: recordingId,
+        word_count: transcript.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)?.length ?? 0,
+        vi_segments: transcript.split(/[.!?]+/).filter((part) =>
+          /[ăâđêôơưàáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữự]/iu.test(part),
+        ).length,
+      }).catch(() => {});
       const userMessage: Message = { role: "user", content: transcript };
       const messages = [...context.current, userMessage].slice(-12);
       const text = await ask({ enabled: true, mode, messages }, controller.signal);

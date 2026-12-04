@@ -4,14 +4,16 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Mic, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getDayPlan, type DayPlan } from "@/lib/curriculum";
-import { getLocalSentences } from "@/lib/db";
+import { getLocalDb, getLocalSentences } from "@/lib/db";
 import { getActiveProfileId, getLearnerProfile } from "@/lib/profile";
 import { getReviewProgress } from "@/lib/reviews";
+import { northStar } from "@/lib/north-star";
 
 interface TodayData {
   plan: DayPlan;
   completedCount: number;
   total: number;
+  study: ReturnType<typeof northStar>;
 }
 
 export function TodayDashboard() {
@@ -25,12 +27,13 @@ export function TodayDashboard() {
       const profile = await getLearnerProfile(profileId);
       const progress = await getReviewProgress(profileId);
       const sentences = await getLocalSentences();
+      const study = northStar(await getLocalDb().events.where("profileId").equals(profileId).toArray());
       const plan = getDayPlan(
-        1,
+        study.dayIndex,
         {
           completedSentenceIds: progress.completedSentenceIds,
           knownWords: profile?.knownWords ?? 0,
-          minutesSpoken: 0,
+          minutesSpoken: study.todaySeconds / 60,
         },
         {
           interests: profile?.interests ?? [],
@@ -44,6 +47,7 @@ export function TodayDashboard() {
           plan,
           completedCount: sentences.filter((sentence) => progress.completedSentenceIds.includes(sentence.id)).length,
           total: sentences.length,
+          study,
         });
       }
     };
@@ -72,6 +76,7 @@ export function TodayDashboard() {
         <div className="hero-copy">
           {data?.plan.contentLabel && <span className="hero-kicker">{data.plan.contentLabel}</span>}
           <h2>{data?.plan.topicTitle ?? "Hôm nay"}</h2>
+          {data && <p>Ngày {data.plan.dayIndex} · {Math.round(data.study.todaySeconds / 60)} phút nói hôm nay · {data.study.streak} ngày liên tiếp</p>}
           <p className="english-chunk" lang="en">
             {data?.plan.chunk ?? ""}
           </p>

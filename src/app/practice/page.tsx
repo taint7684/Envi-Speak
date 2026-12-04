@@ -1,59 +1,27 @@
-import { ArrowLeft, AudioLines, Mic, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function PracticePage() {
   return (
     <div className="page-stack">
-      <Link className="back-link" href="/">
-        <ArrowLeft size={16} aria-hidden="true" />
-        Hôm nay
-      </Link>
-
-      <section className="practice-intro">
-        <span className="eyebrow">KHÔNG GIAN LUYỆN NÓI</span>
-        <h1>Mỗi câu nói là một bước tiến.</h1>
-        <p className="lede">
-          Đây là bản xem trước giao diện. Phiên thu âm và bài luyện sẽ được kết
-          nối ở bước tiếp theo.
-        </p>
+      <section className="welcome-row">
+        <h1>Luyện</h1>
       </section>
 
-      <section className="practice-stage">
-        <span className="practice-status">
-          <span className="status-dot status-dot-muted" />
-          Chưa kết nối âm thanh
-        </span>
-        <div className="mic-stage">
-          <div className="mic-halo" />
-          <button
-            className="mic-orb"
-            type="button"
-            disabled
-            aria-label="Micro chưa được kết nối"
-          >
-            <Mic size={39} strokeWidth={1.7} aria-hidden="true" />
+      <section className="mode-grid">
+        <article className="mode-card">
+          <h2>Luyện thường</h2>
+          <p>Cứ nói theo cách của bạn.</p>
+          <Link className="button button-primary" href="/reflex">
+            Bắt đầu
+          </Link>
+        </article>
+        <article className="mode-card mode-card-disabled">
+          <h2>Luyện với AI</h2>
+          <button className="button button-outline" type="button" disabled>
+            Luyện với AI
           </button>
-        </div>
-        <h2>Không gian của bạn đang chờ</h2>
-        <p>
-          Nút micro là bản xem trước — hiện chưa yêu cầu quyền truy cập thiết
-          bị hoặc ghi âm.
-        </p>
-        <span className="button button-disabled">
-          <AudioLines size={17} aria-hidden="true" />
-          Thu âm sẽ có ở bước tiếp theo
-        </span>
+        </article>
       </section>
-
-      <div className="privacy-note">
-        <ShieldCheck size={18} aria-hidden="true" />
-        <p>
-          <strong>Riêng tư ngay từ đầu</strong>
-          <span>
-            Chưa có âm thanh nào được ghi hoặc gửi đi trong bản xem trước này.
-          </span>
-        </p>
-      </div>
     </div>
   );
 }

@@ -1,0 +1,305 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { RmsVoiceDetector } from "@/lib/speech-metrics";
+
+export type SpeechError =
+  | "permission"
+  | "device"
+  | "unsupported"
+  | "interrupted"
+  | "no-speech"
+  | "cue"
+  | null;
+
+export type SpeechStatus =
+  | "idle"
+  | "requesting"
+  | "listening"
+  | "processing"
+  | "recorded"
+  | "error";
+
+export function useSpeechMetrics() {
+  const [status, setStatus] = useState<SpeechStatus>("idle");
+  const [error, setError] = useState<SpeechError>(null);
+  const [onsetLatencyMs, setOnsetLatencyMs] = useState<number | null>(null);
+  const [heardSpeech, setHeardSpeech] = useState(false);
+  const [speakingLevel, setSpeakingLevel] = useState(0);
+  const [recordingBlob, setRecordingBlob] = useState<Blob | null>(null);
+  const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
+
+  const streamRef = useRef<MediaStream | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const contextRef = useRef<AudioContext | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const cueTimerRef = useRef<number | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const cueEndAtRef = useRef<number | null>(null);
+  const detectorRef = useRef(new RmsVoiceDetector());
+  const noiseSamplesRef = useRef<number[]>([]);
+  const speakingDetectedRef = useRef(false);
+  const lastLevelUpdateRef = useRef(0);
+  const stoppingRef = useRef(false);
+  const interruptedRef = useRef(false);
+
+  const releaseMedia = useCallback(() => {
+    if (animationRef.current !== null) {
+      cancelAnimationFrame(animationRef.current);
+      animationRef.current = null;
+    }
+    streamRef.current?.getTracks().forEach((track) => {
+      track.onended = null;
+      track.stop();
+    });
+    streamRef.current = null;
+    analyserRef.current = null;
+    if (contextRef.current && contextRef.current.state !== "closed") {
+      void contextRef.current.close();
+    }
+    contextRef.current = null;
+  }, []);
+
+  const stop = useCallback(() => {
+    const recorder = recorderRef.current;
+    if (!recorder || recorder.state === "inactive") return;
+    stoppingRef.current = true;
+    setStatus("processing");
+    if (cueTimerRef.current !== null) {
+      window.clearTimeout(cueTimerRef.current);
+      cueTimerRef.current = null;
+    }
+    window.speechSynthesis?.cancel();
+    recorder.stop();
+  }, []);
+
+  const start = useCallback(
+    async (cueText: string) => {
+      if (recorderRef.current?.state === "recording") return;
+      if (!cueText.trim()) throw new Error("An English cue is required.");
+
+      setStatus("requesting");
+      setError(null);
+      setOnsetLatencyMs(null);
+      setHeardSpeech(false);
+      setSpeakingLevel(0);
+      setRecordingBlob(null);
+      chunksRef.current = [];
+      cueEndAtRef.current = null;
+      detectorRef.current = new RmsVoiceDetector();
+      noiseSamplesRef.current = [];
+      speakingDetectedRef.current = false;
+      stoppingRef.current = false;
+      interruptedRef.current = false;
+
+      if (
+        !navigator.mediaDevices?.getUserMedia ||
+        typeof window.MediaRecorder === "undefined" ||
+        typeof window.AudioContext === "undefined" ||
+        !window.speechSynthesis
+      ) {
+        setError("unsupported");
+        setStatus("error");
+        return;
+      }
+
+      const context = new AudioContext();
+      contextRef.current = context;
+      try {
+        const resumeAudio = context.resume();
+        const streamRequest = navigator.mediaDevices.getUserMedia({
+          audio: {
+            autoGainControl: true,
+            echoCancellation: true,
+            noiseSuppression: true,
+          },
+        });
+        const [stream] = await Promise.all([streamRequest, resumeAudio]);
+        streamRef.current = stream;
+
+        const audioTrack = stream.getAudioTracks()[0];
+        if (!audioTrack) {
+          releaseMedia();
+          setError("device");
+          setStatus("error");
+          return;
+        }
+
+        const source = context.createMediaStreamSource(stream);
+        const analyser = context.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.15;
+        source.connect(analyser);
+        analyserRef.current = analyser;
+
+        const mimeType = [
+          "audio/mp4",
+          "audio/webm;codecs=opus",
+          "audio/webm",
+        ].find((candidate) => MediaRecorder.isTypeSupported(candidate));
+        const recorder = new MediaRecorder(
+          stream,
+          mimeType ? { mimeType } : undefined,
+        );
+        recorderRef.current = recorder;
+        recorder.ondataavailable = (event) => {
+          if (event.data.size > 0) chunksRef.current.push(event.data);
+        };
+        recorder.onerror = () => {
+          setError("interrupted");
+          setStatus("error");
+          releaseMedia();
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunksRef.current, {
+            type: recorder.mimeType || "audio/webm",
+          });
+          setRecordingBlob(blob);
+          if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+          setRecordingUrl(blob.size > 0 ? URL.createObjectURL(blob) : null);
+          releaseMedia();
+
+          if (interruptedRef.current) {
+            setError("interrupted");
+            setStatus("error");
+          } else if (blob.size === 0 || !speakingDetectedRef.current) {
+            setError("no-speech");
+            setStatus("error");
+          } else {
+            setError(null);
+            setStatus("recorded");
+          }
+          stoppingRef.current = false;
+        };
+
+        audioTrack.onended = () => {
+          if (!stoppingRef.current && recorder.state === "recording") {
+            interruptedRef.current = true;
+            stop();
+          }
+        };
+
+        const samples = new Uint8Array(analyser.fftSize);
+        const measure = () => {
+          analyser.getByteTimeDomainData(samples);
+          let sumSquares = 0;
+          for (const sample of samples) {
+            const centered = (sample - 128) / 128;
+            sumSquares += centered * centered;
+          }
+          const rms = Math.sqrt(sumSquares / samples.length);
+
+          if (cueEndAtRef.current === null) {
+            noiseSamplesRef.current.push(rms);
+          } else if (!speakingDetectedRef.current) {
+            const latency = detectorRef.current.observe(rms, performance.now());
+            if (latency !== null) {
+              speakingDetectedRef.current = true;
+              setOnsetLatencyMs(latency);
+              setHeardSpeech(true);
+              if ("vibrate" in navigator) navigator.vibrate(12);
+            }
+          }
+
+          const now = performance.now();
+          if (now - lastLevelUpdateRef.current >= 80) {
+            setSpeakingLevel(Math.min(1, rms * 8));
+            lastLevelUpdateRef.current = now;
+          }
+          animationRef.current = requestAnimationFrame(measure);
+        };
+
+        recorder.start(250);
+        setStatus("listening");
+        animationRef.current = requestAnimationFrame(measure);
+
+        cueTimerRef.current = window.setTimeout(() => {
+          const noiseSamples = noiseSamplesRef.current;
+          const averageNoise =
+            noiseSamples.reduce((sum, sample) => sum + sample, 0) /
+            Math.max(1, noiseSamples.length);
+          detectorRef.current.setThreshold(Math.max(0.018, averageNoise * 3));
+
+          const utterance = new SpeechSynthesisUtterance(cueText);
+          utterance.lang = "en-US";
+          utterance.onend = () => {
+            cueEndAtRef.current = performance.now();
+            detectorRef.current.markCueEnd(cueEndAtRef.current);
+          };
+          utterance.onerror = () => {
+            interruptedRef.current = true;
+            setError("cue");
+            stop();
+          };
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utterance);
+          cueTimerRef.current = null;
+        }, 350);
+      } catch (caught) {
+        releaseMedia();
+        const name =
+          caught && typeof caught === "object" && "name" in caught
+            ? String(caught.name)
+            : "";
+        setError(
+          name === "NotAllowedError" || name === "SecurityError"
+            ? "permission"
+            : name === "NotFoundError" || name === "DevicesNotFoundError"
+              ? "device"
+              : "interrupted",
+        );
+        setStatus("error");
+      }
+    },
+    [recordingUrl, releaseMedia, stop],
+  );
+
+  const reset = useCallback(() => {
+    if (recorderRef.current?.state === "recording") stop();
+    if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+    recorderRef.current = null;
+    setStatus("idle");
+    setError(null);
+    setOnsetLatencyMs(null);
+    setHeardSpeech(false);
+    setSpeakingLevel(0);
+    setRecordingBlob(null);
+    setRecordingUrl(null);
+  }, [recordingUrl, stop]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (
+        document.visibilityState === "hidden" &&
+        recorderRef.current?.state === "recording"
+      ) {
+        interruptedRef.current = true;
+        stop();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.speechSynthesis?.cancel();
+      if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+      releaseMedia();
+      if (recorderRef.current?.state === "recording") {
+        recorderRef.current.stop();
+      }
+    };
+  }, [recordingUrl, releaseMedia, stop]);
+
+  return {
+    status,
+    error,
+    onsetLatencyMs,
+    heardSpeech,
+    speakingLevel,
+    recordingBlob,
+    recordingUrl,
+    start,
+    stop,
+    reset,
+  };
+}

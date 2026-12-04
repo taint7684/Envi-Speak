@@ -1,0 +1,322 @@
+[
+  {
+    "id": "MOCK-S-0001",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Hi, I'm Linh.",
+    "slots": [
+      "Linh",
+      "Mai",
+      "An"
+    ],
+    "cue_en": "You have just met someone. Say hello and give your name.",
+    "vi_hint": "Chào bạn, mình là Linh.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0002",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Good morning, everyone.",
+    "slots": [],
+    "cue_en": "You walk into a room at nine in the morning. Greet the group.",
+    "vi_hint": "Chào buổi sáng mọi người.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0003",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Nice to meet you.",
+    "slots": [],
+    "cue_en": "Someone has just told you their name. Say that you are happy to meet them.",
+    "vi_hint": "Rất vui được gặp bạn.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0004",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "How are you today?",
+    "slots": [],
+    "cue_en": "You see a friend and want to know how they are doing today.",
+    "vi_hint": "Hôm nay bạn thế nào?",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0005",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I'm doing well, thanks.",
+    "slots": [],
+    "cue_en": "A friend asks how you are. Tell them you are doing well and thank them.",
+    "vi_hint": "Mình vẫn khỏe, cảm ơn bạn.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0006",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "It's good to see you again.",
+    "slots": [],
+    "cue_en": "You see someone you already know. Tell them you are happy to see them again.",
+    "vi_hint": "Rất vui được gặp lại bạn.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0007",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "See you tomorrow.",
+    "slots": [],
+    "cue_en": "You are leaving and will meet the same person the next day.",
+    "vi_hint": "Hẹn gặp bạn ngày mai.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0008",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Have a nice day.",
+    "slots": [],
+    "cue_en": "You are saying goodbye after a short chat. Wish the person a good day.",
+    "vi_hint": "Chúc bạn một ngày vui vẻ.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0009",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "What should I call you?",
+    "slots": [],
+    "cue_en": "You have just met someone. Ask what name they want you to use.",
+    "vi_hint": "Mình nên gọi bạn là gì?",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0010",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "You can call me Mai.",
+    "slots": [
+      "Mai",
+      "Linh",
+      "Nam"
+    ],
+    "cue_en": "Someone asks what they should call you. Tell them to use the name Mai.",
+    "vi_hint": "Bạn có thể gọi mình là Mai.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0011",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I'm from Vietnam.",
+    "slots": [
+      "Vietnam",
+      "Japan",
+      "Canada"
+    ],
+    "cue_en": "Someone asks where you are from. Say that you are from Vietnam.",
+    "vi_hint": "Mình đến từ Việt Nam.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0012",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I live in Da Nang.",
+    "slots": [
+      "Da Nang",
+      "Hanoi",
+      "Hue"
+    ],
+    "cue_en": "A new friend asks where you live. Say that you live in Da Nang.",
+    "vi_hint": "Mình sống ở Đà Nẵng.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0013",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Where are you from?",
+    "slots": [],
+    "cue_en": "You want to know where a new classmate comes from.",
+    "vi_hint": "Bạn đến từ đâu?",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0014",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I work at a school.",
+    "slots": [
+      "a school",
+      "a store",
+      "a bank"
+    ],
+    "cue_en": "Someone asks where you work. Tell them you work at a school.",
+    "vi_hint": "Mình làm việc tại một trường học.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0015",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I'm a student.",
+    "slots": [
+      "a student",
+      "a teacher",
+      "a cook"
+    ],
+    "cue_en": "Someone asks what you do. Say that you are a student.",
+    "vi_hint": "Mình là học sinh hoặc sinh viên.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0016",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I like reading.",
+    "slots": [
+      "reading",
+      "cooking",
+      "running"
+    ],
+    "cue_en": "A new friend asks what you like to do. Tell them you like reading.",
+    "vi_hint": "Mình thích đọc sách.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0017",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I get up at seven.",
+    "slots": [
+      "seven",
+      "six",
+      "eight"
+    ],
+    "cue_en": "Someone asks what time you get up. Tell them it is seven.",
+    "vi_hint": "Mình thức dậy lúc bảy giờ.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0018",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I usually walk to work.",
+    "slots": [
+      "walk",
+      "drive",
+      "ride my bike"
+    ],
+    "cue_en": "A new friend asks how you usually get to work. Say that you walk.",
+    "vi_hint": "Mình thường đi bộ đi làm.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0019",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "I'm here to practice English.",
+    "slots": [
+      "practice English",
+      "meet a friend",
+      "take a class"
+    ],
+    "cue_en": "A classmate asks why you are here. Say that you came to practice English.",
+    "vi_hint": "Mình đến đây để luyện tiếng Anh.",
+    "review_status": "draft"
+  },
+  {
+    "id": "MOCK-S-0020",
+    "label": "[MOCK]",
+    "pack": "MOCK-P-002",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "A2",
+    "en": "Could you say that again, please?",
+    "slots": [],
+    "cue_en": "You did not catch what someone said. Ask them politely to repeat it.",
+    "vi_hint": "Bạn có thể nói lại được không?",
+    "review_status": "draft"
+  }
+]

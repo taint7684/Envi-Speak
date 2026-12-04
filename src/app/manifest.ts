@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "EnVi Speak — Luyện nói tiếng Anh",
+    name: "EnVi Speak",
     short_name: "EnVi Speak",
-    description: "Không gian luyện nói tiếng Anh B2 của bạn.",
+    description: "Cứ nói theo cách của bạn.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f8f5",
-    theme_color: "#f7f8f5",
+    background_color: "#faf8f5",
+    theme_color: "#faf8f5",
     lang: "vi",
     icons: [
       {

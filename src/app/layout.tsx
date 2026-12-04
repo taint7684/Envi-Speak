@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
+import "@fontsource-variable/inter";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "EnVi Speak — Luyện nói tiếng Anh",
-  description:
-    "Không gian luyện nói tiếng Anh B2 của bạn. Bản xem trước giao diện P1.",
+  description: "Cứ nói theo cách của bạn.",
   applicationName: "EnVi Speak",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f8f5",
+  themeColor: "#faf8f5",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="vi" data-theme="light">
+    <html lang="vi">
       <body>
         <AppShell>{children}</AppShell>
       </body>

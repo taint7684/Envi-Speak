@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "totalStudyDays": 180,
+  "daysPerWeek": 7,
+  "studyDayPolicy": {
+    "advanceOn": "minimum_completed",
+    "catchUpMissedCalendarDays": false
+  },
+  "dayPlanContract": {
+    "weekIndex": "floor((dayIndex - 1) / daysPerWeek) + 1",
+    "phaseLookup": "startDay <= dayIndex <= endDay",
+    "validDayIndex": {
+      "min": 1,
+      "max": 180
+    },
+    "personalizationFields": [
+      "interests",
+      "role"
+    ],
+    "selection": "Dùng userStats và userProfile để ưu tiên nội dung có sẵn trong chủ đề. Với cùng đầu vào, hàm trả cùng kết quả."
+  },
+  "topics": [
+    {
+      "id": 1,
+      "title": "Bản thân & routine",
+      "round2Focus": "Một ngày làm BA/IT, năng suất"
+    },
+    {
+      "id": 2,
+      "title": "Gia đình",
+      "round2Focus": "Khác biệt thế hệ, cân bằng công việc–cuộc sống"
+    },
+    {
+      "id": 3,
+      "title": "Bạn bè & giao tiếp",
+      "round2Focus": "Networking ở công ty, mạng xã hội"
+    },
+    {
+      "id": 4,
+      "title": "Công việc hằng ngày",
+      "round2Focus": "Họp, báo cáo tiến độ, hỏi rõ yêu cầu"
+    },
+    {
+      "id": 5,
+      "title": "Sở thích",
+      "round2Focus": "Thuyết phục người khác thử sở thích"
+    },
+    {
+      "id": 6,
+      "title": "Đồ ăn & nấu ăn",
+      "round2Focus": "Văn hóa ẩm thực, gọi món & phàn nàn"
+    },
+    {
+      "id": 7,
+      "title": "Nhà cửa & nơi sống",
+      "round2Focus": "Thành phố vs quê, làm việc từ xa"
+    },
+    {
+      "id": 8,
+      "title": "Tình cảm & quan hệ",
+      "round2Focus": "Gìn giữ quan hệ, cho lời khuyên"
+    },
+    {
+      "id": 9,
+      "title": "Sức khỏe & cảm xúc",
+      "round2Focus": "Stress, burnout, áp lực công việc"
+    },
+    {
+      "id": 10,
+      "title": "Du lịch",
+      "round2Focus": "Sự cố, lên kế hoạch, giới thiệu điểm đến"
+    },
+    {
+      "id": 11,
+      "title": "Tiền & mua sắm",
+      "round2Focus": "Quản lý chi tiêu, thương lượng"
+    },
+    {
+      "id": 12,
+      "title": "Công nghệ & điện thoại",
+      "round2Focus": "AI trong công việc, giải thích hệ thống cho người không rành IT"
+    },
+    {
+      "id": 13,
+      "title": "Kế hoạch & ước mơ",
+      "round2Focus": "Mục tiêu nghề nghiệp, điều hối tiếc, giả định"
+    }
+  ],
+  "phases": [
+    {
+      "id": "G1",
+      "title": "Phá băng",
+      "startDay": 1,
+      "endDay": 30,
+      "layerWeightsPct": {
+        "L1": 70,
+        "L2": 30,
+        "L3": 0
+      },
+      "itBaTargetPct": 10,
+      "turnDurationSeconds": {
+        "min": 10,
+        "max": 30
+      }
+    },
+    {
+      "id": "G2",
+      "title": "Mở rộng",
+      "startDay": 31,
+      "endDay": 60,
+      "layerWeightsPct": {
+        "L1": 40,
+        "L2": 50,
+        "L3": 10
+      },
+      "itBaTargetPct": 10,
+      "turnDurationSeconds": {
+        "min": 30,
+        "max": 60
+      }
+    },
+    {
+      "id": "G3",
+      "title": "Trôi chảy B1",
+      "startDay": 61,
+      "endDay": 90,
+      "layerWeightsPct": {
+        "L1": 20,
+        "L2": 50,
+        "L3": 30
+      },
+      "itBaTargetPct": 15,
+      "turnDurationSeconds": {
+        "min": 60,
+        "max": 90
+      }
+    },
+    {
+      "id": "G4",
+      "title": "Vào B2",
+      "startDay": 91,
+      "endDay": 135,
+      "layerWeightsPct": {
+        "L1": 10,
+        "L2": 40,
+        "L3": 50
+      },
+      "itBaTargetPct": 30,
+      "turnDurationSeconds": {
+        "min": 90,
+        "max": 120
+      }
+    },
+    {
+      "id": "G5",
+      "title": "Vững B2",
+      "startDay": 136,
+      "endDay": 180,
+      "layerWeightsPct": {
+        "L1": 0,
+        "L2": 30,
+        "L3": 70
+      },
+      "itBaTargetPct": 40,
+      "turnDurationSeconds": {
+        "min": 120,
+        "max": 180
+      }
+    }
+  ],
+  "weeks": [
+    {
+      "weekIndex": 1,
+      "topicId": 1,
+      "round": 1,
+      "chunks": [
+        "I usually ..."
+      ]
+    },
+    {
+      "weekIndex": 2,
+      "topicId": 2,
+      "round": 1,
+      "chunks": [
+        "We like to ... together"
+      ]
+    },
+    {
+      "weekIndex": 3,
+      "topicId": 3,
+      "round": 1,
+      "chunks": [
+        "How have you been?"
+      ]
+    },
+    {
+      "weekIndex": 4,
+      "topicId": 4,
+      "round": 1,
+      "chunks": [
+        "I work on ..."
+      ]
+    },
+    {
+      "weekIndex": 5,
+      "topicId": 5,
+      "round": 1,
+      "chunks": [
+        "I'm really into ..."
+      ]
+    },
+    {
+      "weekIndex": 6,
+      "topicId": 6,
+      "round": 1,
+      "chunks": [
+        "I'd like ..."
+      ]
+    },
+    {
+      "weekIndex": 7,
+      "topicId": 7,
+      "round": 1,
+      "chunks": [
+        "I live near ..."
+      ]
+    },
+    {
+      "weekIndex": 8,
+      "topicId": 8,
+      "round": 1,
+      "chunks": [
+        "We get along well"
+      ]
+    },
+    {
+      "weekIndex": 9,
+      "topicId": 9,
+      "round": 1,
+      "chunks": [
+        "I feel better when ..."
+      ]
+    },
+    {
+      "weekIndex": 10,
+      "topicId": 10,
+      "round": 1,
+      "chunks": [
+        "How do I get to ...?"
+      ]
+    },
+    {
+      "weekIndex": 11,
+      "topicId": 11,
+      "round": 1,
+      "chunks": [
+        "How much is ...?"
+      ]
+    },
+    {
+      "weekIndex": 12,
+      "topicId": 12,
+      "round": 1,
+      "chunks": [
+        "I use my phone to ..."
+      ]
+    },
+    {
+      "weekIndex": 13,
+      "topicId": 13,
+      "round": 1,
+      "chunks": [
+        "I hope to ..."
+      ]
+    },
+    {
+      "weekIndex": 14,
+      "topicId": 1,
+      "round": 2,
+      "chunks": [
+        "My main priority is ..."
+      ]
+    },
+    {
+      "weekIndex": 15,
+      "topicId": 2,
+      "round": 2,
+      "chunks": [
+        "I try to make time for ..."
+      ]
+    },
+    {
+      "weekIndex": 16,
+      "topicId": 3,
+      "round": 2,
+      "chunks": [
+        "How did you get into ...?"
+      ]
+    },
+    {
+      "weekIndex": 17,
+      "topicId": 4,
+      "round": 2,
+      "chunks": [
+        "Could you clarify what you mean by ...?"
+      ]
+    },
+    {
+      "weekIndex": 18,
+      "topicId": 5,
+      "round": 2,
+      "chunks": [
+        "You might enjoy it because ..."
+      ]
+    },
+    {
+      "weekIndex": 19,
+      "topicId": 6,
+      "round": 2,
+      "chunks": [
+        "Could we get a fresh one, please?"
+      ]
+    },
+    {
+      "weekIndex": 20,
+      "topicId": 7,
+      "round": 2,
+      "chunks": [
+        "One advantage of working from home is ..."
+      ]
+    },
+    {
+      "weekIndex": 21,
+      "topicId": 8,
+      "round": 2,
+      "chunks": [
+        "If I were you, I'd ..."
+      ]
+    },
+    {
+      "weekIndex": 22,
+      "topicId": 9,
+      "round": 2,
+      "chunks": [
+        "I've been under a lot of pressure lately"
+      ]
+    },
+    {
+      "weekIndex": 23,
+      "topicId": 10,
+      "round": 2,
+      "chunks": [
+        "What would you recommend if ...?"
+      ]
+    },
+    {
+      "weekIndex": 24,
+      "topicId": 11,
+      "round": 2,
+      "chunks": [
+        "Is there any room to lower the price?"
+      ]
+    },
+    {
+      "weekIndex": 25,
+      "topicId": 12,
+      "round": 2,
+      "chunks": [
+        "It works like this ..."
+      ]
+    },
+    {
+      "weekIndex": 26,
+      "topicId": 13,
+      "round": 2,
+      "chunks": [
+        "If I had more time, I would ..."
+      ]
+    }
+  ],
+  "stallingPhrasesByLayer": {
+    "L1": [
+      "Well ...",
+      "Let me think."
+    ],
+    "L2": [
+      "Give me a moment to think.",
+      "Let me put it this way."
+    ],
+    "L3": [
+      "That's a good question. Let me think it through.",
+      "Let me consider both sides for a moment."
+    ]
+  },
+  "assessmentMilestones": [
+    {
+      "dayIndex": 30,
+      "phaseId": "G1",
+      "kind": "phase_end_check"
+    },
+    {
+      "dayIndex": 60,
+      "phaseId": "G2",
+      "kind": "phase_end_check"
+    },
+    {
+      "dayIndex": 90,
+      "phaseId": "G3",
+      "kind": "phase_end_check"
+    },
+    {
+      "dayIndex": 135,
+      "phaseId": "G4",
+      "kind": "phase_end_check"
+    },
+    {
+      "dayIndex": 180,
+      "phaseId": "G5",
+      "kind": "phase_end_check"
+    }
+  ]
+}

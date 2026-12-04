@@ -5,6 +5,12 @@
     "openrouter_only_after": ["groq", "gemini"],
     "ollama": "dev_only"
   },
+  "runtime": {
+    "turnTimeoutMs": 8000,
+    "providerTimeoutMs": 2500,
+    "maxRequestsPerDay": 100,
+    "sttModel": "whisper-large-v3-turbo"
+  },
   "providers": {
     "groq": {
       "role": "primary",

@@ -16,11 +16,9 @@ export default function PracticePage() {
             Bắt đầu
           </Link>
         </article>
-        <article className="mode-card mode-card-disabled">
-          <h2>Luyện với AI</h2>
-          <button className="button button-outline" type="button" disabled>
-            Luyện với AI
-          </button>
+        <article className="mode-card">
+          <h2>Hội thoại</h2>
+          <Link className="button button-outline" href="/conversation">Mở hội thoại</Link>
         </article>
       </section>
     </div>

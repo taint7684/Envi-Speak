@@ -1,0 +1,96 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import sets from "../../../data/picture_sets_P4.json";
+import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
+import { getActiveProfileId } from "@/lib/profile";
+import { saveRecording } from "@/lib/recordings";
+
+const levels = ["Tả", "Kể", "Ý kiến", "Giải thích"];
+const commonChunks = ["in the middle", "on the left", "on the right", "next to", "in front of", "in the background", "at first", "after that", "I think", "for example"];
+
+export default function PictureTalkPage() {
+  const [index, setIndex] = useState(0);
+  const [level, setLevel] = useState(0);
+  const [long, setLong] = useState(false);
+  const [drill, setDrill] = useState(false);
+  const [results, setResults] = useState<{ seconds: number; words: number; pauses: number }[]>([]);
+  const [words, setWords] = useState("");
+  const [pauses, setPauses] = useState("");
+  const set = sets[index];
+  const durations = long ? [120, 90, 60] : [90, 60, 45];
+  const round = results.length;
+  const cue = [
+    "Describe what you see. Where are the people or things?",
+    "Tell a short story about what happened before this scene and what happens next.",
+    set.question,
+    "Explain a useful idea from this scene to someone seeing it for the first time.",
+  ][level];
+  const sample = [
+    `I can see ${set.details[0]} and ${set.details[1]}. Look at the area around ${set.details[2]}.`,
+    `At first I noticed ${set.details[0]}. After that, I looked at ${set.details[1]} and tried to work out what happened.`,
+    `I think a simple plan helps. For example, I would start by looking at ${set.details[0]} and asking what it is for.`,
+    `First, look for ${set.details[0]}. Then compare it with ${set.details[1]}. Explain how those details help you understand the scene.`,
+  ][level];
+
+  function nextPicture(value: number) {
+    setIndex(value);
+    setLevel(0);
+    setDrill(false);
+    setResults([]);
+    setWords("");
+    setPauses("");
+  }
+
+  async function record(capture: CapturedTurn) {
+    await saveRecording(await getActiveProfileId(), set.id, capture.blob, capture.onset, {
+      module: "picture", duration: capture.duration, completeSentence: false,
+    });
+    if (drill) {
+      setResults((old) => [...old, { seconds: capture.duration, words: Number(words), pauses: Number(pauses) }]);
+      setWords("");
+      setPauses("");
+    }
+  }
+
+  return <div className="page-stack">
+    <h1>Picture Talk</h1>
+    <label>Bộ ảnh <select value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
+      {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
+    </select></label>
+    <Image unoptimized src={`/picture-talk/${set.id}.png`} alt={`Practice illustration: ${set.scene}`} width={768} height={432}
+      style={{ width: "100%", height: "auto", borderRadius: 20 }} />
+    <div className="sentence-actions">
+      {levels.map((label, i) => <button key={label} type="button" className="button button-outline"
+        aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>)}
+    </div>
+    <label><input type="checkbox" checked={drill} onChange={(event) => { setDrill(event.target.checked); setResults([]); }} /> Bài 4/3/2</label>
+    {drill && <>
+      <label>Giai đoạn <select value={long ? "long" : "short"} onChange={(event) => { setLong(event.target.value === "long"); setResults([]); }}>
+        <option value="short">G1–G3</option><option value="long">G4–G5</option>
+      </select></label>
+      {round < 3 && <div className="sentence-actions">
+        <label>Số từ tự đếm <input type="number" min="0" value={words} onChange={(event) => setWords(event.target.value)} /></label>
+        <label>Số lần dừng trên 3 giây <input type="number" min="0" value={pauses} onChange={(event) => setPauses(event.target.value)} /></label>
+      </div>}
+    </>}
+    {(!drill || round < 3) && <PracticeRecorder key={`${set.id}:${level}:${drill}:${long}:${round}`}
+      cue={cue} onSave={record} maxSeconds={drill ? durations[round] : undefined} />}
+    {drill && results.length > 0 && <section className="sentence-card">
+      <h2>Nhịp nói qua từng lượt</h2>
+      {results.map((result, i) => {
+        const wpm = result.seconds > 0 ? Math.round(60 * result.words / result.seconds) : 0;
+        return <div key={i}><p>Lượt {i + 1} · {wpm || "—"} WPM · {result.pauses} lần dừng</p>
+          <meter min={0} max={Math.max(200, wpm)} value={wpm} aria-label={`WPM lượt ${i + 1}`} /></div>;
+      })}
+    </section>}
+    <details><summary>Bài mẫu và cụm từ</summary>
+      <p lang="en">{sample}</p>
+      <p lang="en">I can see ... / This looks like ... / Let me start with ...</p>
+      <ul lang="en">{[...set.details, ...commonChunks].map((chunk) =>
+        <li key={chunk}><label><input type="checkbox" /> {chunk}</label></li>)}</ul>
+    </details>
+    <button className="button button-outline" type="button" onClick={() => nextPicture((index + 1) % sets.length)}>Thử ảnh khác</button>
+  </div>;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSpeechMetrics } from "@/hooks/useSpeechMetrics";
 
 export interface CapturedTurn {
@@ -9,12 +9,26 @@ export interface CapturedTurn {
   duration: number;
 }
 
-export function PracticeRecorder({ cue, onSave }: {
+export function PracticeRecorder({ cue, onSave, maxSeconds }: {
   cue: string;
   onSave: (turn: CapturedTurn) => Promise<void>;
+  maxSeconds?: number;
 }) {
   const speech = useSpeechMetrics();
   const [state, setState] = useState<"ready" | "saving" | "saved" | "retry">("ready");
+  const [remaining, setRemaining] = useState(maxSeconds);
+  const { status, stop } = speech;
+  useEffect(() => {
+    if (status !== "listening" || maxSeconds === undefined) return;
+    const deadline = performance.now() + maxSeconds * 1000;
+    const tick = () => {
+      const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds === 0) stop();
+    };
+    const timer = window.setInterval(tick, 150);
+    return () => window.clearInterval(timer);
+  }, [maxSeconds, status, stop]);
 
   async function save() {
     if (!speech.recordingBlob || state === "saving" || state === "saved") return;
@@ -34,6 +48,7 @@ export function PracticeRecorder({ cue, onSave }: {
   return (
     <section className="sentence-card">
       <p lang="en">{cue}</p>
+      {remaining !== undefined && <p aria-label="Thời gian còn lại">{remaining}s</p>}
       {speech.status === "listening" ? (
         <button className="button button-primary" type="button" onClick={() => {
           speech.stop();
@@ -43,6 +58,7 @@ export function PracticeRecorder({ cue, onSave }: {
           disabled={speech.status === "processing" || state === "saving"}
           onClick={() => {
             setState("ready");
+            setRemaining(maxSeconds);
             void speech.start(cue);
           }}>{speech.recordingBlob ? "Nói lại" : "Bật mic"}</button>
       )}

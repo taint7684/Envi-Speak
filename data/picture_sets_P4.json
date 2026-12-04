@@ -1,0 +1,18 @@
+[
+  { "id": "morning", "topic": 1, "scene": "Breakfast by the window", "details": ["a cup", "the morning light", "the window", "a plate", "a chair"], "question": "What makes a morning routine easy to keep?" },
+  { "id": "family", "topic": 2, "scene": "A family setting the table", "details": ["the table", "a bowl", "two chairs", "the door", "the floor"], "question": "Why is eating together important to some families?" },
+  { "id": "friends", "topic": 3, "scene": "Two friends at a cafe", "details": ["two friends", "a cup", "the table", "a bag", "the window"], "question": "What makes a place good for meeting friends?" },
+  { "id": "meeting", "topic": 4, "scene": "A small team meeting", "details": ["the team", "a chair", "the board", "some paper", "a clock"], "question": "How can a short meeting help a team?" },
+  { "id": "music", "topic": 5, "scene": "Music practice at home", "details": ["a guitar", "a chair", "a book", "the wall", "the floor"], "question": "What makes a hobby worth learning?" },
+  { "id": "kitchen", "topic": 6, "scene": "Making dinner in a small kitchen", "details": ["a bowl", "the table", "some food", "a spoon", "a window"], "question": "What meal would you cook for a friend?" },
+  { "id": "room", "topic": 7, "scene": "A quiet living room", "details": ["a chair", "a lamp", "a plant", "a table", "the window"], "question": "What makes a room comfortable for working?" },
+  { "id": "help", "topic": 8, "scene": "A friend helping with a bag", "details": ["two people", "a bag", "the stairs", "the door", "a coat"], "question": "How do people show that they care?" },
+  { "id": "park", "topic": 9, "scene": "A short walk in a park", "details": ["the path", "a tree", "a seat", "the sky", "a person"], "question": "What helps you relax after a busy day?" },
+  { "id": "station", "topic": 10, "scene": "Waiting at a train station", "details": ["a bag", "a train", "a clock", "a sign", "a seat"], "question": "What would you do if your train were late?" },
+  { "id": "shop", "topic": 11, "scene": "Choosing apples at a market", "details": ["some apples", "a table", "a bag", "a sign", "a box"], "question": "How do you decide whether a price is fair?" },
+  { "id": "phone", "topic": 12, "scene": "A phone on a desk", "details": ["a phone", "the desk", "a book", "a lamp", "a cup"], "question": "When is it helpful to put your phone away?" },
+  { "id": "plan", "topic": 13, "scene": "Writing a plan for next year", "details": ["a notebook", "a pen", "a desk", "a clock", "a chair"], "question": "How can a small step help you reach a big goal?" },
+  { "id": "evening", "topic": 1, "scene": "An evening reading break", "details": ["an open book", "a chair", "a lamp", "a small table", "a cup"], "question": "What helps you switch off at the end of the day?" },
+  { "id": "desk", "topic": 4, "scene": "Planning work at a desk", "details": ["a desk", "a notebook", "a clock", "a pen", "a chair"], "question": "How would you choose the first task of the day?" },
+  { "id": "trip", "topic": 10, "scene": "Looking at a map before a trip", "details": ["a map", "a bag", "a phone", "a table", "a window"], "question": "What would you plan ahead for a first visit?" }
+]

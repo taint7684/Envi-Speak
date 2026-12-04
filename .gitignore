@@ -7,3 +7,5 @@ node_modules/
 .next/
 .vercel/
 *.log
+/data/batch*_from_pdf.json
+/docs/references/1000 Cụm từ thông dụng.pdf

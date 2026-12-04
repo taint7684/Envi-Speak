@@ -1,5 +1,5 @@
 import curriculumData from "../../docs/curriculum_P1.json";
-import { mockSentences, type Sentence } from "@/lib/content";
+import { mockSentences, type Sentence } from "./content";
 
 export interface DayPlanStats {
   completedSentenceIds: readonly string[];
@@ -30,7 +30,7 @@ export interface DayPlan {
   interestMatched: boolean;
   roleFocus: string | null;
   nextSentence: Sentence | null;
-  contentLabel: "[MOCK]";
+  contentLabel: "[MOCK]" | null;
 }
 
 type Layer = DayPlan["layer"];
@@ -60,6 +60,7 @@ export function getDayPlan(
   dayIndex: number,
   userStats: DayPlanStats,
   userProfile: DayPlanProfile,
+  sentences: readonly Sentence[] = mockSentences,
 ): DayPlan {
   if (!Number.isInteger(dayIndex) || dayIndex < 1 || dayIndex > 180) {
     throw new RangeError("dayIndex must be an integer from 1 to 180.");
@@ -91,7 +92,7 @@ export function getDayPlan(
     dayIndex - phase.startDay,
   );
   const completed = new Set(userStats.completedSentenceIds);
-  const matchingSentences = mockSentences
+  const matchingSentences = sentences
     .filter(
       (sentence) =>
         sentence.topic === topic.id && sentence.round === week.round,
@@ -103,6 +104,7 @@ export function getDayPlan(
   const candidates = layerMatches.length > 0 ? layerMatches : matchingSentences;
   const nextSentence =
     candidates.find((sentence) => !completed.has(sentence.id)) ??
+    sentences.find((sentence) => !completed.has(sentence.id)) ??
     candidates[0] ??
     null;
 
@@ -124,8 +126,8 @@ export function getDayPlan(
     ),
     interestMatched: userProfile.interests.includes(topic.title),
     roleFocus:
-      userProfile.role && week.round === 2 ? week.round2Focus : null,
+      userProfile.role && week.round === 2 ? topic.round2Focus : null,
     nextSentence,
-    contentLabel: "[MOCK]",
+    contentLabel: sentences.every((sentence) => sentence.label === "[MOCK]") ? "[MOCK]" : null,
   };
 }

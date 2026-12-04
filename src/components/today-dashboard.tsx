@@ -4,13 +4,14 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Mic, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getDayPlan, type DayPlan } from "@/lib/curriculum";
-import { mockSentences } from "@/lib/content";
+import { getLocalSentences } from "@/lib/db";
 import { getActiveProfileId, getLearnerProfile } from "@/lib/profile";
 import { getReviewProgress } from "@/lib/reviews";
 
 interface TodayData {
   plan: DayPlan;
   completedCount: number;
+  total: number;
 }
 
 export function TodayDashboard() {
@@ -23,6 +24,7 @@ export function TodayDashboard() {
       const profileId = await getActiveProfileId();
       const profile = await getLearnerProfile(profileId);
       const progress = await getReviewProgress(profileId);
+      const sentences = await getLocalSentences();
       const plan = getDayPlan(
         1,
         {
@@ -35,11 +37,13 @@ export function TodayDashboard() {
           role: profile?.role ?? null,
           dailyMinutes: profile?.dailyMinutes ?? 30,
         },
+        sentences,
       );
       if (active) {
         setData({
           plan,
-          completedCount: progress.completedCount,
+          completedCount: sentences.filter((sentence) => progress.completedSentenceIds.includes(sentence.id)).length,
+          total: sentences.length,
         });
       }
     };
@@ -66,7 +70,7 @@ export function TodayDashboard() {
 
       <section className="hero-card">
         <div className="hero-copy">
-          <span className="hero-kicker">[MOCK]</span>
+          {data?.plan.contentLabel && <span className="hero-kicker">{data.plan.contentLabel}</span>}
           <h2>{data?.plan.topicTitle ?? "Hôm nay"}</h2>
           <p className="english-chunk" lang="en">
             {data?.plan.chunk ?? ""}
@@ -97,7 +101,7 @@ export function TodayDashboard() {
             <Mic size={22} aria-hidden="true" />
           </div>
           <span className="card-overline">Luyện</span>
-          <h3>{data ? `${data.completedCount} / ${mockSentences.length}` : "—"}</h3>
+          <h3>{data ? `${data.completedCount} / ${data.total}` : "—"}</h3>
           <span className="card-link">
             Bắt đầu <ArrowRight size={15} aria-hidden="true" />
           </span>
@@ -108,7 +112,7 @@ export function TodayDashboard() {
             <Sparkles size={21} aria-hidden="true" />
           </div>
           <span className="card-overline">Tiến bộ</span>
-          <h3>{data ? `${data.completedCount} / ${mockSentences.length}` : "—"}</h3>
+          <h3>{data ? `${data.completedCount} / ${data.total}` : "—"}</h3>
           <p>
             {data
               ? `${data.plan.phaseId} · ${data.plan.layer} · ${data.plan.dailyMinutes} phút`

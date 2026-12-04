@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Rating } from "@/lib/replay";
+import { mockSentences, parseSourceBatch, type Sentence } from "@/lib/content";
 
 export const GUEST_PROFILE_ID = "guest";
 
@@ -45,6 +46,7 @@ class EnviDatabase extends Dexie {
   syncStates!: Table<SyncState, string>;
   preferences!: Table<LocalPreference, [string, string]>;
   recordings!: Table<LocalRecording, string>;
+  sentences!: Table<Sentence, string>;
 
   constructor() {
     super("envi-speak");
@@ -55,7 +57,27 @@ class EnviDatabase extends Dexie {
       preferences: "[profileId+key], profileId, key",
       recordings: "&id, profileId, createdAt, sentenceId",
     });
+    this.version(2).stores({ sentences: "&id, topic" });
   }
+}
+
+export async function getLocalSentences(): Promise<Sentence[]> {
+  const rows = await getLocalDb().sentences.toArray();
+  return rows.length ? rows : mockSentences;
+}
+
+export async function importSentenceFiles(files: readonly File[]): Promise<number> {
+  const rows = (await Promise.all(files.map(async (file) =>
+    parseSourceBatch(JSON.parse(await file.text())),
+  ))).flat();
+  if (new Set(rows.map(({ id }) => id)).size !== rows.length) {
+    throw new Error("Có mã câu lặp giữa các tệp đã chọn.");
+  }
+  const db = getLocalDb();
+  return db.transaction("rw", db.sentences, async () => {
+    await db.sentences.bulkPut(rows);
+    return db.sentences.count();
+  });
 }
 
 let database: EnviDatabase | undefined;

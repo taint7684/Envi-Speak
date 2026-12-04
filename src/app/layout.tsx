@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import "@fontsource-variable/inter";
 import "./globals.css";
@@ -26,7 +26,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
       <body>
-        <AppShell>{children}</AppShell>
+        <Suspense fallback={<main aria-busy="true">Đang mở bài học…</main>}>
+          <AppShell>{children}</AppShell>
+        </Suspense>
       </body>
     </html>
   );

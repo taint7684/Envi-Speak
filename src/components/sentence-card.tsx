@@ -29,7 +29,7 @@ export function SentenceCard({ sentence }: { sentence: Sentence }) {
   return (
     <article className="sentence-card">
       <div className="sentence-card-top">
-        <span className="mock-tag">{sentence.label}</span>
+        {sentence.label && <span className="mock-tag">{sentence.label}</span>}
         <span className="sentence-layer">{sentence.layer}</span>
       </div>
       <p className="sentence-cue">{sentence.cue_en}</p>

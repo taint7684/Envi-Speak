@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { ArrowRight, BarChart3 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { mockSentences } from "@/lib/content";
+import { getLocalSentences } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import { getReviewProgress } from "@/lib/reviews";
 
 interface ProgressData {
   completedCount: number;
+  sentenceIds: string[];
   averageOnsetLatencyMs: number | null;
   completedIds: string[];
 }
@@ -22,9 +23,11 @@ export function ProgressDashboard() {
     const loadProgress = async () => {
       const profileId = await getActiveProfileId();
       const progress = await getReviewProgress(profileId);
+      const sentences = await getLocalSentences();
       if (active) {
         setData({
-          completedCount: progress.completedCount,
+          completedCount: sentences.filter((sentence) => progress.completedSentenceIds.includes(sentence.id)).length,
+          sentenceIds: sentences.map(({ id }) => id),
           averageOnsetLatencyMs: progress.averageOnsetLatencyMs,
           completedIds: progress.completedSentenceIds,
         });
@@ -63,15 +66,15 @@ export function ProgressDashboard() {
         <span className="card-overline">Nói được là thắng.</span>
         <h2>
           {data
-            ? `${data.completedCount} / ${mockSentences.length}`
+            ? `${data.completedCount} / ${data.sentenceIds.length}`
             : "—"}
         </h2>
         <div className="sentence-progress" aria-label="Tiến bộ">
-          {mockSentences.map((sentence) => (
+          {data?.sentenceIds.map((id) => (
             <span
-              className={`progress-mark${completed.has(sentence.id) ? " is-complete" : ""}`}
-              key={sentence.id}
-              title={sentence.id}
+              className={`progress-mark${completed.has(id) ? " is-complete" : ""}`}
+              key={id}
+              title={id}
             />
           ))}
         </div>

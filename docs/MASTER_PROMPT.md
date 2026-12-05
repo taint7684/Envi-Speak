@@ -40,12 +40,18 @@ _Tổng hợp từ: Nihongo Speaking Master Prompt, EnVi Master Prompt, Combined
 - Phạm vi: **chỉ luyện NÓI** (nghe phục vụ nói). **Đọc** chỉ làm ở phase cuối (P8). Không làm: dịch ngữ pháp, viết luận, IELTS, social, leaderboard.
 - Từ vựng: khoảng **3.000 từ thông dụng nhất** (nền: NGSL — kiểm tra license CC BY-SA trước khi dùng; bổ sung từ nguồn mở khác nếu cần; **không chép** danh sách có bản quyền). Từ ngoài danh sách chỉ được dùng nếu là tên riêng/thuật ngữ IT thiết yếu (whitelist riêng, ≤ 5%).
 
-**“B2 Speaking” của dự án = đạt được các can-do sau (đo được):**
+**Phạm vi luyện: A2 → B1 → B2. Đích đến: B2.** Điểm bắt đầu của chủ dự án là cuối A2 – đầu B1.
 
-1. Nói liền mạch **2–3 phút** về chủ đề quen: ý kiến + lý do + ví dụ.
-2. Small talk **15–20 phút** với người nước ngoài; biết xin nhắc lại, xác nhận, hỏi nghĩa, nói vòng khi quên từ.
-3. Trong họp: cập nhật tiến độ, hỏi làm rõ yêu cầu, không đồng ý lịch sự, giải thích hệ thống cho người không rành IT.
-4. Trả lời câu quen thuộc với **onset latency ≤ 2 giây**, ít khựng (> 3s) và ≤ 1 lần dùng phao tiếng Việt / 10 phút nói.
+**B2 Speaking — Cổng nghiệm thu với bằng chứng riêng cho từng tiêu chí**
+
+1. **Monologue:** Ghi một lượt 2–3 phút về đề tài quen. Lưu bản ghi và xác nhận đủ ý kiến, lý do, ví dụ và từ nối tự nhiên.
+2. **Interaction:** Small talk 15–20 phút. Lưu thời lượng và phản hồi hoặc ghi chú của người đối thoại. Xác nhận chủ động hỏi lại, xác nhận ý và diễn đạt bằng tiếng Anh mỗi khi quên từ.
+3. **Workplace BA/IT:** Ghi và đánh giá riêng năm tác vụ: báo cáo tiến độ, hỏi đào sâu yêu cầu, chốt lại ý khách hàng, phản biện/từ chối lịch sự, giải thích luồng hệ thống và rủi ro cho người không rành kỹ thuật.
+4. **Fluency & Latency:** Thu phiên 10 phút và đo phản xạ với câu hỏi quen. Mục tiêu: mọi onset đo được ≤ 2 giây, tối đa 2 lần ngừng trên 3 giây, 0 từ tiếng Việt. Độ trễ và khoảng dừng do trình duyệt đo là ước tính. Số từ tiếng Việt lấy từ người nghe hoặc người học rà bản ghi, độc lập với số lần mở phao.
+5. **Intelligibility:** Ghi mẫu nói có âm cuối và trọng âm từ cốt lõi. Lưu phản hồi của một người nghe xác nhận âm cuối, trọng âm và việc nắm đúng ý chính ngay lần nghe đầu, không phải đoán từ.
+
+Các mục tự đánh giá và xác nhận của người nghe được lưu cùng bằng chứng. Hoàn thành các cổng trong app là kết quả theo định nghĩa của dự án.
+
 
 **Trung thực:** app không hứa “đạt B2 chính thức”, không cấp chứng chỉ. Các con số “6 tháng”, “700 giờ”, “3.000 từ = 95%” trong tài liệu là **ước lượng của tác giả** → chỉ dùng làm gợi ý; app theo dõi **giờ nói thật** của tôi. Không gọi giọng tổng hợp là “người bản xứ”. Không gọi “độ khớp chữ STT” là “điểm phát âm”. Mọi chỉ số từ STT ghi là **“ước tính”**.
 

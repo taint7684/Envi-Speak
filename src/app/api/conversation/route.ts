@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import config from "../../../../config/ai.json";
 import missions from "../../../../data/missions.json";
-import { reserveAiRequest, routeConversation } from "@/lib/ai-router";
+import { levelInstructions, reserveAiRequest, routeConversation, type SpeakingLevel } from "@/lib/ai-router";
 
 export async function POST(request: Request) {
   if (process.env.AI_FORCE_FAIL === "1") return Response.json({ fallback: true }, { status: 503 });
@@ -38,7 +38,8 @@ export async function POST(request: Request) {
         : Response.json({ fallback: true }, { status: 503 });
     }
     const input = await request.json();
-    if (input.enabled !== true || !["free", "coach", "mission"].includes(input.mode) ||
+    if (input.enabled !== true || !["free", "coach", "mission", "speaking"].includes(input.mode) ||
+        (input.level !== undefined && !Object.hasOwn(levelInstructions, input.level)) ||
         !Array.isArray(input.messages) || !input.messages.length || input.messages.length > 12 ||
         !input.messages.every((message: { role?: unknown; content?: unknown } | null) =>
           message && ["assistant", "user"].includes(String(message.role)) &&
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     const mission = input.mode === "mission" ? missions.find(({ id }) => id === input.missionId) : undefined;
     if (input.mode === "mission" && !mission) return Response.json({ fallback: true }, { status: 400 });
     if (!reserveAiRequest(owner)) return Response.json({ fallback: true }, { status: 429 });
-    const result = await routeConversation(input.mode, input.messages, request.signal, fetch, mission);
+    const result = await routeConversation(input.mode, input.messages, request.signal, fetch, mission, input.level as SpeakingLevel | undefined);
     return result ? Response.json(result) : Response.json({ fallback: true }, { status: 503 });
   } catch {
     return Response.json({ fallback: true }, { status: 503 });

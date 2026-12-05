@@ -16,10 +16,9 @@ describe("Reflex FSRS", () => {
   });
 
   it("uses the hint and measured onset when mapping self-assessment", () => {
-    expect(reflexRating(4, 1000, true)).toBe(1);
-    expect(reflexRating(4, 6500, false)).toBe(1);
-    expect(reflexRating(4, 5000, false)).toBe(2);
-    expect(reflexRating(4, 2500, false)).toBe(3);
-    expect(reflexRating(4, 1000, false)).toBe(4);
+    expect(reflexRating(4, 6500)).toBe(1);
+    expect(reflexRating(4, 5000)).toBe(2);
+    expect(reflexRating(4, 2500)).toBe(3);
+    expect(reflexRating(4, 1000)).toBe(4);
   });
 });

@@ -11,8 +11,8 @@ export function ThemeToggle() {
         onClick={() => {
           document.documentElement.dataset.theme = "light";
         }}
-        aria-label="Light"
-        title="Light"
+        aria-label="Giao diện sáng"
+        title="Sáng"
       >
         <Sun size={20} aria-hidden="true" />
       </button>
@@ -22,8 +22,8 @@ export function ThemeToggle() {
         onClick={() => {
           document.documentElement.dataset.theme = "dark";
         }}
-        aria-label="Dark"
-        title="Dark"
+        aria-label="Giao diện tối"
+        title="Tối"
       >
         <Moon size={20} aria-hidden="true" />
       </button>

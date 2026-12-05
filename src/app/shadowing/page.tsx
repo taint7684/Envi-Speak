@@ -7,6 +7,7 @@ import { YouTubePlayer, type YouTubePlayback } from "@/components/youtube-player
 import { getYouTubeId } from "@/lib/youtube";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
+import { connectionLost } from "@/components/connection-gate";
 
 const stages = ["Nhại đồng thời", "Nhại trễ", "Retell"];
 const retell = ["Retell one useful phrase in your own words.", "Retell one main idea in your own words.", "Retell the whole scene. Change I to he or she where it makes sense."];
@@ -26,6 +27,11 @@ export default function ShadowingPage() {
   const audio = useRef<HTMLAudioElement>(null);
   const [video, setVideo] = useState<YouTubePlayback | null>(null);
   const lesson = lessons[index];
+  useEffect(() => {
+    const pause = () => video?.pauseVideo();
+    window.addEventListener(connectionLost, pause);
+    return () => window.removeEventListener(connectionLost, pause);
+  }, [video]);
 
   const fallback = useCallback(() => {
     setVideoId(null);
@@ -110,7 +116,7 @@ export default function ShadowingPage() {
       "Listen and speak along with the voice.",
       "Repeat one or two words behind the speaker.",
       retell[level],
-    ][step]} onSave={save} />
+    ][step]} onSave={save} silent={step !== 2} />
     {step === 2 && <details><summary>So với bài mẫu</summary><p lang="en">{videoId ? transcript : lesson.lines.join(" ")}</p></details>}
   </div>;
 }

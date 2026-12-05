@@ -9,11 +9,13 @@ import { saveRecording } from "@/lib/recordings";
 
 const levels = ["Tả", "Kể", "Ý kiến", "Giải thích"];
 const commonChunks = ["in the middle", "on the left", "on the right", "next to", "in front of", "in the background", "at first", "after that", "I think", "for example"];
+const levelHints = ["Name one detail. Use a short sentence.", "Connect two details with a reason.", "Consider another explanation and give one example."];
 
 export default function PictureTalkPage() {
   const [index, setIndex] = useState(0);
   const [level, setLevel] = useState(0);
   const [long, setLong] = useState(false);
+  const [difficulty, setDifficulty] = useState(0);
   const [drill, setDrill] = useState(false);
   const [results, setResults] = useState<{ seconds: number; words: number; pauses: number }[]>([]);
   const [words, setWords] = useState("");
@@ -26,7 +28,7 @@ export default function PictureTalkPage() {
     "Tell a short story about what happened before this scene and what happens next.",
     set.question,
     "Explain a useful idea from this scene to someone seeing it for the first time.",
-  ][level];
+  ][level] + " " + levelHints[difficulty];
   const sample = [
     `I can see ${set.details[0]} and ${set.details[1]}. Look at the area around ${set.details[2]}.`,
     `At first I noticed ${set.details[0]}. After that, I looked at ${set.details[1]} and tried to work out what happened.`,
@@ -72,8 +74,12 @@ export default function PictureTalkPage() {
       {levels.map((label, i) => <button key={label} type="button" className="button button-outline"
         aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>)}
     </div>
+    <label>Trình độ gợi ý <select value={difficulty} onChange={(event) => setDifficulty(Number(event.target.value))}>
+      <option value={0}>A2</option><option value={1}>B1</option><option value={2}>B2</option>
+    </select></label>
     <label><input type="checkbox" checked={drill} onChange={(event) => { setDrill(event.target.checked); setResults([]); }} /> Bài 4/3/2</label>
     {drill && <>
+      <p lang="en">{["Look, pick three details, and tell your story.", "Tell the same story again. Keep the main idea.", "Tell it once more with fewer pauses."][round] ?? "Compare your three turns."}</p>
       <label>Giai đoạn <select value={long ? "long" : "short"} onChange={(event) => { setLong(event.target.value === "long"); setResults([]); }}>
         <option value="short">G1–G3</option><option value="long">G4–G5</option>
       </select></label>
@@ -92,11 +98,14 @@ export default function PictureTalkPage() {
           <meter min={0} max={Math.max(200, wpm)} value={wpm} aria-label={`WPM lượt ${i + 1}`} /></div>;
       })}
     </section>}
-    <details><summary>Bài mẫu và cụm từ</summary>
+    <details className="speaking-hints"><summary>Bài mẫu và cụm từ</summary>
       <p lang="en">{sample}</p>
       <p lang="en">I can see ... / This looks like ... / Let me start with ...</p>
       <ul lang="en">{[...set.details, ...commonChunks].map((chunk) =>
         <li key={chunk}><label><input type="checkbox" /> {chunk}</label></li>)}</ul>
+    </details>
+    <details className="speaking-hints"><summary>Xem gợi ý tiếng Việt</summary>
+      <p>{["Chọn một chi tiết và nói nó ở đâu.", "Kể một việc trước và một việc sau cảnh này.", "Nêu ý kiến, lý do và một ví dụ.", "Giải thích một ý như khi chỉ cho người mới."][level]}</p>
     </details>
     <button className="button button-outline" type="button" onClick={() => nextPicture((index + 1) % sets.length)}>Thử ảnh khác</button>
   </div>;

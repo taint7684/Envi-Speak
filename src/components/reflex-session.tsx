@@ -52,7 +52,8 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
 
   async function record(turn: CapturedTurn) {
     await saveRecording(await getActiveProfileId(), sentence.id, turn.blob, turn.onset, {
-      module: "reflex", duration: turn.duration, longest: turn.longest, layer: sentence.layer, completeSentence: false,
+      module: "reflex", duration: turn.duration, longest: turn.longest, pauses: turn.pauses,
+      layer: sentence.layer, completeSentence: false,
     });
     if (step === 2) setLatency(turn.onset);
     setReady(true);
@@ -62,7 +63,7 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
     if (result === "saving" || result === "saved") return;
     setResult("saving");
     try {
-      await appendReviewEvent(await getActiveProfileId(), sentence.id, reflexRating(rating, latency, usedHint));
+      await appendReviewEvent(await getActiveProfileId(), sentence.id, reflexRating(rating, latency));
       setResult("saved");
     } catch {
       setResult("retry");
@@ -82,7 +83,7 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
       </>}
       {step === 1 && imitation === 0 && <p lang="en">{sentence.en}</p>}
       {step >= 1 && step <= 4 && <PracticeRecorder key={`${step}:${imitation}`} cue={cues[step]} onSave={record} />}
-      {step === 2 && sentence.vi_hint && ready && <>
+      {step === 2 && sentence.vi_hint && ready && <div className="speaking-hints">
         <button type="button" className="button button-outline" onClick={() => {
           if (!usedHint) void getActiveProfileId().then((id) => appendEvent(id, "lifeline_used", { v: 1, sentence_id: sentence.id })).catch(() => {});
           setUsedHint(true); setHint(!hint);
@@ -90,7 +91,7 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
           Xem gợi ý tiếng Việt
         </button>
         {hint && <p>{sentence.vi_hint}</p>}
-      </>}
+      </div>}
       {step < 5 && <button type="button" className="button button-outline" disabled={!ready}
         onClick={() => {
           if (step === 1 && imitation === 0) setImitation(1);

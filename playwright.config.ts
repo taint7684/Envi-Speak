@@ -5,7 +5,7 @@ export default defineConfig({
   timeout: 90_000,
   use: {
     baseURL: "http://localhost:3000",
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 1280, height: 800 },
   },
   webServer: {
     command: "npm run dev -- --hostname localhost --port 3000",

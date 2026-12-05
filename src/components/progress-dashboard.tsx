@@ -69,12 +69,25 @@ export function ProgressDashboard() {
           <dt>Nói với người thật</dt><dd>{data.study.realWorld} lần</dd>
           <dt>Đoạn tiếng Việt ước tính</dt><dd>{data.study.estimatedVietnamese ?? "—"}</dd>
           <dt>Lần mở phao</dt><dd>{data.study.lifelines} · Tuần này {data.study.thisWeekLifelines} · Tuần trước {data.study.lastWeekLifelines}</dd>
+          <dt>Phao mỗi 10 phút nói tuần này</dt><dd>{data.study.weekLifelinesPerTenMinutes ?? "—"}</dd>
+          <dt>Lần dừng trên 3 giây trong lượt đã đo tuần này</dt><dd>{data.study.weekPauseCount ?? "—"}</dd>
           <dt>XP</dt><dd>{data.study.xp}</dd>
         </dl>
         {data.study.latency.length > 0 && <ul>{data.study.latency.map(({ layer, ms }) =>
           <li key={layer}>Onset {layer}: {ms} ms</li>)}</ul>}
         <Link className="button button-outline" href="/milestones">Mirror, Real-World và đánh giá</Link>
       </section>}
+      <details className="sentence-card">
+        <summary>Mục tiêu luyện nói B2 trong app</summary>
+        <ul>
+          <li>Nói liền mạch 2–3 phút về đề tài quen, có ý kiến, lý do và ví dụ.</li>
+          <li>Trò chuyện 15–20 phút với người thật. Tập xin nhắc lại, xác nhận, hỏi nghĩa và nói vòng.</li>
+          <li>Cập nhật tiến độ, hỏi sâu yêu cầu, chốt ý khách hàng, bất đồng lịch sự và giải thích luồng hệ thống cùng rủi ro.</li>
+          <li>Bắt đầu nói trong 2 giây với câu quen. Trong 10 phút, tối đa 2 lần dừng trên 3 giây và 0 từ tiếng Việt.</li>
+          <li>Phát âm rõ âm cuối và trọng âm từ để người nghe nắm đúng ý ngay lần đầu.</li>
+        </ul>
+        <p>Dùng các mốc này để tự theo dõi bài luyện. Chứng chỉ B2 cần đánh giá riêng.</p>
+      </details>
 
       <section className="progress-empty-card">
         <div className="progress-illustration" aria-hidden="true">

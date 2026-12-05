@@ -109,6 +109,30 @@ for (const { id, title, goal, opening, twist, followup } of missions) {
   checkFields("Mission", id, [title, goal, opening, twist, followup]);
 }
 
+const speaking = read("data/speaking_topics.json");
+verifySet("AI Speaking", speaking, 30);
+const speakingTerms = new Set(["demo", "it"]);
+const speakingQuestions = speaking.flatMap(({ id, review_status: status, levels }) => {
+  if (status !== "draft" || levels.length !== 3 || levels.some((level) => level.length !== 5)) {
+    errors.push(`${id}: expected three draft levels with five questions each`);
+  }
+  return levels.flat().map((item, index) => {
+    const fields = [item.question, item.model, item.chunk];
+    if (!item.vi?.trim()) errors.push(`${id}: missing Vietnamese hint`);
+    checkFields("AI Speaking", `${id}:${index + 1}`, fields, true);
+    if (!countOnly) {
+      const words = fields.flatMap(tokenize);
+      const outside = words.flatMap(unlisted);
+      const invalid = [...new Set(outside.filter((word) => !speakingTerms.has(word)))];
+      if (invalid.length || outside.length > 0.05 * words.length) {
+        errors.push(`${id}:${index + 1}: ${invalid.join(", ") || "IT vocabulary exceeds 5%"}`);
+      }
+    }
+    return item.question;
+  });
+});
+if (new Set(speakingQuestions).size !== 450) errors.push("AI Speaking: expected 450 distinct questions");
+
 const reading = read("data/reading_passages.json");
 verifySet("Reading", reading, 90);
 if (new Set(reading.map(({ paragraphs }) => paragraphs.join(" "))).size !== reading.length) errors.push("Reading: duplicate passage");
@@ -129,6 +153,7 @@ for (const { id, title, level, paragraphs, chunks, questions, summary } of readi
 }
 
 console.log(`Reflex ${sentences.length} (PDF ${pdf.length}, AI ${generated.length}) | Picture Talk ${pictures.length} | Shadowing ${shadowing.length} | Mission ${missions.length} | Reading ${reading.length}`);
+console.log(`AI Speaking ${speaking.length} chủ đề | ${speakingQuestions.length} câu hỏi nháp`);
 if (pdf.length) console.log(`Ngoại lệ giao tiếp: ${pdf.length} câu PDF được miễn kiểm danh sách 3.000 từ.`);
 for (const [group, words] of outside) {
   const affected = new Set([...words.values()].flatMap((ids) => [...ids]));

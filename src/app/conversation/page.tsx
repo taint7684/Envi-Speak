@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
-import { getSupabaseClient } from "@/lib/supabase";
+import { askAi, transcribeWithAi } from "@/lib/ai-client";
+import { connectionLost } from "@/components/connection-gate";
 import type { ConversationMode } from "@/lib/ai-router";
 import { appendEvent } from "@/lib/db";
 import missions from "../../../data/missions.json";
@@ -22,25 +23,11 @@ const scenarios = {
   },
 };
 type Message = { role: "assistant" | "user"; content: string };
-
-async function ask(body: FormData | {
-  enabled: true; mode: ConversationMode; messages: Message[]; missionId?: string;
-}, signal: AbortSignal) {
-  const { data } = await getSupabaseClient().auth.getSession();
-  if (signal.aborted || !data.session) throw new Error("Unavailable");
-  const headers: Record<string, string> = { Authorization: `Bearer ${data.session.access_token}` };
-  if (!(body instanceof FormData)) headers["Content-Type"] = "application/json";
-  const response = await fetch("/api/conversation", {
-    method: "POST", headers, signal, body: body instanceof FormData ? body : JSON.stringify(body),
-  });
-  if (!response.ok) throw new Error("Unavailable");
-  const result = await response.json() as { text?: string };
-  if (!result.text) throw new Error("Unavailable");
-  return result.text;
-}
+type TalkMode = Exclude<ConversationMode, "speaking">;
 
 export default function ConversationPage() {
-  const [mode, setMode] = useState<ConversationMode>("free");
+  const [level, setLevel] = useState<"basic" | "intermediate" | "advanced">("basic");
+  const [mode, setMode] = useState<TalkMode>("free");
   const [missionIndex, setMissionIndex] = useState(0);
   const [enabled, setEnabled] = useState(false);
   const [prompt, setPrompt] = useState(scenarios.free.opening);
@@ -53,7 +40,17 @@ export default function ConversationPage() {
   const active = useRef<AbortController | null>(null);
   const enabledRef = useRef(false);
   const context = useRef<Message[]>([]);
-  useEffect(() => () => active.current?.abort(), []);
+  useEffect(() => {
+    const pause = () => {
+      if (!enabledRef.current) return;
+      active.current?.abort();
+      enabledRef.current = false;
+      setEnabled(false);
+      setNotice("Bạn có thể tiếp tục với Luyện thường.");
+    };
+    window.addEventListener(connectionLost, pause);
+    return () => { window.removeEventListener(connectionLost, pause); active.current?.abort(); };
+  }, []);
 
   function toggle(value: boolean) {
     enabledRef.current = value;
@@ -61,7 +58,7 @@ export default function ConversationPage() {
     if (!value) active.current?.abort();
   }
 
-  function choose(value: ConversationMode, index = missionIndex) {
+  function choose(value: TalkMode, index = missionIndex) {
     active.current?.abort();
     context.current = [];
     setMode(value);
@@ -104,17 +101,15 @@ export default function ConversationPage() {
     const profileId = await getActiveProfileId();
     const exerciseId = mode === "mission" ? missions[missionIndex].id : `conversation-${mode}`;
     const recordingId = await saveRecording(profileId, exerciseId, capture.blob, capture.onset, {
-      module: `conversation-${mode}`, duration: capture.duration, longest: capture.longest, completeSentence: false,
+      module: `conversation-${mode}`, duration: capture.duration, longest: capture.longest,
+      pauses: capture.pauses, completeSentence: false,
     });
     setLearnerSeconds((seconds) => seconds + capture.duration);
     if (!useAi || !enabledRef.current || controller.signal.aborted) return;
     const timeout = window.setTimeout(() => controller.abort("timeout"), 8000);
     setNotice("Đang chuẩn bị lượt tiếp theo…");
     try {
-      const audio = new FormData();
-      audio.append("enabled", "true");
-      audio.append("audio", capture.blob, capture.blob.type.includes("mp4") ? "turn.mp4" : "turn.webm");
-      const transcript = await ask(audio, controller.signal);
+      const transcript = await transcribeWithAi(capture.blob, controller.signal);
       void appendEvent(profileId, "speech_analysis", {
         v: 1, recording_id: recordingId,
         word_count: transcript.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu)?.length ?? 0,
@@ -125,7 +120,12 @@ export default function ConversationPage() {
       const userMessage: Message = { role: "user", content: transcript };
       const messages = [...context.current, userMessage].slice(-12);
       const missionId = mode === "mission" ? missions[missionIndex].id : undefined;
-      const text = await ask({ enabled: true, mode, missionId, messages }, controller.signal);
+      const turns = messages.filter((message) => message.role === "user").slice(-3);
+      const shortTurns = turns.filter((message) => message.content.trim().split(/\s+/).length < 9);
+      const replyLevel = mode === "free" && shortTurns.length >= 2
+        ? (level === "advanced" ? "intermediate" : "basic")
+        : level;
+      const text = await askAi({ enabled: true, mode, missionId, messages, level: replyLevel }, controller.signal);
       if (!enabledRef.current || controller.signal.aborted) return;
       context.current = [...messages, { role: "assistant", content: text }];
       setReply(text);
@@ -146,7 +146,7 @@ export default function ConversationPage() {
 
   const total = learnerSeconds + partnerSeconds;
   return <div className="page-stack">
-    <h1>Hội thoại</h1>
+    <h1>Free Talk AI</h1>
     <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
     <div className="sentence-actions">
       {(["free", "coach", "mission"] as const).map((value, index) =>
@@ -163,6 +163,19 @@ export default function ConversationPage() {
       </select></label>
       <p lang="en">{missions[missionIndex].goal}</p>
     </>}
+    {mode === "free" && <label>Trình độ <select value={level} onChange={(event) => setLevel(event.target.value as typeof level)}>
+      <option value="basic">A2</option>
+      <option value="intermediate">B1</option>
+      <option value="advanced">B2</option>
+    </select></label>}
+    {mode === "free" && <details className="speaking-hints"><summary>Cụm từ giữ nhịp hội thoại</summary>
+      <ul lang="en">
+        <li>Could you say that again?</li>
+        <li>Do you mean that …?</li>
+        <li>What does that word mean?</li>
+        <li>It’s the thing you use to …</li>
+      </ul>
+    </details>}
     {notice && <p role="status">{notice}</p>}
     {!ended && <>
       <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} />

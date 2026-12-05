@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { appendEvent, getLocalDb, type LocalRecording } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
+import { B2Assessment } from "@/components/b2-assessment";
 import { northStar } from "@/lib/north-star";
 import { saveRecording } from "@/lib/recordings";
 
@@ -12,17 +13,6 @@ const mirrorPrompts = [
   "Describe what you do at work in about one minute.",
   "Tell me about your weekend in about one minute.",
   "Tell a short story about something you learned this week.",
-];
-const milestones = [1, 30, 60, 90, 135, 180];
-const assessmentPrompts = [
-  "Describe a familiar place and what you do there.",
-  "Tell a short story about a challenge you faced and what happened next.",
-  "Give your opinion about working from home. Explain why and give an example.",
-];
-const canDo = [
-  "I can explain my main point clearly.",
-  "I can connect ideas and give an example.",
-  "I can continue speaking when I forget a word.",
 ];
 const missions = [
   "Record a 60-second voice note and share it with a friend when ready.",
@@ -53,11 +43,8 @@ function AudioRecording({ recording }: { recording: LocalRecording }) {
 export default function MilestonesPage() {
   const [mode, setMode] = useState<"mirror" | "real" | "assessment">("mirror");
   const [mirror, setMirror] = useState<LocalRecording[]>([]);
-  const [assessments, setAssessments] = useState<string[]>([]);
   const [dayIndex, setDayIndex] = useState(1);
   const [prompt, setPrompt] = useState(0);
-  const [milestone, setMilestone] = useState(1);
-  const [checks, setChecks] = useState<boolean[]>([false, false, false]);
   const [before, setBefore] = useState(5);
   const [after, setAfter] = useState(5);
   const [note, setNote] = useState("");
@@ -74,7 +61,6 @@ export default function MilestonesPage() {
       ]);
       if (mounted) {
         setMirror(recordings.filter((recording) => recording.sentenceId.startsWith("mirror:")));
-        setAssessments(recordings.filter((recording) => recording.sentenceId.startsWith("assessment:")).map(({ sentenceId }) => sentenceId));
         setDayIndex(northStar(events).dayIndex);
       }
     }).catch(() => { if (mounted) setStatus("Bạn có thể mở lại để thử tiếp."); });
@@ -87,20 +73,12 @@ export default function MilestonesPage() {
   const baseline = mirror.filter((recording) => recording.sentenceId === `mirror:1:${prompt}`).sort(byDate)[0];
   const latest = mirror.filter((recording) => recording.sentenceId === current).sort(byDate).at(-1);
   const phase = dayIndex <= 30 ? 0 : dayIndex <= 60 ? 1 : dayIndex <= 90 ? 2 : dayIndex <= 135 ? 3 : 4;
-  const assessmentLevel = milestone <= 30 ? "L1" : milestone <= 90 ? "L2" : "L3";
-  const assessmentSaved = new Set(assessments.filter((id) => id.startsWith(`assessment:${milestone}:`)));
 
   async function save(turn: CapturedTurn) {
     const profileId = await getActiveProfileId();
-    const ref = mode === "mirror" ? current : `assessment:${milestone}:${prompt}`;
-    const id = await saveRecording(profileId, ref, turn.blob, turn.onset, {
-      module: mode, duration: turn.duration, longest: turn.longest,
-      ...(mode === "assessment" ? { layer: assessmentLevel } : {}), completeSentence: false,
+    const id = await saveRecording(profileId, current, turn.blob, turn.onset, {
+      module: "mirror", duration: turn.duration, longest: turn.longest, completeSentence: false,
     });
-    if (mode === "assessment") {
-      setAssessments((old) => old.includes(ref) ? old : [...old, ref]);
-      return;
-    }
     const recording = await getLocalDb().recordings.get(id);
     if (!recording) return;
     const updated = [...mirror, recording];
@@ -117,12 +95,8 @@ export default function MilestonesPage() {
     setBusy(true);
     try {
       const id = await getActiveProfileId();
-      if (mode === "real") {
-        await appendEvent(id, "real_world_completed", { v: 1, phase: phase + 1, before, after, note: note.trim() });
-        setNote("");
-      } else {
-        await appendEvent(id, "assessment_completed", { v: 1, milestone, checks });
-      }
+      await appendEvent(id, "real_world_completed", { v: 1, phase: phase + 1, before, after, note: note.trim() });
+      setNote("");
       setStatus("Đã lưu.");
     } catch {
       setStatus("Bạn có thể thử lưu lại.");
@@ -151,28 +125,15 @@ export default function MilestonesPage() {
       <button type="button" className="button button-primary"
         disabled={busy || !note.trim() || ![before, after].every((value) => Number.isInteger(value) && value >= 1 && value <= 10)}
         onClick={() => void saveReflection()}>Lưu nhiệm vụ</button>
-    </section> : <>
-      {mode === "assessment" && <label>Mốc <select value={milestone} onChange={(event) => {
-        setMilestone(Number(event.target.value)); setChecks([false, false, false]);
-      }}>{milestones.map((value) => <option key={value} value={value}>{value === 1 ? "Baseline" : `Ngày ${value}`}</option>)}</select></label>}
+    </section> : mode === "assessment" ? <B2Assessment /> : <>
       <label>Câu luyện <select value={prompt} onChange={(event) => setPrompt(Number(event.target.value))}>
-        {(mode === "mirror" ? mirrorPrompts : assessmentPrompts).map((item, i) => <option key={item} value={i}>{item}</option>)}
+        {mirrorPrompts.map((item, i) => <option key={item} value={i}>{item}</option>)}
       </select></label>
-      <PracticeRecorder key={`${mode}:${prompt}:${milestone}`}
-        maxSeconds={mode === "mirror" ? 60 : undefined}
-        cue={mode === "mirror" ? mirrorPrompts[prompt] : assessmentPrompts[prompt]} onSave={save} />
-      {mode === "mirror" ? <div className="mode-grid">
+      <PracticeRecorder key={prompt} maxSeconds={60} cue={mirrorPrompts[prompt]} onSave={save} />
+      <div className="mode-grid">
         <section className="sentence-card"><h2>Tuần 1</h2>{baseline ? <AudioRecording recording={baseline} /> : <p>Bản ghi sẽ hiện sau khi bạn luyện.</p>}</section>
         <section className="sentence-card"><h2>Tuần hiện tại ({week})</h2>{latest ? <AudioRecording recording={latest} /> : <p>Ghi một lượt để nghe lại.</p>}</section>
-      </div> : <section className="sentence-card">
-        <h2>Tự đánh giá · {assessmentLevel}</h2>
-        {canDo.map((text, i) => <label key={text} lang="en">
-          <input type="checkbox" checked={checks[i]} onChange={(event) => setChecks((old) =>
-            old.map((item, index) => index === i ? event.target.checked : item))} /> {text}
-        </label>)}
-        <button type="button" className="button button-outline" disabled={busy || assessmentSaved.size < 3}
-          onClick={() => void saveReflection()}>Lưu đánh giá</button>
-      </section>}
+      </div>
     </>}
     {status && <p role="status">{status}</p>}
   </div>;

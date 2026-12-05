@@ -1,0 +1,3092 @@
+[
+  {
+    "id": "speaking-01",
+    "title": "Làm quen và giới thiệu bản thân",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you introduce yourself to someone new?",
+          "vi": "Bạn làm thế nào để giới thiệu bản thân với người mới?",
+          "model": "First, I …",
+          "chunk": "introduce yourself to someone new"
+        },
+        {
+          "question": "When do you need to ask someone about their work?",
+          "vi": "Khi nào bạn cần hỏi ai đó về công việc của họ?",
+          "model": "I usually do that when …",
+          "chunk": "ask someone about their work"
+        },
+        {
+          "question": "What can you say when you need to start a conversation at an event?",
+          "vi": "Bạn có thể nói gì khi cần bắt chuyện tại một sự kiện?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "start a conversation at an event"
+        },
+        {
+          "question": "What helps you find something you both enjoy?",
+          "vi": "Điều gì giúp bạn tìm điểm chung về sở thích?",
+          "model": "It helps to …",
+          "chunk": "find something you both enjoy"
+        },
+        {
+          "question": "Who could help you end a first conversation in a warm way?",
+          "vi": "Ai có thể giúp bạn kết thúc cuộc trò chuyện đầu tiên một cách lịch sự?",
+          "model": "I could ask … to help me.",
+          "chunk": "end a first conversation in a warm way"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to introduce yourself to someone new. What happened next?",
+          "vi": "Kể về một lần bạn phải giới thiệu bản thân với người mới. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "introduce yourself to someone new"
+        },
+        {
+          "question": "How would you help a friend learn to ask someone about their work?",
+          "vi": "Bạn sẽ giúp một người bạn học cách hỏi ai đó về công việc của họ như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "ask someone about their work"
+        },
+        {
+          "question": "What could make it difficult to start a conversation at an event, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc bắt chuyện tại một sự kiện khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "start a conversation at an event"
+        },
+        {
+          "question": "Compare two ways to find something you both enjoy. Which works better for you?",
+          "vi": "So sánh hai cách để tìm điểm chung về sở thích. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "find something you both enjoy"
+        },
+        {
+          "question": "What would you do differently the next time you need to end a first conversation in a warm way?",
+          "vi": "Lần tới khi cần kết thúc cuộc trò chuyện đầu tiên một cách lịch sự, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "end a first conversation in a warm way"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to introduce yourself to someone new? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố giới thiệu bản thân với người mới? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "introduce yourself to someone new"
+        },
+        {
+          "question": "Suppose you have half the usual time to ask someone about their work. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để hỏi ai đó về công việc của họ. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "ask someone about their work"
+        },
+        {
+          "question": "Two people disagree about the best way to start a conversation at an event. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để bắt chuyện tại một sự kiện. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "start a conversation at an event"
+        },
+        {
+          "question": "When is the obvious approach to find something you both enjoy a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để tìm điểm chung về sở thích lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "find something you both enjoy"
+        },
+        {
+          "question": "Propose a principle for people who need to end a first conversation in a warm way. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần kết thúc cuộc trò chuyện đầu tiên một cách lịch sự. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "end a first conversation in a warm way"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-02",
+    "title": "Gia đình",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you describe a family tradition?",
+          "vi": "Bạn làm thế nào để mô tả một truyền thống gia đình?",
+          "model": "First, I …",
+          "chunk": "describe a family tradition"
+        },
+        {
+          "question": "When do you need to help a relative with a task?",
+          "vi": "Khi nào bạn cần giúp một người thân làm một việc?",
+          "model": "I usually do that when …",
+          "chunk": "help a relative with a task"
+        },
+        {
+          "question": "What can you say when you need to plan a family visit?",
+          "vi": "Bạn có thể nói gì khi cần lên kế hoạch thăm gia đình?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "plan a family visit"
+        },
+        {
+          "question": "What helps you share news with your family?",
+          "vi": "Điều gì giúp bạn chia sẻ tin tức với gia đình?",
+          "model": "It helps to …",
+          "chunk": "share news with your family"
+        },
+        {
+          "question": "Who could help you make time for your family?",
+          "vi": "Ai có thể giúp bạn dành thời gian cho gia đình?",
+          "model": "I could ask … to help me.",
+          "chunk": "make time for your family"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to describe a family tradition. What happened next?",
+          "vi": "Kể về một lần bạn phải mô tả một truyền thống gia đình. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "describe a family tradition"
+        },
+        {
+          "question": "How would you help a friend learn to help a relative with a task?",
+          "vi": "Bạn sẽ giúp một người bạn học cách giúp một người thân làm một việc như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "help a relative with a task"
+        },
+        {
+          "question": "What could make it difficult to plan a family visit, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc lên kế hoạch thăm gia đình khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "plan a family visit"
+        },
+        {
+          "question": "Compare two ways to share news with your family. Which works better for you?",
+          "vi": "So sánh hai cách để chia sẻ tin tức với gia đình. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "share news with your family"
+        },
+        {
+          "question": "What would you do differently the next time you need to make time for your family?",
+          "vi": "Lần tới khi cần dành thời gian cho gia đình, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "make time for your family"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to describe a family tradition? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố mô tả một truyền thống gia đình? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "describe a family tradition"
+        },
+        {
+          "question": "Suppose you have half the usual time to help a relative with a task. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để giúp một người thân làm một việc. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "help a relative with a task"
+        },
+        {
+          "question": "Two people disagree about the best way to plan a family visit. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để lên kế hoạch thăm gia đình. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "plan a family visit"
+        },
+        {
+          "question": "When is the obvious approach to share news with your family a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để chia sẻ tin tức với gia đình lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "share news with your family"
+        },
+        {
+          "question": "Propose a principle for people who need to make time for your family. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần dành thời gian cho gia đình. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "make time for your family"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-03",
+    "title": "Bạn bè",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you make a new friend?",
+          "vi": "Bạn làm thế nào để kết bạn mới?",
+          "model": "First, I …",
+          "chunk": "make a new friend"
+        },
+        {
+          "question": "When do you need to keep in touch with an old friend?",
+          "vi": "Khi nào bạn cần giữ liên lạc với bạn cũ?",
+          "model": "I usually do that when …",
+          "chunk": "keep in touch with an old friend"
+        },
+        {
+          "question": "What can you say when you need to support a friend who feels down?",
+          "vi": "Bạn có thể nói gì khi cần động viên một người bạn đang buồn?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "support a friend who feels down"
+        },
+        {
+          "question": "What helps you help a friend understand what you meant?",
+          "vi": "Điều gì giúp bạn giải quyết hiểu lầm với bạn?",
+          "model": "It helps to …",
+          "chunk": "help a friend understand what you meant"
+        },
+        {
+          "question": "Who could help you introduce two friends to each other?",
+          "vi": "Ai có thể giúp bạn giới thiệu hai người bạn với nhau?",
+          "model": "I could ask … to help me.",
+          "chunk": "introduce two friends to each other"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to make a new friend. What happened next?",
+          "vi": "Kể về một lần bạn phải kết bạn mới. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "make a new friend"
+        },
+        {
+          "question": "How would you help a friend learn to keep in touch with an old friend?",
+          "vi": "Bạn sẽ giúp một người bạn học cách giữ liên lạc với bạn cũ như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "keep in touch with an old friend"
+        },
+        {
+          "question": "What could make it difficult to support a friend who feels down, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc động viên một người bạn đang buồn khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "support a friend who feels down"
+        },
+        {
+          "question": "Compare two ways to help a friend understand what you meant. Which works better for you?",
+          "vi": "So sánh hai cách để giải quyết hiểu lầm với bạn. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "help a friend understand what you meant"
+        },
+        {
+          "question": "What would you do differently the next time you need to introduce two friends to each other?",
+          "vi": "Lần tới khi cần giới thiệu hai người bạn với nhau, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "introduce two friends to each other"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to make a new friend? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố kết bạn mới? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "make a new friend"
+        },
+        {
+          "question": "Suppose you have half the usual time to keep in touch with an old friend. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để giữ liên lạc với bạn cũ. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "keep in touch with an old friend"
+        },
+        {
+          "question": "Two people disagree about the best way to support a friend who feels down. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để động viên một người bạn đang buồn. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "support a friend who feels down"
+        },
+        {
+          "question": "When is the obvious approach to help a friend understand what you meant a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giải quyết hiểu lầm với bạn lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "help a friend understand what you meant"
+        },
+        {
+          "question": "Propose a principle for people who need to introduce two friends to each other. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần giới thiệu hai người bạn với nhau. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "introduce two friends to each other"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-04",
+    "title": "Thói quen hằng ngày",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you get ready in the morning?",
+          "vi": "Bạn làm thế nào để chuẩn bị vào buổi sáng?",
+          "model": "First, I …",
+          "chunk": "get ready in the morning"
+        },
+        {
+          "question": "When do you need to plan your day?",
+          "vi": "Khi nào bạn cần lên kế hoạch cho ngày?",
+          "model": "I usually do that when …",
+          "chunk": "plan your day"
+        },
+        {
+          "question": "What can you say when you need to take a break at work?",
+          "vi": "Bạn có thể nói gì khi cần nghỉ giải lao khi làm việc?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "take a break at work"
+        },
+        {
+          "question": "What helps you keep track of small tasks?",
+          "vi": "Điều gì giúp bạn theo dõi việc nhỏ?",
+          "model": "It helps to …",
+          "chunk": "keep track of small tasks"
+        },
+        {
+          "question": "Who could help you prepare for the next day?",
+          "vi": "Ai có thể giúp bạn chuẩn bị cho ngày hôm sau?",
+          "model": "I could ask … to help me.",
+          "chunk": "prepare for the next day"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to get ready in the morning. What happened next?",
+          "vi": "Kể về một lần bạn phải chuẩn bị vào buổi sáng. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "get ready in the morning"
+        },
+        {
+          "question": "How would you help a friend learn to plan your day?",
+          "vi": "Bạn sẽ giúp một người bạn học cách lên kế hoạch cho ngày như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "plan your day"
+        },
+        {
+          "question": "What could make it difficult to take a break at work, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc nghỉ giải lao khi làm việc khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "take a break at work"
+        },
+        {
+          "question": "Compare two ways to keep track of small tasks. Which works better for you?",
+          "vi": "So sánh hai cách để theo dõi việc nhỏ. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "keep track of small tasks"
+        },
+        {
+          "question": "What would you do differently the next time you need to prepare for the next day?",
+          "vi": "Lần tới khi cần chuẩn bị cho ngày hôm sau, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "prepare for the next day"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to get ready in the morning? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chuẩn bị vào buổi sáng? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "get ready in the morning"
+        },
+        {
+          "question": "Suppose you have half the usual time to plan your day. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để lên kế hoạch cho ngày. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "plan your day"
+        },
+        {
+          "question": "Two people disagree about the best way to take a break at work. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để nghỉ giải lao khi làm việc. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "take a break at work"
+        },
+        {
+          "question": "When is the obvious approach to keep track of small tasks a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để theo dõi việc nhỏ lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "keep track of small tasks"
+        },
+        {
+          "question": "Propose a principle for people who need to prepare for the next day. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chuẩn bị cho ngày hôm sau. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "prepare for the next day"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-05",
+    "title": "Sở thích và thời gian rảnh",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you find a new hobby?",
+          "vi": "Bạn làm thế nào để tìm một sở thích mới?",
+          "model": "First, I …",
+          "chunk": "find a new hobby"
+        },
+        {
+          "question": "When do you need to make time to practice a hobby?",
+          "vi": "Khi nào bạn cần dành thời gian cho sở thích?",
+          "model": "I usually do that when …",
+          "chunk": "make time to practice a hobby"
+        },
+        {
+          "question": "What can you say when you need to read a favorite story again?",
+          "vi": "Bạn có thể nói gì khi cần đọc lại một câu chuyện yêu thích?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "read a favorite story again"
+        },
+        {
+          "question": "What helps you invite someone to try your hobby?",
+          "vi": "Điều gì giúp bạn mời ai đó thử sở thích của bạn?",
+          "model": "It helps to …",
+          "chunk": "invite someone to try your hobby"
+        },
+        {
+          "question": "Who could help you choose between a quiet evening and a group activity?",
+          "vi": "Ai có thể giúp bạn chọn giữa một buổi tối yên tĩnh và hoạt động nhóm?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose between a quiet evening and a group activity"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to find a new hobby. What happened next?",
+          "vi": "Kể về một lần bạn phải tìm một sở thích mới. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "find a new hobby"
+        },
+        {
+          "question": "How would you help a friend learn to make time to practice a hobby?",
+          "vi": "Bạn sẽ giúp một người bạn học cách dành thời gian cho sở thích như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "make time to practice a hobby"
+        },
+        {
+          "question": "What could make it difficult to read a favorite story again, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc đọc lại một câu chuyện yêu thích khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "read a favorite story again"
+        },
+        {
+          "question": "Compare two ways to invite someone to try your hobby. Which works better for you?",
+          "vi": "So sánh hai cách để mời ai đó thử sở thích của bạn. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "invite someone to try your hobby"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose between a quiet evening and a group activity?",
+          "vi": "Lần tới khi cần chọn giữa một buổi tối yên tĩnh và hoạt động nhóm, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose between a quiet evening and a group activity"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to find a new hobby? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố tìm một sở thích mới? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "find a new hobby"
+        },
+        {
+          "question": "Suppose you have half the usual time to make time to practice a hobby. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để dành thời gian cho sở thích. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "make time to practice a hobby"
+        },
+        {
+          "question": "Two people disagree about the best way to read a favorite story again. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để đọc lại một câu chuyện yêu thích. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "read a favorite story again"
+        },
+        {
+          "question": "When is the obvious approach to invite someone to try your hobby a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để mời ai đó thử sở thích của bạn lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "invite someone to try your hobby"
+        },
+        {
+          "question": "Propose a principle for people who need to choose between a quiet evening and a group activity. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn giữa một buổi tối yên tĩnh và hoạt động nhóm. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose between a quiet evening and a group activity"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-06",
+    "title": "Cuối tuần và ngày nghỉ",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you plan a weekend at home?",
+          "vi": "Bạn làm thế nào để lên kế hoạch cho cuối tuần ở nhà?",
+          "model": "First, I …",
+          "chunk": "plan a weekend at home"
+        },
+        {
+          "question": "When do you need to take a short day trip?",
+          "vi": "Khi nào bạn cần đi chơi trong ngày?",
+          "model": "I usually do that when …",
+          "chunk": "take a short day trip"
+        },
+        {
+          "question": "What can you say when you need to catch up on work you have not finished?",
+          "vi": "Bạn có thể nói gì khi cần làm nốt những việc còn dở?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "catch up on work you have not finished"
+        },
+        {
+          "question": "What helps you spend a day without a schedule?",
+          "vi": "Điều gì giúp bạn dành một ngày không theo lịch?",
+          "model": "It helps to …",
+          "chunk": "spend a day without a schedule"
+        },
+        {
+          "question": "Who could help you change your weekend plans at the last minute?",
+          "vi": "Ai có thể giúp bạn đổi kế hoạch cuối tuần vào phút chót?",
+          "model": "I could ask … to help me.",
+          "chunk": "change your weekend plans at the last minute"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to plan a weekend at home. What happened next?",
+          "vi": "Kể về một lần bạn phải lên kế hoạch cho cuối tuần ở nhà. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "plan a weekend at home"
+        },
+        {
+          "question": "How would you help a friend learn to take a short day trip?",
+          "vi": "Bạn sẽ giúp một người bạn học cách đi chơi trong ngày như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "take a short day trip"
+        },
+        {
+          "question": "What could make it difficult to catch up on work you have not finished, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc làm nốt những việc còn dở khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "catch up on work you have not finished"
+        },
+        {
+          "question": "Compare two ways to spend a day without a schedule. Which works better for you?",
+          "vi": "So sánh hai cách để dành một ngày không theo lịch. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "spend a day without a schedule"
+        },
+        {
+          "question": "What would you do differently the next time you need to change your weekend plans at the last minute?",
+          "vi": "Lần tới khi cần đổi kế hoạch cuối tuần vào phút chót, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "change your weekend plans at the last minute"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to plan a weekend at home? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố lên kế hoạch cho cuối tuần ở nhà? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "plan a weekend at home"
+        },
+        {
+          "question": "Suppose you have half the usual time to take a short day trip. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để đi chơi trong ngày. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "take a short day trip"
+        },
+        {
+          "question": "Two people disagree about the best way to catch up on work you have not finished. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để làm nốt những việc còn dở. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "catch up on work you have not finished"
+        },
+        {
+          "question": "When is the obvious approach to spend a day without a schedule a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để dành một ngày không theo lịch lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "spend a day without a schedule"
+        },
+        {
+          "question": "Propose a principle for people who need to change your weekend plans at the last minute. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần đổi kế hoạch cuối tuần vào phút chót. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "change your weekend plans at the last minute"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-07",
+    "title": "Thời tiết và các mùa",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you prepare for a day of rain?",
+          "vi": "Bạn làm thế nào để chuẩn bị cho ngày mưa?",
+          "model": "First, I …",
+          "chunk": "prepare for a day of rain"
+        },
+        {
+          "question": "When do you need to choose clothes for hot weather?",
+          "vi": "Khi nào bạn cần chọn quần áo khi trời nóng?",
+          "model": "I usually do that when …",
+          "chunk": "choose clothes for hot weather"
+        },
+        {
+          "question": "What can you say when you need to adjust your plans during a storm?",
+          "vi": "Bạn có thể nói gì khi cần điều chỉnh kế hoạch khi trời giông?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "adjust your plans during a storm"
+        },
+        {
+          "question": "What helps you choose the best season for a trip?",
+          "vi": "Điều gì giúp bạn chọn mùa tốt nhất để đi du lịch?",
+          "model": "It helps to …",
+          "chunk": "choose the best season for a trip"
+        },
+        {
+          "question": "Who could help you help someone get ready for a cold day?",
+          "vi": "Ai có thể giúp bạn giúp ai đó chuẩn bị cho ngày lạnh?",
+          "model": "I could ask … to help me.",
+          "chunk": "help someone get ready for a cold day"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to prepare for a day of rain. What happened next?",
+          "vi": "Kể về một lần bạn phải chuẩn bị cho ngày mưa. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "prepare for a day of rain"
+        },
+        {
+          "question": "How would you help a friend learn to choose clothes for hot weather?",
+          "vi": "Bạn sẽ giúp một người bạn học cách chọn quần áo khi trời nóng như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "choose clothes for hot weather"
+        },
+        {
+          "question": "What could make it difficult to adjust your plans during a storm, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc điều chỉnh kế hoạch khi trời giông khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "adjust your plans during a storm"
+        },
+        {
+          "question": "Compare two ways to choose the best season for a trip. Which works better for you?",
+          "vi": "So sánh hai cách để chọn mùa tốt nhất để đi du lịch. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "choose the best season for a trip"
+        },
+        {
+          "question": "What would you do differently the next time you need to help someone get ready for a cold day?",
+          "vi": "Lần tới khi cần giúp ai đó chuẩn bị cho ngày lạnh, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "help someone get ready for a cold day"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to prepare for a day of rain? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chuẩn bị cho ngày mưa? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "prepare for a day of rain"
+        },
+        {
+          "question": "Suppose you have half the usual time to choose clothes for hot weather. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để chọn quần áo khi trời nóng. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "choose clothes for hot weather"
+        },
+        {
+          "question": "Two people disagree about the best way to adjust your plans during a storm. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để điều chỉnh kế hoạch khi trời giông. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "adjust your plans during a storm"
+        },
+        {
+          "question": "When is the obvious approach to choose the best season for a trip a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để chọn mùa tốt nhất để đi du lịch lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "choose the best season for a trip"
+        },
+        {
+          "question": "Propose a principle for people who need to help someone get ready for a cold day. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần giúp ai đó chuẩn bị cho ngày lạnh. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "help someone get ready for a cold day"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-08",
+    "title": "Ăn uống và nấu ăn",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you make a simple meal?",
+          "vi": "Bạn làm thế nào để nấu một bữa đơn giản?",
+          "model": "First, I …",
+          "chunk": "make a simple meal"
+        },
+        {
+          "question": "When do you need to show a friend how to cook a dish?",
+          "vi": "Khi nào bạn cần chia sẻ công thức với bạn?",
+          "model": "I usually do that when …",
+          "chunk": "show a friend how to cook a dish"
+        },
+        {
+          "question": "What can you say when you need to choose food for a guest who cannot eat certain things?",
+          "vi": "Bạn có thể nói gì khi cần chọn món cho khách bị dị ứng?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "choose food for a guest who cannot eat certain things"
+        },
+        {
+          "question": "What helps you use food left from another meal?",
+          "vi": "Điều gì giúp bạn tận dụng thức ăn còn lại?",
+          "model": "It helps to …",
+          "chunk": "use food left from another meal"
+        },
+        {
+          "question": "Who could help you plan meals for a busy week?",
+          "vi": "Ai có thể giúp bạn lên thực đơn cho một tuần bận rộn?",
+          "model": "I could ask … to help me.",
+          "chunk": "plan meals for a busy week"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to make a simple meal. What happened next?",
+          "vi": "Kể về một lần bạn phải nấu một bữa đơn giản. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "make a simple meal"
+        },
+        {
+          "question": "How would you help a friend learn to show a friend how to cook a dish?",
+          "vi": "Bạn sẽ giúp một người bạn học cách chia sẻ công thức với bạn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "show a friend how to cook a dish"
+        },
+        {
+          "question": "What could make it difficult to choose food for a guest who cannot eat certain things, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc chọn món cho khách bị dị ứng khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "choose food for a guest who cannot eat certain things"
+        },
+        {
+          "question": "Compare two ways to use food left from another meal. Which works better for you?",
+          "vi": "So sánh hai cách để tận dụng thức ăn còn lại. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "use food left from another meal"
+        },
+        {
+          "question": "What would you do differently the next time you need to plan meals for a busy week?",
+          "vi": "Lần tới khi cần lên thực đơn cho một tuần bận rộn, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "plan meals for a busy week"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to make a simple meal? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố nấu một bữa đơn giản? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "make a simple meal"
+        },
+        {
+          "question": "Suppose you have half the usual time to show a friend how to cook a dish. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để chia sẻ công thức với bạn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "show a friend how to cook a dish"
+        },
+        {
+          "question": "Two people disagree about the best way to choose food for a guest who cannot eat certain things. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để chọn món cho khách bị dị ứng. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "choose food for a guest who cannot eat certain things"
+        },
+        {
+          "question": "When is the obvious approach to use food left from another meal a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để tận dụng thức ăn còn lại lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "use food left from another meal"
+        },
+        {
+          "question": "Propose a principle for people who need to plan meals for a busy week. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần lên thực đơn cho một tuần bận rộn. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "plan meals for a busy week"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-09",
+    "title": "Công việc và học tập (IT/BA)",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you give a short project update?",
+          "vi": "Bạn làm thế nào để cập nhật tiến độ dự án ngắn gọn?",
+          "model": "First, I …",
+          "chunk": "give a short project update"
+        },
+        {
+          "question": "When do you need to check what a requirement means?",
+          "vi": "Khi nào bạn cần kiểm tra ý nghĩa của một yêu cầu?",
+          "model": "I usually do that when …",
+          "chunk": "check what a requirement means"
+        },
+        {
+          "question": "What can you say when you need to explain how a system works to someone outside IT?",
+          "vi": "Bạn có thể nói gì khi cần giải thích cách hệ thống hoạt động cho người ngoài ngành IT?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "explain how a system works to someone outside IT"
+        },
+        {
+          "question": "What helps you handle a change just before you show how a tool works?",
+          "vi": "Điều gì giúp bạn xử lý thay đổi ngay trước buổi demo?",
+          "model": "It helps to …",
+          "chunk": "handle a change just before you show how a tool works"
+        },
+        {
+          "question": "Who could help you explain why you disagree with a project plan?",
+          "vi": "Ai có thể giúp bạn giải thích vì sao bạn không đồng ý với kế hoạch dự án?",
+          "model": "I could ask … to help me.",
+          "chunk": "explain why you disagree with a project plan"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to give a short project update. What happened next?",
+          "vi": "Kể về một lần bạn phải cập nhật tiến độ dự án ngắn gọn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "give a short project update"
+        },
+        {
+          "question": "How would you help a friend learn to check what a requirement means?",
+          "vi": "Bạn sẽ giúp một người bạn học cách kiểm tra ý nghĩa của một yêu cầu như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "check what a requirement means"
+        },
+        {
+          "question": "What could make it difficult to explain how a system works to someone outside IT, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc giải thích cách hệ thống hoạt động cho người ngoài ngành IT khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "explain how a system works to someone outside IT"
+        },
+        {
+          "question": "Compare two ways to handle a change just before you show how a tool works. Which works better for you?",
+          "vi": "So sánh hai cách để xử lý thay đổi ngay trước buổi demo. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "handle a change just before you show how a tool works"
+        },
+        {
+          "question": "What would you do differently the next time you need to explain why you disagree with a project plan?",
+          "vi": "Lần tới khi cần giải thích vì sao bạn không đồng ý với kế hoạch dự án, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "explain why you disagree with a project plan"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to give a short project update? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố cập nhật tiến độ dự án ngắn gọn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "give a short project update"
+        },
+        {
+          "question": "Suppose you have half the usual time to check what a requirement means. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để kiểm tra ý nghĩa của một yêu cầu. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "check what a requirement means"
+        },
+        {
+          "question": "Two people disagree about the best way to explain how a system works to someone outside IT. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để giải thích cách hệ thống hoạt động cho người ngoài ngành IT. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "explain how a system works to someone outside IT"
+        },
+        {
+          "question": "When is the obvious approach to handle a change just before you show how a tool works a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để xử lý thay đổi ngay trước buổi demo lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "handle a change just before you show how a tool works"
+        },
+        {
+          "question": "Propose a principle for people who need to explain why you disagree with a project plan. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần giải thích vì sao bạn không đồng ý với kế hoạch dự án. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "explain why you disagree with a project plan"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-10",
+    "title": "Nhà ở và khu phố",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you describe your neighborhood?",
+          "vi": "Bạn làm thế nào để mô tả khu phố của bạn?",
+          "model": "First, I …",
+          "chunk": "describe your neighborhood"
+        },
+        {
+          "question": "When do you need to look for a place to live?",
+          "vi": "Khi nào bạn cần tìm chỗ ở?",
+          "model": "I usually do that when …",
+          "chunk": "look for a place to live"
+        },
+        {
+          "question": "What can you say when you need to introduce yourself to a neighbor?",
+          "vi": "Bạn có thể nói gì khi cần giới thiệu bản thân với hàng xóm?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "introduce yourself to a neighbor"
+        },
+        {
+          "question": "What helps you discuss noise with a neighbor?",
+          "vi": "Điều gì giúp bạn trao đổi với hàng xóm về tiếng ồn?",
+          "model": "It helps to …",
+          "chunk": "discuss noise with a neighbor"
+        },
+        {
+          "question": "Who could help you choose between living near work and paying less rent?",
+          "vi": "Ai có thể giúp bạn chọn giữa ở gần chỗ làm và trả tiền thuê thấp hơn?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose between living near work and paying less rent"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to describe your neighborhood. What happened next?",
+          "vi": "Kể về một lần bạn phải mô tả khu phố của bạn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "describe your neighborhood"
+        },
+        {
+          "question": "How would you help a friend learn to look for a place to live?",
+          "vi": "Bạn sẽ giúp một người bạn học cách tìm chỗ ở như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "look for a place to live"
+        },
+        {
+          "question": "What could make it difficult to introduce yourself to a neighbor, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc giới thiệu bản thân với hàng xóm khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "introduce yourself to a neighbor"
+        },
+        {
+          "question": "Compare two ways to discuss noise with a neighbor. Which works better for you?",
+          "vi": "So sánh hai cách để trao đổi với hàng xóm về tiếng ồn. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "discuss noise with a neighbor"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose between living near work and paying less rent?",
+          "vi": "Lần tới khi cần chọn giữa ở gần chỗ làm và trả tiền thuê thấp hơn, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose between living near work and paying less rent"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to describe your neighborhood? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố mô tả khu phố của bạn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "describe your neighborhood"
+        },
+        {
+          "question": "Suppose you have half the usual time to look for a place to live. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để tìm chỗ ở. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "look for a place to live"
+        },
+        {
+          "question": "Two people disagree about the best way to introduce yourself to a neighbor. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để giới thiệu bản thân với hàng xóm. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "introduce yourself to a neighbor"
+        },
+        {
+          "question": "When is the obvious approach to discuss noise with a neighbor a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để trao đổi với hàng xóm về tiếng ồn lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "discuss noise with a neighbor"
+        },
+        {
+          "question": "Propose a principle for people who need to choose between living near work and paying less rent. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn giữa ở gần chỗ làm và trả tiền thuê thấp hơn. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose between living near work and paying less rent"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-11",
+    "title": "Đi lại và hỏi đường",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you ask for directions to a station?",
+          "vi": "Bạn làm thế nào để hỏi đường đến nhà ga?",
+          "model": "First, I …",
+          "chunk": "ask for directions to a station"
+        },
+        {
+          "question": "When do you need to explain how to get to your home?",
+          "vi": "Khi nào bạn cần giải thích cách đến nhà bạn?",
+          "model": "I usually do that when …",
+          "chunk": "explain how to get to your home"
+        },
+        {
+          "question": "What can you say when you need to find another route when a road is closed?",
+          "vi": "Bạn có thể nói gì khi cần tìm đường khác khi đường bị đóng?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "find another route when a road is closed"
+        },
+        {
+          "question": "What helps you help a visitor use public transport?",
+          "vi": "Điều gì giúp bạn giúp khách đi phương tiện công cộng?",
+          "model": "It helps to …",
+          "chunk": "help a visitor use public transport"
+        },
+        {
+          "question": "Who could help you decide whether to walk or take a bus?",
+          "vi": "Ai có thể giúp bạn quyết định đi bộ hay đi xe buýt?",
+          "model": "I could ask … to help me.",
+          "chunk": "decide whether to walk or take a bus"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to ask for directions to a station. What happened next?",
+          "vi": "Kể về một lần bạn phải hỏi đường đến nhà ga. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "ask for directions to a station"
+        },
+        {
+          "question": "How would you help a friend learn to explain how to get to your home?",
+          "vi": "Bạn sẽ giúp một người bạn học cách giải thích cách đến nhà bạn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "explain how to get to your home"
+        },
+        {
+          "question": "What could make it difficult to find another route when a road is closed, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc tìm đường khác khi đường bị đóng khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "find another route when a road is closed"
+        },
+        {
+          "question": "Compare two ways to help a visitor use public transport. Which works better for you?",
+          "vi": "So sánh hai cách để giúp khách đi phương tiện công cộng. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "help a visitor use public transport"
+        },
+        {
+          "question": "What would you do differently the next time you need to decide whether to walk or take a bus?",
+          "vi": "Lần tới khi cần quyết định đi bộ hay đi xe buýt, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "decide whether to walk or take a bus"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to ask for directions to a station? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố hỏi đường đến nhà ga? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "ask for directions to a station"
+        },
+        {
+          "question": "Suppose you have half the usual time to explain how to get to your home. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để giải thích cách đến nhà bạn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "explain how to get to your home"
+        },
+        {
+          "question": "Two people disagree about the best way to find another route when a road is closed. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để tìm đường khác khi đường bị đóng. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "find another route when a road is closed"
+        },
+        {
+          "question": "When is the obvious approach to help a visitor use public transport a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giúp khách đi phương tiện công cộng lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "help a visitor use public transport"
+        },
+        {
+          "question": "Propose a principle for people who need to decide whether to walk or take a bus. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần quyết định đi bộ hay đi xe buýt. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "decide whether to walk or take a bus"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-12",
+    "title": "Mua sắm và giá cả",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you ask about the price of an item?",
+          "vi": "Bạn làm thế nào để hỏi giá một món đồ?",
+          "model": "First, I …",
+          "chunk": "ask about the price of an item"
+        },
+        {
+          "question": "When do you need to compare two products in a shop?",
+          "vi": "Khi nào bạn cần so sánh hai sản phẩm tại cửa hàng?",
+          "model": "I usually do that when …",
+          "chunk": "compare two products in a shop"
+        },
+        {
+          "question": "What can you say when you need to ask whether a shop has your size?",
+          "vi": "Bạn có thể nói gì khi cần hỏi cửa hàng có cỡ của bạn không?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "ask whether a shop has your size"
+        },
+        {
+          "question": "What helps you return an item that does not fit?",
+          "vi": "Điều gì giúp bạn trả lại món đồ không vừa?",
+          "model": "It helps to …",
+          "chunk": "return an item that does not fit"
+        },
+        {
+          "question": "Who could help you choose between a cheaper item and a longer-lasting one?",
+          "vi": "Ai có thể giúp bạn chọn giữa món rẻ hơn và món dùng lâu hơn?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose between a cheaper item and a longer-lasting one"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to ask about the price of an item. What happened next?",
+          "vi": "Kể về một lần bạn phải hỏi giá một món đồ. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "ask about the price of an item"
+        },
+        {
+          "question": "How would you help a friend learn to compare two products in a shop?",
+          "vi": "Bạn sẽ giúp một người bạn học cách so sánh hai sản phẩm tại cửa hàng như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "compare two products in a shop"
+        },
+        {
+          "question": "What could make it difficult to ask whether a shop has your size, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc hỏi cửa hàng có cỡ của bạn không khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "ask whether a shop has your size"
+        },
+        {
+          "question": "Compare two ways to return an item that does not fit. Which works better for you?",
+          "vi": "So sánh hai cách để trả lại món đồ không vừa. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "return an item that does not fit"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose between a cheaper item and a longer-lasting one?",
+          "vi": "Lần tới khi cần chọn giữa món rẻ hơn và món dùng lâu hơn, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose between a cheaper item and a longer-lasting one"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to ask about the price of an item? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố hỏi giá một món đồ? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "ask about the price of an item"
+        },
+        {
+          "question": "Suppose you have half the usual time to compare two products in a shop. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để so sánh hai sản phẩm tại cửa hàng. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "compare two products in a shop"
+        },
+        {
+          "question": "Two people disagree about the best way to ask whether a shop has your size. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để hỏi cửa hàng có cỡ của bạn không. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "ask whether a shop has your size"
+        },
+        {
+          "question": "When is the obvious approach to return an item that does not fit a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để trả lại món đồ không vừa lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "return an item that does not fit"
+        },
+        {
+          "question": "Propose a principle for people who need to choose between a cheaper item and a longer-lasting one. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn giữa món rẻ hơn và món dùng lâu hơn. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose between a cheaper item and a longer-lasting one"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-13",
+    "title": "Sức khỏe và cảm xúc",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you tell someone how you feel?",
+          "vi": "Bạn làm thế nào để nói với ai đó về cảm xúc của bạn?",
+          "model": "First, I …",
+          "chunk": "tell someone how you feel"
+        },
+        {
+          "question": "When do you need to take a break when you feel stressed?",
+          "vi": "Khi nào bạn cần nghỉ một chút khi căng thẳng?",
+          "model": "I usually do that when …",
+          "chunk": "take a break when you feel stressed"
+        },
+        {
+          "question": "What can you say when you need to describe how you slept?",
+          "vi": "Bạn có thể nói gì khi cần mô tả giấc ngủ của bạn?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "describe how you slept"
+        },
+        {
+          "question": "What helps you ask for support during a hard week?",
+          "vi": "Điều gì giúp bạn nhờ hỗ trợ trong một tuần khó khăn?",
+          "model": "It helps to …",
+          "chunk": "ask for support during a hard week"
+        },
+        {
+          "question": "Who could help you support someone who feels worried?",
+          "vi": "Ai có thể giúp bạn động viên một người đang lo lắng?",
+          "model": "I could ask … to help me.",
+          "chunk": "support someone who feels worried"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to tell someone how you feel. What happened next?",
+          "vi": "Kể về một lần bạn phải nói với ai đó về cảm xúc của bạn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "tell someone how you feel"
+        },
+        {
+          "question": "How would you help a friend learn to take a break when you feel stressed?",
+          "vi": "Bạn sẽ giúp một người bạn học cách nghỉ một chút khi căng thẳng như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "take a break when you feel stressed"
+        },
+        {
+          "question": "What could make it difficult to describe how you slept, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc mô tả giấc ngủ của bạn khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "describe how you slept"
+        },
+        {
+          "question": "Compare two ways to ask for support during a hard week. Which works better for you?",
+          "vi": "So sánh hai cách để nhờ hỗ trợ trong một tuần khó khăn. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "ask for support during a hard week"
+        },
+        {
+          "question": "What would you do differently the next time you need to support someone who feels worried?",
+          "vi": "Lần tới khi cần động viên một người đang lo lắng, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "support someone who feels worried"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to tell someone how you feel? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố nói với ai đó về cảm xúc của bạn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "tell someone how you feel"
+        },
+        {
+          "question": "Suppose you have half the usual time to take a break when you feel stressed. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để nghỉ một chút khi căng thẳng. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "take a break when you feel stressed"
+        },
+        {
+          "question": "Two people disagree about the best way to describe how you slept. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để mô tả giấc ngủ của bạn. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "describe how you slept"
+        },
+        {
+          "question": "When is the obvious approach to ask for support during a hard week a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để nhờ hỗ trợ trong một tuần khó khăn lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "ask for support during a hard week"
+        },
+        {
+          "question": "Propose a principle for people who need to support someone who feels worried. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần động viên một người đang lo lắng. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "support someone who feels worried"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-14",
+    "title": "Thể thao và tập luyện",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you choose an exercise you enjoy?",
+          "vi": "Bạn làm thế nào để chọn bài tập bạn thích?",
+          "model": "First, I …",
+          "chunk": "choose an exercise you enjoy"
+        },
+        {
+          "question": "When do you need to invite a friend to exercise?",
+          "vi": "Khi nào bạn cần mời bạn tập thể dục?",
+          "model": "I usually do that when …",
+          "chunk": "invite a friend to exercise"
+        },
+        {
+          "question": "What can you say when you need to prepare for a first team game?",
+          "vi": "Bạn có thể nói gì khi cần chuẩn bị cho trận đấu đội đầu tiên?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "prepare for a first team game"
+        },
+        {
+          "question": "What helps you adjust a training plan after a busy week?",
+          "vi": "Điều gì giúp bạn điều chỉnh lịch tập sau một tuần bận?",
+          "model": "It helps to …",
+          "chunk": "adjust a training plan after a busy week"
+        },
+        {
+          "question": "Who could help you make a sport more welcoming to people who are new to it?",
+          "vi": "Ai có thể giúp bạn giúp người mới dễ tham gia một môn thể thao?",
+          "model": "I could ask … to help me.",
+          "chunk": "make a sport more welcoming to people who are new to it"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to choose an exercise you enjoy. What happened next?",
+          "vi": "Kể về một lần bạn phải chọn bài tập bạn thích. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "choose an exercise you enjoy"
+        },
+        {
+          "question": "How would you help a friend learn to invite a friend to exercise?",
+          "vi": "Bạn sẽ giúp một người bạn học cách mời bạn tập thể dục như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "invite a friend to exercise"
+        },
+        {
+          "question": "What could make it difficult to prepare for a first team game, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc chuẩn bị cho trận đấu đội đầu tiên khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "prepare for a first team game"
+        },
+        {
+          "question": "Compare two ways to adjust a training plan after a busy week. Which works better for you?",
+          "vi": "So sánh hai cách để điều chỉnh lịch tập sau một tuần bận. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "adjust a training plan after a busy week"
+        },
+        {
+          "question": "What would you do differently the next time you need to make a sport more welcoming to people who are new to it?",
+          "vi": "Lần tới khi cần giúp người mới dễ tham gia một môn thể thao, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "make a sport more welcoming to people who are new to it"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to choose an exercise you enjoy? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chọn bài tập bạn thích? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "choose an exercise you enjoy"
+        },
+        {
+          "question": "Suppose you have half the usual time to invite a friend to exercise. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để mời bạn tập thể dục. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "invite a friend to exercise"
+        },
+        {
+          "question": "Two people disagree about the best way to prepare for a first team game. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để chuẩn bị cho trận đấu đội đầu tiên. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "prepare for a first team game"
+        },
+        {
+          "question": "When is the obvious approach to adjust a training plan after a busy week a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để điều chỉnh lịch tập sau một tuần bận lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "adjust a training plan after a busy week"
+        },
+        {
+          "question": "Propose a principle for people who need to make a sport more welcoming to people who are new to it. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần giúp người mới dễ tham gia một môn thể thao. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "make a sport more welcoming to people who are new to it"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-15",
+    "title": "Phim, nhạc và sách",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you recommend a film to a friend?",
+          "vi": "Bạn làm thế nào để giới thiệu một bộ phim cho bạn?",
+          "model": "First, I …",
+          "chunk": "recommend a film to a friend"
+        },
+        {
+          "question": "When do you need to talk about a song you like?",
+          "vi": "Khi nào bạn cần nói về bài hát bạn thích?",
+          "model": "I usually do that when …",
+          "chunk": "talk about a song you like"
+        },
+        {
+          "question": "What can you say when you need to describe a character without revealing the ending?",
+          "vi": "Bạn có thể nói gì khi cần mô tả nhân vật mà không tiết lộ kết thúc?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "describe a character without revealing the ending"
+        },
+        {
+          "question": "What helps you choose a book for a reading group?",
+          "vi": "Điều gì giúp bạn chọn sách cho nhóm đọc?",
+          "model": "It helps to …",
+          "chunk": "choose a book for a reading group"
+        },
+        {
+          "question": "Who could help you discuss why two people can react differently to a story?",
+          "vi": "Ai có thể giúp bạn thảo luận vì sao hai người có thể phản ứng khác nhau với một câu chuyện?",
+          "model": "I could ask … to help me.",
+          "chunk": "discuss why two people can react differently to a story"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to recommend a film to a friend. What happened next?",
+          "vi": "Kể về một lần bạn phải giới thiệu một bộ phim cho bạn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "recommend a film to a friend"
+        },
+        {
+          "question": "How would you help a friend learn to talk about a song you like?",
+          "vi": "Bạn sẽ giúp một người bạn học cách nói về bài hát bạn thích như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "talk about a song you like"
+        },
+        {
+          "question": "What could make it difficult to describe a character without revealing the ending, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc mô tả nhân vật mà không tiết lộ kết thúc khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "describe a character without revealing the ending"
+        },
+        {
+          "question": "Compare two ways to choose a book for a reading group. Which works better for you?",
+          "vi": "So sánh hai cách để chọn sách cho nhóm đọc. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "choose a book for a reading group"
+        },
+        {
+          "question": "What would you do differently the next time you need to discuss why two people can react differently to a story?",
+          "vi": "Lần tới khi cần thảo luận vì sao hai người có thể phản ứng khác nhau với một câu chuyện, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "discuss why two people can react differently to a story"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to recommend a film to a friend? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố giới thiệu một bộ phim cho bạn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "recommend a film to a friend"
+        },
+        {
+          "question": "Suppose you have half the usual time to talk about a song you like. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để nói về bài hát bạn thích. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "talk about a song you like"
+        },
+        {
+          "question": "Two people disagree about the best way to describe a character without revealing the ending. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để mô tả nhân vật mà không tiết lộ kết thúc. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "describe a character without revealing the ending"
+        },
+        {
+          "question": "When is the obvious approach to choose a book for a reading group a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để chọn sách cho nhóm đọc lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "choose a book for a reading group"
+        },
+        {
+          "question": "Propose a principle for people who need to discuss why two people can react differently to a story. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần thảo luận vì sao hai người có thể phản ứng khác nhau với một câu chuyện. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "discuss why two people can react differently to a story"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-16",
+    "title": "Điện thoại và mạng xã hội",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you show someone a useful phone feature?",
+          "vi": "Bạn làm thế nào để chỉ cho ai đó tính năng hữu ích trên điện thoại?",
+          "model": "First, I …",
+          "chunk": "show someone a useful phone feature"
+        },
+        {
+          "question": "When do you need to deal with a phone that keeps running out of power?",
+          "vi": "Khi nào bạn cần xử lý điện thoại thường xuyên hết pin?",
+          "model": "I usually do that when …",
+          "chunk": "deal with a phone that keeps running out of power"
+        },
+        {
+          "question": "What can you say when you need to decide what to share online?",
+          "vi": "Bạn có thể nói gì khi cần quyết định chia sẻ gì trên mạng?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "decide what to share online"
+        },
+        {
+          "question": "What helps you reduce time on social sites?",
+          "vi": "Điều gì giúp bạn giảm thời gian dùng mạng xã hội?",
+          "model": "It helps to …",
+          "chunk": "reduce time on social sites"
+        },
+        {
+          "question": "Who could help you respond to a message that may be trying to trick you?",
+          "vi": "Ai có thể giúp bạn phản ứng với tin nhắn có thể là lừa đảo?",
+          "model": "I could ask … to help me.",
+          "chunk": "respond to a message that may be trying to trick you"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to show someone a useful phone feature. What happened next?",
+          "vi": "Kể về một lần bạn phải chỉ cho ai đó tính năng hữu ích trên điện thoại. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "show someone a useful phone feature"
+        },
+        {
+          "question": "How would you help a friend learn to deal with a phone that keeps running out of power?",
+          "vi": "Bạn sẽ giúp một người bạn học cách xử lý điện thoại thường xuyên hết pin như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "deal with a phone that keeps running out of power"
+        },
+        {
+          "question": "What could make it difficult to decide what to share online, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc quyết định chia sẻ gì trên mạng khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "decide what to share online"
+        },
+        {
+          "question": "Compare two ways to reduce time on social sites. Which works better for you?",
+          "vi": "So sánh hai cách để giảm thời gian dùng mạng xã hội. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "reduce time on social sites"
+        },
+        {
+          "question": "What would you do differently the next time you need to respond to a message that may be trying to trick you?",
+          "vi": "Lần tới khi cần phản ứng với tin nhắn có thể là lừa đảo, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "respond to a message that may be trying to trick you"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to show someone a useful phone feature? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chỉ cho ai đó tính năng hữu ích trên điện thoại? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "show someone a useful phone feature"
+        },
+        {
+          "question": "Suppose you have half the usual time to deal with a phone that keeps running out of power. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để xử lý điện thoại thường xuyên hết pin. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "deal with a phone that keeps running out of power"
+        },
+        {
+          "question": "Two people disagree about the best way to decide what to share online. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để quyết định chia sẻ gì trên mạng. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "decide what to share online"
+        },
+        {
+          "question": "When is the obvious approach to reduce time on social sites a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giảm thời gian dùng mạng xã hội lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "reduce time on social sites"
+        },
+        {
+          "question": "Propose a principle for people who need to respond to a message that may be trying to trick you. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần phản ứng với tin nhắn có thể là lừa đảo. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "respond to a message that may be trying to trick you"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-17",
+    "title": "Du lịch",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you pack for a short trip?",
+          "vi": "Bạn làm thế nào để chuẩn bị hành lý cho chuyến đi ngắn?",
+          "model": "First, I …",
+          "chunk": "pack for a short trip"
+        },
+        {
+          "question": "When do you need to check in at a hotel?",
+          "vi": "Khi nào bạn cần làm thủ tục nhận phòng khách sạn?",
+          "model": "I usually do that when …",
+          "chunk": "check in at a hotel"
+        },
+        {
+          "question": "What can you say when you need to ask what to do after missing a flight?",
+          "vi": "Bạn có thể nói gì khi cần hỏi phải làm gì sau khi lỡ chuyến bay?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "ask what to do after missing a flight"
+        },
+        {
+          "question": "What helps you recommend a place to visit?",
+          "vi": "Điều gì giúp bạn giới thiệu một nơi đáng ghé?",
+          "model": "It helps to …",
+          "chunk": "recommend a place to visit"
+        },
+        {
+          "question": "Who could help you balance comfort and cost on a trip?",
+          "vi": "Ai có thể giúp bạn cân nhắc giữa sự thoải mái và chi phí khi đi du lịch?",
+          "model": "I could ask … to help me.",
+          "chunk": "balance comfort and cost on a trip"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to pack for a short trip. What happened next?",
+          "vi": "Kể về một lần bạn phải chuẩn bị hành lý cho chuyến đi ngắn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "pack for a short trip"
+        },
+        {
+          "question": "How would you help a friend learn to check in at a hotel?",
+          "vi": "Bạn sẽ giúp một người bạn học cách làm thủ tục nhận phòng khách sạn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "check in at a hotel"
+        },
+        {
+          "question": "What could make it difficult to ask what to do after missing a flight, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc hỏi phải làm gì sau khi lỡ chuyến bay khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "ask what to do after missing a flight"
+        },
+        {
+          "question": "Compare two ways to recommend a place to visit. Which works better for you?",
+          "vi": "So sánh hai cách để giới thiệu một nơi đáng ghé. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "recommend a place to visit"
+        },
+        {
+          "question": "What would you do differently the next time you need to balance comfort and cost on a trip?",
+          "vi": "Lần tới khi cần cân nhắc giữa sự thoải mái và chi phí khi đi du lịch, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "balance comfort and cost on a trip"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to pack for a short trip? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chuẩn bị hành lý cho chuyến đi ngắn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "pack for a short trip"
+        },
+        {
+          "question": "Suppose you have half the usual time to check in at a hotel. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để làm thủ tục nhận phòng khách sạn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "check in at a hotel"
+        },
+        {
+          "question": "Two people disagree about the best way to ask what to do after missing a flight. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để hỏi phải làm gì sau khi lỡ chuyến bay. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "ask what to do after missing a flight"
+        },
+        {
+          "question": "When is the obvious approach to recommend a place to visit a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giới thiệu một nơi đáng ghé lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "recommend a place to visit"
+        },
+        {
+          "question": "Propose a principle for people who need to balance comfort and cost on a trip. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần cân nhắc giữa sự thoải mái và chi phí khi đi du lịch. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "balance comfort and cost on a trip"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-18",
+    "title": "Sinh nhật, ngày lễ và lễ hội",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you wish someone a happy birthday?",
+          "vi": "Bạn làm thế nào để chúc mừng sinh nhật ai đó?",
+          "model": "First, I …",
+          "chunk": "wish someone a happy birthday"
+        },
+        {
+          "question": "When do you need to describe a holiday tradition?",
+          "vi": "Khi nào bạn cần mô tả một phong tục ngày lễ?",
+          "model": "I usually do that when …",
+          "chunk": "describe a holiday tradition"
+        },
+        {
+          "question": "What can you say when you need to plan a small party?",
+          "vi": "Bạn có thể nói gì khi cần lên kế hoạch cho một bữa tiệc nhỏ?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "plan a small party"
+        },
+        {
+          "question": "What helps you explain a festival to a visitor?",
+          "vi": "Điều gì giúp bạn giải thích về lễ hội cho du khách?",
+          "model": "It helps to …",
+          "chunk": "explain a festival to a visitor"
+        },
+        {
+          "question": "Who could help you choose how to celebrate with guests of different ages?",
+          "vi": "Ai có thể giúp bạn chọn cách ăn mừng với khách ở nhiều độ tuổi?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose how to celebrate with guests of different ages"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to wish someone a happy birthday. What happened next?",
+          "vi": "Kể về một lần bạn phải chúc mừng sinh nhật ai đó. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "wish someone a happy birthday"
+        },
+        {
+          "question": "How would you help a friend learn to describe a holiday tradition?",
+          "vi": "Bạn sẽ giúp một người bạn học cách mô tả một phong tục ngày lễ như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "describe a holiday tradition"
+        },
+        {
+          "question": "What could make it difficult to plan a small party, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc lên kế hoạch cho một bữa tiệc nhỏ khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "plan a small party"
+        },
+        {
+          "question": "Compare two ways to explain a festival to a visitor. Which works better for you?",
+          "vi": "So sánh hai cách để giải thích về lễ hội cho du khách. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "explain a festival to a visitor"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose how to celebrate with guests of different ages?",
+          "vi": "Lần tới khi cần chọn cách ăn mừng với khách ở nhiều độ tuổi, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose how to celebrate with guests of different ages"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to wish someone a happy birthday? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố chúc mừng sinh nhật ai đó? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "wish someone a happy birthday"
+        },
+        {
+          "question": "Suppose you have half the usual time to describe a holiday tradition. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để mô tả một phong tục ngày lễ. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "describe a holiday tradition"
+        },
+        {
+          "question": "Two people disagree about the best way to plan a small party. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để lên kế hoạch cho một bữa tiệc nhỏ. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "plan a small party"
+        },
+        {
+          "question": "When is the obvious approach to explain a festival to a visitor a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giải thích về lễ hội cho du khách lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "explain a festival to a visitor"
+        },
+        {
+          "question": "Propose a principle for people who need to choose how to celebrate with guests of different ages. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn cách ăn mừng với khách ở nhiều độ tuổi. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose how to celebrate with guests of different ages"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-19",
+    "title": "Rủ đi chơi và hẹn gặp",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you invite a friend out?",
+          "vi": "Bạn làm thế nào để rủ bạn đi chơi?",
+          "model": "First, I …",
+          "chunk": "invite a friend out"
+        },
+        {
+          "question": "When do you need to suggest a place to meet?",
+          "vi": "Khi nào bạn cần gợi ý chỗ gặp?",
+          "model": "I usually do that when …",
+          "chunk": "suggest a place to meet"
+        },
+        {
+          "question": "What can you say when you need to confirm a time by message?",
+          "vi": "Bạn có thể nói gì khi cần xác nhận giờ qua tin nhắn?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "confirm a time by message"
+        },
+        {
+          "question": "What helps you move a meeting to another day?",
+          "vi": "Điều gì giúp bạn dời buổi gặp sang ngày khác?",
+          "model": "It helps to …",
+          "chunk": "move a meeting to another day"
+        },
+        {
+          "question": "Who could help you make a plan that suits a group with different schedules?",
+          "vi": "Ai có thể giúp bạn lên kế hoạch phù hợp với nhóm có lịch khác nhau?",
+          "model": "I could ask … to help me.",
+          "chunk": "make a plan that suits a group with different schedules"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to invite a friend out. What happened next?",
+          "vi": "Kể về một lần bạn phải rủ bạn đi chơi. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "invite a friend out"
+        },
+        {
+          "question": "How would you help a friend learn to suggest a place to meet?",
+          "vi": "Bạn sẽ giúp một người bạn học cách gợi ý chỗ gặp như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "suggest a place to meet"
+        },
+        {
+          "question": "What could make it difficult to confirm a time by message, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc xác nhận giờ qua tin nhắn khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "confirm a time by message"
+        },
+        {
+          "question": "Compare two ways to move a meeting to another day. Which works better for you?",
+          "vi": "So sánh hai cách để dời buổi gặp sang ngày khác. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "move a meeting to another day"
+        },
+        {
+          "question": "What would you do differently the next time you need to make a plan that suits a group with different schedules?",
+          "vi": "Lần tới khi cần lên kế hoạch phù hợp với nhóm có lịch khác nhau, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "make a plan that suits a group with different schedules"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to invite a friend out? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố rủ bạn đi chơi? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "invite a friend out"
+        },
+        {
+          "question": "Suppose you have half the usual time to suggest a place to meet. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để gợi ý chỗ gặp. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "suggest a place to meet"
+        },
+        {
+          "question": "Two people disagree about the best way to confirm a time by message. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để xác nhận giờ qua tin nhắn. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "confirm a time by message"
+        },
+        {
+          "question": "When is the obvious approach to move a meeting to another day a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để dời buổi gặp sang ngày khác lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "move a meeting to another day"
+        },
+        {
+          "question": "Propose a principle for people who need to make a plan that suits a group with different schedules. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần lên kế hoạch phù hợp với nhóm có lịch khác nhau. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "make a plan that suits a group with different schedules"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-20",
+    "title": "Kế hoạch và mục tiêu",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you set a goal for this month?",
+          "vi": "Bạn làm thế nào để đặt mục tiêu cho tháng này?",
+          "model": "First, I …",
+          "chunk": "set a goal for this month"
+        },
+        {
+          "question": "When do you need to break a goal into small steps?",
+          "vi": "Khi nào bạn cần chia mục tiêu thành các bước nhỏ?",
+          "model": "I usually do that when …",
+          "chunk": "break a goal into small steps"
+        },
+        {
+          "question": "What can you say when you need to tell someone about a change in your plans?",
+          "vi": "Bạn có thể nói gì khi cần nói với ai đó về thay đổi trong kế hoạch?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "tell someone about a change in your plans"
+        },
+        {
+          "question": "What helps you keep going after a plan fails?",
+          "vi": "Điều gì giúp bạn tiếp tục sau một trở ngại?",
+          "model": "It helps to …",
+          "chunk": "keep going after a plan fails"
+        },
+        {
+          "question": "Who could help you decide whether to change a long-term goal?",
+          "vi": "Ai có thể giúp bạn quyết định có nên đổi mục tiêu dài hạn?",
+          "model": "I could ask … to help me.",
+          "chunk": "decide whether to change a long-term goal"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to set a goal for this month. What happened next?",
+          "vi": "Kể về một lần bạn phải đặt mục tiêu cho tháng này. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "set a goal for this month"
+        },
+        {
+          "question": "How would you help a friend learn to break a goal into small steps?",
+          "vi": "Bạn sẽ giúp một người bạn học cách chia mục tiêu thành các bước nhỏ như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "break a goal into small steps"
+        },
+        {
+          "question": "What could make it difficult to tell someone about a change in your plans, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc nói với ai đó về thay đổi trong kế hoạch khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "tell someone about a change in your plans"
+        },
+        {
+          "question": "Compare two ways to keep going after a plan fails. Which works better for you?",
+          "vi": "So sánh hai cách để tiếp tục sau một trở ngại. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "keep going after a plan fails"
+        },
+        {
+          "question": "What would you do differently the next time you need to decide whether to change a long-term goal?",
+          "vi": "Lần tới khi cần quyết định có nên đổi mục tiêu dài hạn, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "decide whether to change a long-term goal"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to set a goal for this month? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố đặt mục tiêu cho tháng này? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "set a goal for this month"
+        },
+        {
+          "question": "Suppose you have half the usual time to break a goal into small steps. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để chia mục tiêu thành các bước nhỏ. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "break a goal into small steps"
+        },
+        {
+          "question": "Two people disagree about the best way to tell someone about a change in your plans. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để nói với ai đó về thay đổi trong kế hoạch. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "tell someone about a change in your plans"
+        },
+        {
+          "question": "When is the obvious approach to keep going after a plan fails a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để tiếp tục sau một trở ngại lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "keep going after a plan fails"
+        },
+        {
+          "question": "Propose a principle for people who need to decide whether to change a long-term goal. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần quyết định có nên đổi mục tiêu dài hạn. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "decide whether to change a long-term goal"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-21",
+    "title": "Đi ăn ngoài",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you ask for a table at a restaurant?",
+          "vi": "Bạn làm thế nào để hỏi bàn ở nhà hàng?",
+          "model": "First, I …",
+          "chunk": "ask for a table at a restaurant"
+        },
+        {
+          "question": "When do you need to order something from a menu?",
+          "vi": "Khi nào bạn cần gọi một món trong thực đơn?",
+          "model": "I usually do that when …",
+          "chunk": "order something from a menu"
+        },
+        {
+          "question": "What can you say when you need to check whether a dish contains something you cannot eat?",
+          "vi": "Bạn có thể nói gì khi cần hỏi món ăn có chứa thứ bạn không thể ăn không?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "check whether a dish contains something you cannot eat"
+        },
+        {
+          "question": "What helps you ask in a kind way for another dish?",
+          "vi": "Điều gì giúp bạn lịch sự đề nghị đổi món?",
+          "model": "It helps to …",
+          "chunk": "ask in a kind way for another dish"
+        },
+        {
+          "question": "Who could help you choose a restaurant for a group on a budget?",
+          "vi": "Ai có thể giúp bạn chọn nhà hàng phù hợp ngân sách của nhóm?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose a restaurant for a group on a budget"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to ask for a table at a restaurant. What happened next?",
+          "vi": "Kể về một lần bạn phải hỏi bàn ở nhà hàng. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "ask for a table at a restaurant"
+        },
+        {
+          "question": "How would you help a friend learn to order something from a menu?",
+          "vi": "Bạn sẽ giúp một người bạn học cách gọi một món trong thực đơn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "order something from a menu"
+        },
+        {
+          "question": "What could make it difficult to check whether a dish contains something you cannot eat, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc hỏi món ăn có chứa thứ bạn không thể ăn không khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "check whether a dish contains something you cannot eat"
+        },
+        {
+          "question": "Compare two ways to ask in a kind way for another dish. Which works better for you?",
+          "vi": "So sánh hai cách để lịch sự đề nghị đổi món. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "ask in a kind way for another dish"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose a restaurant for a group on a budget?",
+          "vi": "Lần tới khi cần chọn nhà hàng phù hợp ngân sách của nhóm, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose a restaurant for a group on a budget"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to ask for a table at a restaurant? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố hỏi bàn ở nhà hàng? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "ask for a table at a restaurant"
+        },
+        {
+          "question": "Suppose you have half the usual time to order something from a menu. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để gọi một món trong thực đơn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "order something from a menu"
+        },
+        {
+          "question": "Two people disagree about the best way to check whether a dish contains something you cannot eat. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để hỏi món ăn có chứa thứ bạn không thể ăn không. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "check whether a dish contains something you cannot eat"
+        },
+        {
+          "question": "When is the obvious approach to ask in a kind way for another dish a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để lịch sự đề nghị đổi món lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "ask in a kind way for another dish"
+        },
+        {
+          "question": "Propose a principle for people who need to choose a restaurant for a group on a budget. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn nhà hàng phù hợp ngân sách của nhóm. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose a restaurant for a group on a budget"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-22",
+    "title": "Việc nhà",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you explain how you clean a room?",
+          "vi": "Bạn làm thế nào để giải thích cách bạn dọn phòng?",
+          "model": "First, I …",
+          "chunk": "explain how you clean a room"
+        },
+        {
+          "question": "When do you need to share the work at home with someone you live with?",
+          "vi": "Khi nào bạn cần chia việc nhà với người sống cùng?",
+          "model": "I usually do that when …",
+          "chunk": "share the work at home with someone you live with"
+        },
+        {
+          "question": "What can you say when you need to prepare your home for a guest?",
+          "vi": "Bạn có thể nói gì khi cần chuẩn bị nhà để đón khách?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "prepare your home for a guest"
+        },
+        {
+          "question": "What helps you deal with a small problem at home?",
+          "vi": "Điều gì giúp bạn xử lý một vấn đề nhỏ trong nhà?",
+          "model": "It helps to …",
+          "chunk": "deal with a small problem at home"
+        },
+        {
+          "question": "Who could help you agree on a fair way to share work at home?",
+          "vi": "Ai có thể giúp bạn thống nhất cách chia việc nhà công bằng?",
+          "model": "I could ask … to help me.",
+          "chunk": "agree on a fair way to share work at home"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to explain how you clean a room. What happened next?",
+          "vi": "Kể về một lần bạn phải giải thích cách bạn dọn phòng. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "explain how you clean a room"
+        },
+        {
+          "question": "How would you help a friend learn to share the work at home with someone you live with?",
+          "vi": "Bạn sẽ giúp một người bạn học cách chia việc nhà với người sống cùng như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "share the work at home with someone you live with"
+        },
+        {
+          "question": "What could make it difficult to prepare your home for a guest, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc chuẩn bị nhà để đón khách khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "prepare your home for a guest"
+        },
+        {
+          "question": "Compare two ways to deal with a small problem at home. Which works better for you?",
+          "vi": "So sánh hai cách để xử lý một vấn đề nhỏ trong nhà. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "deal with a small problem at home"
+        },
+        {
+          "question": "What would you do differently the next time you need to agree on a fair way to share work at home?",
+          "vi": "Lần tới khi cần thống nhất cách chia việc nhà công bằng, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "agree on a fair way to share work at home"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to explain how you clean a room? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố giải thích cách bạn dọn phòng? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "explain how you clean a room"
+        },
+        {
+          "question": "Suppose you have half the usual time to share the work at home with someone you live with. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để chia việc nhà với người sống cùng. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "share the work at home with someone you live with"
+        },
+        {
+          "question": "Two people disagree about the best way to prepare your home for a guest. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để chuẩn bị nhà để đón khách. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "prepare your home for a guest"
+        },
+        {
+          "question": "When is the obvious approach to deal with a small problem at home a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để xử lý một vấn đề nhỏ trong nhà lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "deal with a small problem at home"
+        },
+        {
+          "question": "Propose a principle for people who need to agree on a fair way to share work at home. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần thống nhất cách chia việc nhà công bằng. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "agree on a fair way to share work at home"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-23",
+    "title": "Quần áo và phong cách",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you describe what you wear at work?",
+          "vi": "Bạn làm thế nào để mô tả trang phục đi làm của bạn?",
+          "model": "First, I …",
+          "chunk": "describe what you wear at work"
+        },
+        {
+          "question": "When do you need to choose clothes for an event?",
+          "vi": "Khi nào bạn cần chọn trang phục đi sự kiện?",
+          "model": "I usually do that when …",
+          "chunk": "choose clothes for an event"
+        },
+        {
+          "question": "What can you say when you need to ask to try on a shirt?",
+          "vi": "Bạn có thể nói gì khi cần xin thử một chiếc áo?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "ask to try on a shirt"
+        },
+        {
+          "question": "What helps you explain why comfort matters to you?",
+          "vi": "Điều gì giúp bạn giải thích vì sao sự thoải mái quan trọng với bạn?",
+          "model": "It helps to …",
+          "chunk": "explain why comfort matters to you"
+        },
+        {
+          "question": "Who could help you choose between buying new clothes and repairing old ones?",
+          "vi": "Ai có thể giúp bạn chọn giữa mua quần áo mới và sửa đồ cũ?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose between buying new clothes and repairing old ones"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to describe what you wear at work. What happened next?",
+          "vi": "Kể về một lần bạn phải mô tả trang phục đi làm của bạn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "describe what you wear at work"
+        },
+        {
+          "question": "How would you help a friend learn to choose clothes for an event?",
+          "vi": "Bạn sẽ giúp một người bạn học cách chọn trang phục đi sự kiện như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "choose clothes for an event"
+        },
+        {
+          "question": "What could make it difficult to ask to try on a shirt, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc xin thử một chiếc áo khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "ask to try on a shirt"
+        },
+        {
+          "question": "Compare two ways to explain why comfort matters to you. Which works better for you?",
+          "vi": "So sánh hai cách để giải thích vì sao sự thoải mái quan trọng với bạn. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "explain why comfort matters to you"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose between buying new clothes and repairing old ones?",
+          "vi": "Lần tới khi cần chọn giữa mua quần áo mới và sửa đồ cũ, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose between buying new clothes and repairing old ones"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to describe what you wear at work? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố mô tả trang phục đi làm của bạn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "describe what you wear at work"
+        },
+        {
+          "question": "Suppose you have half the usual time to choose clothes for an event. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để chọn trang phục đi sự kiện. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "choose clothes for an event"
+        },
+        {
+          "question": "Two people disagree about the best way to ask to try on a shirt. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để xin thử một chiếc áo. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "ask to try on a shirt"
+        },
+        {
+          "question": "When is the obvious approach to explain why comfort matters to you a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giải thích vì sao sự thoải mái quan trọng với bạn lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "explain why comfort matters to you"
+        },
+        {
+          "question": "Propose a principle for people who need to choose between buying new clothes and repairing old ones. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn giữa mua quần áo mới và sửa đồ cũ. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose between buying new clothes and repairing old ones"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-24",
+    "title": "Chuyện cá nhân và kỷ niệm",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you tell someone about a childhood memory?",
+          "vi": "Bạn làm thế nào để kể cho ai đó một kỷ niệm thời nhỏ?",
+          "model": "First, I …",
+          "chunk": "tell someone about a childhood memory"
+        },
+        {
+          "question": "When do you need to describe the first day at a new job?",
+          "vi": "Khi nào bạn cần mô tả ngày đầu ở công việc mới?",
+          "model": "I usually do that when …",
+          "chunk": "describe the first day at a new job"
+        },
+        {
+          "question": "What can you say when you need to tell an embarrassing story with humor?",
+          "vi": "Bạn có thể nói gì khi cần kể lại một tình huống ngượng ngùng bằng giọng hài hước?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "tell an embarrassing story with humor"
+        },
+        {
+          "question": "What helps you explain what you learned from a trip?",
+          "vi": "Điều gì giúp bạn giải thích điều bạn học được từ một chuyến đi?",
+          "model": "It helps to …",
+          "chunk": "explain what you learned from a trip"
+        },
+        {
+          "question": "Who could help you compare how two people remember the same event?",
+          "vi": "Ai có thể giúp bạn so sánh cách hai người nhớ cùng một sự kiện?",
+          "model": "I could ask … to help me.",
+          "chunk": "compare how two people remember the same event"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to tell someone about a childhood memory. What happened next?",
+          "vi": "Kể về một lần bạn phải kể cho ai đó một kỷ niệm thời nhỏ. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "tell someone about a childhood memory"
+        },
+        {
+          "question": "How would you help a friend learn to describe the first day at a new job?",
+          "vi": "Bạn sẽ giúp một người bạn học cách mô tả ngày đầu ở công việc mới như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "describe the first day at a new job"
+        },
+        {
+          "question": "What could make it difficult to tell an embarrassing story with humor, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc kể lại một tình huống ngượng ngùng bằng giọng hài hước khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "tell an embarrassing story with humor"
+        },
+        {
+          "question": "Compare two ways to explain what you learned from a trip. Which works better for you?",
+          "vi": "So sánh hai cách để giải thích điều bạn học được từ một chuyến đi. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "explain what you learned from a trip"
+        },
+        {
+          "question": "What would you do differently the next time you need to compare how two people remember the same event?",
+          "vi": "Lần tới khi cần so sánh cách hai người nhớ cùng một sự kiện, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "compare how two people remember the same event"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to tell someone about a childhood memory? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố kể cho ai đó một kỷ niệm thời nhỏ? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "tell someone about a childhood memory"
+        },
+        {
+          "question": "Suppose you have half the usual time to describe the first day at a new job. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để mô tả ngày đầu ở công việc mới. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "describe the first day at a new job"
+        },
+        {
+          "question": "Two people disagree about the best way to tell an embarrassing story with humor. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để kể lại một tình huống ngượng ngùng bằng giọng hài hước. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "tell an embarrassing story with humor"
+        },
+        {
+          "question": "When is the obvious approach to explain what you learned from a trip a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giải thích điều bạn học được từ một chuyến đi lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "explain what you learned from a trip"
+        },
+        {
+          "question": "Propose a principle for people who need to compare how two people remember the same event. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần so sánh cách hai người nhớ cùng một sự kiện. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "compare how two people remember the same event"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-25",
+    "title": "Thú cưng và động vật",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you describe an animal that lives with you?",
+          "vi": "Bạn làm thế nào để mô tả một con vật sống cùng bạn?",
+          "model": "First, I …",
+          "chunk": "describe an animal that lives with you"
+        },
+        {
+          "question": "When do you need to ask someone to look after your dog?",
+          "vi": "Khi nào bạn cần nhờ ai đó chăm chó của bạn?",
+          "model": "I usually do that when …",
+          "chunk": "ask someone to look after your dog"
+        },
+        {
+          "question": "What can you say when you need to prepare a home for a new animal?",
+          "vi": "Bạn có thể nói gì khi cần chuẩn bị nhà cho một con vật mới?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "prepare a home for a new animal"
+        },
+        {
+          "question": "What helps you help someone whose dog is missing?",
+          "vi": "Điều gì giúp bạn giúp người bị lạc chó?",
+          "model": "It helps to …",
+          "chunk": "help someone whose dog is missing"
+        },
+        {
+          "question": "Who could help you decide whether your routine suits keeping a dog at home?",
+          "vi": "Ai có thể giúp bạn cân nhắc thói quen của bạn có phù hợp để nuôi chó ở nhà không?",
+          "model": "I could ask … to help me.",
+          "chunk": "decide whether your routine suits keeping a dog at home"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to describe an animal that lives with you. What happened next?",
+          "vi": "Kể về một lần bạn phải mô tả một con vật sống cùng bạn. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "describe an animal that lives with you"
+        },
+        {
+          "question": "How would you help a friend learn to ask someone to look after your dog?",
+          "vi": "Bạn sẽ giúp một người bạn học cách nhờ ai đó chăm chó của bạn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "ask someone to look after your dog"
+        },
+        {
+          "question": "What could make it difficult to prepare a home for a new animal, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc chuẩn bị nhà cho một con vật mới khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "prepare a home for a new animal"
+        },
+        {
+          "question": "Compare two ways to help someone whose dog is missing. Which works better for you?",
+          "vi": "So sánh hai cách để giúp người bị lạc chó. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "help someone whose dog is missing"
+        },
+        {
+          "question": "What would you do differently the next time you need to decide whether your routine suits keeping a dog at home?",
+          "vi": "Lần tới khi cần cân nhắc thói quen của bạn có phù hợp để nuôi chó ở nhà không, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "decide whether your routine suits keeping a dog at home"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to describe an animal that lives with you? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố mô tả một con vật sống cùng bạn? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "describe an animal that lives with you"
+        },
+        {
+          "question": "Suppose you have half the usual time to ask someone to look after your dog. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để nhờ ai đó chăm chó của bạn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "ask someone to look after your dog"
+        },
+        {
+          "question": "Two people disagree about the best way to prepare a home for a new animal. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để chuẩn bị nhà cho một con vật mới. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "prepare a home for a new animal"
+        },
+        {
+          "question": "When is the obvious approach to help someone whose dog is missing a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giúp người bị lạc chó lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "help someone whose dog is missing"
+        },
+        {
+          "question": "Propose a principle for people who need to decide whether your routine suits keeping a dog at home. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần cân nhắc thói quen của bạn có phù hợp để nuôi chó ở nhà không. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "decide whether your routine suits keeping a dog at home"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-26",
+    "title": "Tiền bạc và chi tiêu",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you set a budget for the week?",
+          "vi": "Bạn làm thế nào để đặt ngân sách trong tuần?",
+          "model": "First, I …",
+          "chunk": "set a budget for the week"
+        },
+        {
+          "question": "When do you need to compare the cost of two plans?",
+          "vi": "Khi nào bạn cần so sánh chi phí của hai phương án?",
+          "model": "I usually do that when …",
+          "chunk": "compare the cost of two plans"
+        },
+        {
+          "question": "What can you say when you need to split a bill with friends?",
+          "vi": "Bạn có thể nói gì khi cần chia hóa đơn với bạn bè?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "split a bill with friends"
+        },
+        {
+          "question": "What helps you handle an unexpected expense?",
+          "vi": "Điều gì giúp bạn xử lý một khoản chi ngoài dự kiến?",
+          "model": "It helps to …",
+          "chunk": "handle an unexpected expense"
+        },
+        {
+          "question": "Who could help you explain why saving time can be worth spending more?",
+          "vi": "Ai có thể giúp bạn giải thích vì sao tiết kiệm thời gian có thể đáng để chi thêm?",
+          "model": "I could ask … to help me.",
+          "chunk": "explain why saving time can be worth spending more"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to set a budget for the week. What happened next?",
+          "vi": "Kể về một lần bạn phải đặt ngân sách trong tuần. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "set a budget for the week"
+        },
+        {
+          "question": "How would you help a friend learn to compare the cost of two plans?",
+          "vi": "Bạn sẽ giúp một người bạn học cách so sánh chi phí của hai phương án như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "compare the cost of two plans"
+        },
+        {
+          "question": "What could make it difficult to split a bill with friends, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc chia hóa đơn với bạn bè khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "split a bill with friends"
+        },
+        {
+          "question": "Compare two ways to handle an unexpected expense. Which works better for you?",
+          "vi": "So sánh hai cách để xử lý một khoản chi ngoài dự kiến. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "handle an unexpected expense"
+        },
+        {
+          "question": "What would you do differently the next time you need to explain why saving time can be worth spending more?",
+          "vi": "Lần tới khi cần giải thích vì sao tiết kiệm thời gian có thể đáng để chi thêm, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "explain why saving time can be worth spending more"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to set a budget for the week? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố đặt ngân sách trong tuần? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "set a budget for the week"
+        },
+        {
+          "question": "Suppose you have half the usual time to compare the cost of two plans. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để so sánh chi phí của hai phương án. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "compare the cost of two plans"
+        },
+        {
+          "question": "Two people disagree about the best way to split a bill with friends. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để chia hóa đơn với bạn bè. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "split a bill with friends"
+        },
+        {
+          "question": "When is the obvious approach to handle an unexpected expense a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để xử lý một khoản chi ngoài dự kiến lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "handle an unexpected expense"
+        },
+        {
+          "question": "Propose a principle for people who need to explain why saving time can be worth spending more. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần giải thích vì sao tiết kiệm thời gian có thể đáng để chi thêm. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "explain why saving time can be worth spending more"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-27",
+    "title": "Đặt lịch và sử dụng dịch vụ",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you book an appointment by phone?",
+          "vi": "Bạn làm thế nào để đặt lịch qua điện thoại?",
+          "model": "First, I …",
+          "chunk": "book an appointment by phone"
+        },
+        {
+          "question": "When do you need to ask what to bring to an appointment?",
+          "vi": "Khi nào bạn cần hỏi cần mang gì tới buổi hẹn?",
+          "model": "I usually do that when …",
+          "chunk": "ask what to bring to an appointment"
+        },
+        {
+          "question": "What can you say when you need to change a booking after a delay?",
+          "vi": "Bạn có thể nói gì khi cần đổi lịch đặt sau khi bị chậm?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "change a booking after a delay"
+        },
+        {
+          "question": "What helps you explain what you need from a repair service?",
+          "vi": "Điều gì giúp bạn giải thích bạn cần dịch vụ sửa chữa làm gì?",
+          "model": "It helps to …",
+          "chunk": "explain what you need from a repair service"
+        },
+        {
+          "question": "Who could help you choose between faster service and a lower price?",
+          "vi": "Ai có thể giúp bạn chọn giữa dịch vụ nhanh hơn và giá thấp hơn?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose between faster service and a lower price"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to book an appointment by phone. What happened next?",
+          "vi": "Kể về một lần bạn phải đặt lịch qua điện thoại. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "book an appointment by phone"
+        },
+        {
+          "question": "How would you help a friend learn to ask what to bring to an appointment?",
+          "vi": "Bạn sẽ giúp một người bạn học cách hỏi cần mang gì tới buổi hẹn như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "ask what to bring to an appointment"
+        },
+        {
+          "question": "What could make it difficult to change a booking after a delay, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc đổi lịch đặt sau khi bị chậm khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "change a booking after a delay"
+        },
+        {
+          "question": "Compare two ways to explain what you need from a repair service. Which works better for you?",
+          "vi": "So sánh hai cách để giải thích bạn cần dịch vụ sửa chữa làm gì. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "explain what you need from a repair service"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose between faster service and a lower price?",
+          "vi": "Lần tới khi cần chọn giữa dịch vụ nhanh hơn và giá thấp hơn, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose between faster service and a lower price"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to book an appointment by phone? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố đặt lịch qua điện thoại? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "book an appointment by phone"
+        },
+        {
+          "question": "Suppose you have half the usual time to ask what to bring to an appointment. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để hỏi cần mang gì tới buổi hẹn. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "ask what to bring to an appointment"
+        },
+        {
+          "question": "Two people disagree about the best way to change a booking after a delay. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để đổi lịch đặt sau khi bị chậm. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "change a booking after a delay"
+        },
+        {
+          "question": "When is the obvious approach to explain what you need from a repair service a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để giải thích bạn cần dịch vụ sửa chữa làm gì lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "explain what you need from a repair service"
+        },
+        {
+          "question": "Propose a principle for people who need to choose between faster service and a lower price. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn giữa dịch vụ nhanh hơn và giá thấp hơn. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose between faster service and a lower price"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-28",
+    "title": "Mua hàng online và giao nhận",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you check an online order?",
+          "vi": "Bạn làm thế nào để kiểm tra đơn hàng trực tuyến?",
+          "model": "First, I …",
+          "chunk": "check an online order"
+        },
+        {
+          "question": "When do you need to ask when a package will arrive?",
+          "vi": "Khi nào bạn cần hỏi khi nào kiện hàng đến?",
+          "model": "I usually do that when …",
+          "chunk": "ask when a package will arrive"
+        },
+        {
+          "question": "What can you say when you need to explain that a delivery went to the wrong address?",
+          "vi": "Bạn có thể nói gì khi cần giải thích rằng đơn hàng đã giao sai địa chỉ?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "explain that a delivery went to the wrong address"
+        },
+        {
+          "question": "What helps you ask for a new item after one arrives broken?",
+          "vi": "Điều gì giúp bạn yêu cầu đổi món đồ bị hư khi giao?",
+          "model": "It helps to …",
+          "chunk": "ask for a new item after one arrives broken"
+        },
+        {
+          "question": "Who could help you choose a safer way to buy from a shop you do not know?",
+          "vi": "Ai có thể giúp bạn chọn cách an toàn hơn khi mua từ cửa hàng lạ?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose a safer way to buy from a shop you do not know"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to check an online order. What happened next?",
+          "vi": "Kể về một lần bạn phải kiểm tra đơn hàng trực tuyến. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "check an online order"
+        },
+        {
+          "question": "How would you help a friend learn to ask when a package will arrive?",
+          "vi": "Bạn sẽ giúp một người bạn học cách hỏi khi nào kiện hàng đến như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "ask when a package will arrive"
+        },
+        {
+          "question": "What could make it difficult to explain that a delivery went to the wrong address, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc giải thích rằng đơn hàng đã giao sai địa chỉ khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "explain that a delivery went to the wrong address"
+        },
+        {
+          "question": "Compare two ways to ask for a new item after one arrives broken. Which works better for you?",
+          "vi": "So sánh hai cách để yêu cầu đổi món đồ bị hư khi giao. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "ask for a new item after one arrives broken"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose a safer way to buy from a shop you do not know?",
+          "vi": "Lần tới khi cần chọn cách an toàn hơn khi mua từ cửa hàng lạ, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose a safer way to buy from a shop you do not know"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to check an online order? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố kiểm tra đơn hàng trực tuyến? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "check an online order"
+        },
+        {
+          "question": "Suppose you have half the usual time to ask when a package will arrive. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để hỏi khi nào kiện hàng đến. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "ask when a package will arrive"
+        },
+        {
+          "question": "Two people disagree about the best way to explain that a delivery went to the wrong address. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để giải thích rằng đơn hàng đã giao sai địa chỉ. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "explain that a delivery went to the wrong address"
+        },
+        {
+          "question": "When is the obvious approach to ask for a new item after one arrives broken a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để yêu cầu đổi món đồ bị hư khi giao lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "ask for a new item after one arrives broken"
+        },
+        {
+          "question": "Propose a principle for people who need to choose a safer way to buy from a shop you do not know. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn cách an toàn hơn khi mua từ cửa hàng lạ. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose a safer way to buy from a shop you do not know"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-29",
+    "title": "Nhờ giúp đỡ",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you ask someone to show you how a machine works?",
+          "vi": "Bạn làm thế nào để nhờ ai đó chỉ cách dùng một chiếc máy?",
+          "model": "First, I …",
+          "chunk": "ask someone to show you how a machine works"
+        },
+        {
+          "question": "When do you need to ask a colleague to check your work?",
+          "vi": "Khi nào bạn cần nhờ đồng nghiệp xem lại công việc?",
+          "model": "I usually do that when …",
+          "chunk": "ask a colleague to check your work"
+        },
+        {
+          "question": "What can you say when you need to offer help without taking over?",
+          "vi": "Bạn có thể nói gì khi cần đề nghị hỗ trợ mà không làm thay?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "offer help without taking over"
+        },
+        {
+          "question": "What helps you ask for more time when you cannot finish alone?",
+          "vi": "Điều gì giúp bạn xin thêm thời gian khi bạn không thể tự hoàn thành?",
+          "model": "It helps to …",
+          "chunk": "ask for more time when you cannot finish alone"
+        },
+        {
+          "question": "Who could help you decide when to ask for help and when to try again?",
+          "vi": "Ai có thể giúp bạn quyết định lúc nào nên nhờ giúp và lúc nào nên tự thử lại?",
+          "model": "I could ask … to help me.",
+          "chunk": "decide when to ask for help and when to try again"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to ask someone to show you how a machine works. What happened next?",
+          "vi": "Kể về một lần bạn phải nhờ ai đó chỉ cách dùng một chiếc máy. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "ask someone to show you how a machine works"
+        },
+        {
+          "question": "How would you help a friend learn to ask a colleague to check your work?",
+          "vi": "Bạn sẽ giúp một người bạn học cách nhờ đồng nghiệp xem lại công việc như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "ask a colleague to check your work"
+        },
+        {
+          "question": "What could make it difficult to offer help without taking over, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc đề nghị hỗ trợ mà không làm thay khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "offer help without taking over"
+        },
+        {
+          "question": "Compare two ways to ask for more time when you cannot finish alone. Which works better for you?",
+          "vi": "So sánh hai cách để xin thêm thời gian khi bạn không thể tự hoàn thành. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "ask for more time when you cannot finish alone"
+        },
+        {
+          "question": "What would you do differently the next time you need to decide when to ask for help and when to try again?",
+          "vi": "Lần tới khi cần quyết định lúc nào nên nhờ giúp và lúc nào nên tự thử lại, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "decide when to ask for help and when to try again"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to ask someone to show you how a machine works? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố nhờ ai đó chỉ cách dùng một chiếc máy? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "ask someone to show you how a machine works"
+        },
+        {
+          "question": "Suppose you have half the usual time to ask a colleague to check your work. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để nhờ đồng nghiệp xem lại công việc. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "ask a colleague to check your work"
+        },
+        {
+          "question": "Two people disagree about the best way to offer help without taking over. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để đề nghị hỗ trợ mà không làm thay. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "offer help without taking over"
+        },
+        {
+          "question": "When is the obvious approach to ask for more time when you cannot finish alone a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để xin thêm thời gian khi bạn không thể tự hoàn thành lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "ask for more time when you cannot finish alone"
+        },
+        {
+          "question": "Propose a principle for people who need to decide when to ask for help and when to try again. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần quyết định lúc nào nên nhờ giúp và lúc nào nên tự thử lại. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "decide when to ask for help and when to try again"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "speaking-30",
+    "title": "Sự cố thường gặp",
+    "review_status": "draft",
+    "levels": [
+      [
+        {
+          "question": "How do you report a lost bag?",
+          "vi": "Bạn làm thế nào để báo mất túi?",
+          "model": "First, I …",
+          "chunk": "report a lost bag"
+        },
+        {
+          "question": "When do you need to work around a missed bus?",
+          "vi": "Khi nào bạn cần tìm cách xử lý khi lỡ xe buýt?",
+          "model": "I usually do that when …",
+          "chunk": "work around a missed bus"
+        },
+        {
+          "question": "What can you say when you need to explain that your network connection stopped working?",
+          "vi": "Bạn có thể nói gì khi cần giải thích rằng kết nối mạng của bạn bị gián đoạn?",
+          "model": "I would say, ‘Could we …?’",
+          "chunk": "explain that your network connection stopped working"
+        },
+        {
+          "question": "What helps you respond to a sudden change in a meeting plan?",
+          "vi": "Điều gì giúp bạn ứng phó thay đổi đột ngột trong kế hoạch họp?",
+          "model": "It helps to …",
+          "chunk": "respond to a sudden change in a meeting plan"
+        },
+        {
+          "question": "Who could help you choose what to fix first when several things go wrong?",
+          "vi": "Ai có thể giúp bạn chọn việc cần xử lý trước khi nhiều vấn đề cùng xảy ra?",
+          "model": "I could ask … to help me.",
+          "chunk": "choose what to fix first when several things go wrong"
+        }
+      ],
+      [
+        {
+          "question": "Tell me about a time you had to report a lost bag. What happened next?",
+          "vi": "Kể về một lần bạn phải báo mất túi. Chuyện gì xảy ra sau đó?",
+          "model": "At first, I … After that, …",
+          "chunk": "report a lost bag"
+        },
+        {
+          "question": "How would you help a friend learn to work around a missed bus?",
+          "vi": "Bạn sẽ giúp một người bạn học cách tìm cách xử lý khi lỡ xe buýt như thế nào?",
+          "model": "I’d show them how to … because …",
+          "chunk": "work around a missed bus"
+        },
+        {
+          "question": "What could make it difficult to explain that your network connection stopped working, and how would you handle it?",
+          "vi": "Điều gì có thể khiến việc giải thích rằng kết nối mạng của bạn bị gián đoạn khó khăn và bạn sẽ xử lý thế nào?",
+          "model": "The main difficulty is … so I would …",
+          "chunk": "explain that your network connection stopped working"
+        },
+        {
+          "question": "Compare two ways to respond to a sudden change in a meeting plan. Which works better for you?",
+          "vi": "So sánh hai cách để ứng phó thay đổi đột ngột trong kế hoạch họp. Cách nào phù hợp với bạn hơn?",
+          "model": "Both can work, but I prefer … because …",
+          "chunk": "respond to a sudden change in a meeting plan"
+        },
+        {
+          "question": "What would you do differently the next time you need to choose what to fix first when several things go wrong?",
+          "vi": "Lần tới khi cần chọn việc cần xử lý trước khi nhiều vấn đề cùng xảy ra, bạn sẽ làm gì khác?",
+          "model": "Next time I’d … For example, …",
+          "chunk": "choose what to fix first when several things go wrong"
+        }
+      ],
+      [
+        {
+          "question": "What do people often miss when they try to report a lost bag? Defend your view with an example.",
+          "vi": "Người ta thường bỏ sót điều gì khi cố báo mất túi? Hãy bảo vệ quan điểm bằng một ví dụ.",
+          "model": "One thing people miss is … A case in point is …",
+          "chunk": "report a lost bag"
+        },
+        {
+          "question": "Suppose you have half the usual time to work around a missed bus. What would you keep, change, and why?",
+          "vi": "Giả sử bạn chỉ có một nửa thời gian để tìm cách xử lý khi lỡ xe buýt. Bạn sẽ giữ, đổi điều gì và vì sao?",
+          "model": "I’d keep …, but I’d trade … for …",
+          "chunk": "work around a missed bus"
+        },
+        {
+          "question": "Two people disagree about the best way to explain that your network connection stopped working. How would you judge their arguments?",
+          "vi": "Hai người bất đồng về cách tốt nhất để giải thích rằng kết nối mạng của bạn bị gián đoạn. Bạn đánh giá lập luận của họ thế nào?",
+          "model": "The stronger argument depends on …",
+          "chunk": "explain that your network connection stopped working"
+        },
+        {
+          "question": "When is the obvious approach to respond to a sudden change in a meeting plan a poor choice? Propose an alternative.",
+          "vi": "Khi nào cách dễ nghĩ nhất để ứng phó thay đổi đột ngột trong kế hoạch họp lại thiếu phù hợp? Hãy đề xuất cách khác.",
+          "model": "That approach works if …, whereas …",
+          "chunk": "respond to a sudden change in a meeting plan"
+        },
+        {
+          "question": "Propose a principle for people who need to choose what to fix first when several things go wrong. How would you test whether it holds up?",
+          "vi": "Đề xuất một nguyên tắc cho người cần chọn việc cần xử lý trước khi nhiều vấn đề cùng xảy ra. Bạn sẽ thử xem nó có đứng vững thế nào?",
+          "model": "My general rule is … The exception would be …",
+          "chunk": "choose what to fix first when several things go wrong"
+        }
+      ]
+    ]
+  }
+]

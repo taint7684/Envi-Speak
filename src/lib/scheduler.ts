@@ -14,8 +14,8 @@ export function replaySchedule(events: readonly ReviewRatedEvent[]) {
   return cards;
 }
 
-export function reflexRating(selected: Rating, latency: number | null, usedHint: boolean): Rating {
-  if (usedHint || selected === 1 || (latency !== null && latency > 6000)) return 1;
+export function reflexRating(selected: Rating, latency: number | null): Rating {
+  if (selected === 1 || (latency !== null && latency > 6000)) return 1;
   if (selected === 2 || (latency !== null && latency >= 4000)) return 2;
   if (latency !== null && latency >= 2000) return 3;
   return selected;

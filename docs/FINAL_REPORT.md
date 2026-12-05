@@ -1,5 +1,7 @@
 # EnVi Speak — Báo cáo tổng kết P1–P8
 
+Các kết quả dưới đây ghi lại đợt P1–P8. Xem [báo cáo laptop và desktop](FINAL_DESKTOP_REPORT.md) để biết thay đổi mới về học online, AI Speaking và Phát âm.
+
 ## Người học thấy gì
 
 Ở **Luyện → Reading**, chọn bài A2, B1 hoặc B2. Đọc bài, trả lời trắc nghiệm, rồi bật mic và tóm tắt theo ba ý tiếng Anh. Khi bấm **Lưu lượt nói**, app lưu bản ghi trong IndexedDB và thêm hai cụm vào một nhóm riêng trên **Reflex**. Mỗi cụm mở được vòng luyện và lịch ôn như các câu khác. Sau khi mở lại Reading, app gợi ý bài chưa hoàn thành kế tiếp. Người học vẫn có thể chọn lại bài cũ.

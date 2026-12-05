@@ -23,7 +23,7 @@ function Card({ card, alternatives, initiallyBack, rememberFlip, rate }: {
   rememberFlip: (back: boolean) => Promise<unknown>;
   rate: (rating: Rating) => Promise<void>;
 }) {
-  const speech = useSpeechMetrics();
+  const speech = useSpeechMetrics(`flashcard:${card.id}`);
   const [back, setBack] = useState(initiallyBack);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
@@ -68,6 +68,7 @@ function Card({ card, alternatives, initiallyBack, rememberFlip, rate }: {
     setSaving(true);
     try {
       await rate(rating);
+      await speech.clearDraft();
     } catch {
       savingRef.current = false;
       setSaving(false);
@@ -105,7 +106,7 @@ function Card({ card, alternatives, initiallyBack, rememberFlip, rate }: {
           disabled={busy || saving} onClick={() => void submit(rating)}>{label}</button>)}
       </div>
     </> : <>
-      <h2 lang="vi">{card.vi_hint}</h2>
+      <h2 lang="vi" style={listening ? { visibility: "hidden" } : undefined}>{card.vi_hint}</h2>
       <button className="flashcard-mic" type="button" disabled={busy}
         aria-label={listening ? "Dừng ghi" : "Bật mic"} onClick={useMic}>
         {listening ? <Square size={24} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}

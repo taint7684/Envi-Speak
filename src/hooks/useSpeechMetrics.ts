@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RmsVoiceDetector } from "@/lib/speech-metrics";
+import { connectionLost } from "@/components/connection-gate";
+import { getLocalDb } from "@/lib/db";
+
+type AudioDraft = { blob: Blob; onset: number | null; duration: number; longest: number; pauses?: number; elapsed?: number };
 
 export type SpeechError =
   | "permission"
@@ -20,11 +24,13 @@ export type SpeechStatus =
   | "recorded"
   | "error";
 
-export function useSpeechMetrics() {
+export function useSpeechMetrics(draftKey?: string) {
   const [speechSeconds, setSpeechSeconds] = useState(0);
   const [longestSpeechSeconds, setLongestSpeechSeconds] = useState(0);
   const [cueReady, setCueReady] = useState(false);
   const [longPause, setLongPause] = useState(false);
+  const [pauseCount, setPauseCount] = useState(0);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [status, setStatus] = useState<SpeechStatus>("idle");
   const [error, setError] = useState<SpeechError>(null);
   const [onsetLatencyMs, setOnsetLatencyMs] = useState<number | null>(null);
@@ -47,6 +53,32 @@ export function useSpeechMetrics() {
   const lastLevelUpdateRef = useRef(0);
   const stoppingRef = useRef(false);
   const interruptedRef = useRef(false);
+  const connectionPausedRef = useRef(false);
+  const startedRef = useRef(false);
+  const onsetRef = useRef<number | null>(null);
+
+  const clearDraft = useCallback(async () => {
+    if (draftKey) await getLocalDb().preferences.delete(["device", `audio-draft:${draftKey}`]).catch(() => {});
+  }, [draftKey]);
+
+  useEffect(() => {
+    if (!draftKey) return;
+    let active = true;
+    void getLocalDb().preferences.get(["device", `audio-draft:${draftKey}`]).then((entry) => {
+      if (!active || startedRef.current || !entry) return;
+      const draft = entry.value as AudioDraft;
+      if (!(draft.blob instanceof Blob) || !draft.blob.size) return;
+      setRecordingBlob(draft.blob);
+      setRecordingUrl(URL.createObjectURL(draft.blob));
+      setOnsetLatencyMs(draft.onset);
+      setSpeechSeconds(draft.duration);
+      setLongestSpeechSeconds(draft.longest);
+      setPauseCount(draft.pauses ?? 0);
+      setElapsedSeconds(draft.elapsed ?? 0);
+      setStatus("recorded");
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [draftKey]);
 
   const releaseMedia = useCallback(() => {
     if (animationRef.current !== null) {
@@ -80,14 +112,19 @@ export function useSpeechMetrics() {
 
   const start = useCallback(
     async (cueText: string | null) => {
-      if (recorderRef.current?.state === "recording") return;
+      if (!navigator.onLine || recorderRef.current?.state === "recording") return;
       if (cueText !== null && !cueText.trim()) throw new Error("An English cue is required.");
 
       setStatus("requesting");
+      startedRef.current = true;
+      connectionPausedRef.current = false;
+      onsetRef.current = null;
       setError(null);
       setOnsetLatencyMs(null);
       setCueReady(false);
       setLongPause(false);
+      setPauseCount(0);
+      setElapsedSeconds(0);
       setHeardSpeech(false);
       setSpeakingLevel(0);
       setRecordingBlob(null);
@@ -121,7 +158,7 @@ export function useSpeechMetrics() {
           },
         });
         const [stream] = await Promise.all([streamRequest, resumeAudio]);
-        if (contextRef.current !== context) {
+        if (contextRef.current !== context || !navigator.onLine) {
           stream.getTracks().forEach((track) => track.stop());
           return;
         }
@@ -164,16 +201,26 @@ export function useSpeechMetrics() {
         let longestVoicedMs = 0;
         let segmentVoicedMs = 0;
         let lastVoiceAt = 0;
+        let pauses = 0;
         let cueWasSpoken = false;
         let lastFrame = performance.now();
         let voicedThreshold = 0.018;
         recorder.onstop = () => {
+          const elapsed = cueEndAtRef.current === null ? 0 : (performance.now() - cueEndAtRef.current) / 1000;
+          setElapsedSeconds(elapsed);
           setSpeechSeconds(voicedMs / 1000);
           setLongestSpeechSeconds(longestVoicedMs / 1000);
+          setPauseCount(pauses);
           const blob = new Blob(chunksRef.current, {
             type: recorder.mimeType || "audio/webm",
           });
           setRecordingBlob(blob);
+          if (draftKey && connectionPausedRef.current && blob.size && speakingDetectedRef.current) {
+            void getLocalDb().preferences.put({
+              profileId: "device", key: `audio-draft:${draftKey}`,
+              value: { blob, onset: onsetRef.current, duration: voicedMs / 1000, longest: longestVoicedMs / 1000, pauses, elapsed },
+            }).catch(() => {});
+          }
           if (recordingUrl) URL.revokeObjectURL(recordingUrl);
           setRecordingUrl(blob.size > 0 ? URL.createObjectURL(blob) : null);
           releaseMedia();
@@ -214,7 +261,10 @@ export function useSpeechMetrics() {
             const latency = detectorRef.current.observe(rms, performance.now());
             if (latency !== null) {
               speakingDetectedRef.current = true;
-              if (cueWasSpoken) setOnsetLatencyMs(latency);
+              if (cueWasSpoken) {
+                onsetRef.current = latency;
+                setOnsetLatencyMs(latency);
+              }
               setHeardSpeech(true);
               if ("vibrate" in navigator) navigator.vibrate(12);
             }
@@ -223,7 +273,10 @@ export function useSpeechMetrics() {
           const now = performance.now();
           if (cueEndAtRef.current !== null && rms >= voicedThreshold) {
             const frameMs = Math.min(50, now - lastFrame);
-            if (now - lastVoiceAt > 3000) segmentVoicedMs = 0;
+            if (lastVoiceAt && now - lastVoiceAt > 3000) {
+              segmentVoicedMs = 0;
+              pauses += 1;
+            }
             segmentVoicedMs += frameMs;
             longestVoicedMs = Math.max(longestVoicedMs, segmentVoicedMs);
             lastVoiceAt = now;
@@ -290,7 +343,7 @@ export function useSpeechMetrics() {
         setStatus("error");
       }
     },
-    [recordingUrl, releaseMedia, stop],
+    [draftKey, recordingUrl, releaseMedia, stop],
   );
 
   const reset = useCallback(() => {
@@ -316,9 +369,21 @@ export function useSpeechMetrics() {
         stop();
       }
     };
+    const pauseForConnection = () => {
+      if (recorderRef.current?.state === "recording") {
+        connectionPausedRef.current = true;
+        stop();
+      }
+      else if (contextRef.current && !recorderRef.current) {
+        releaseMedia();
+        setStatus("idle");
+      }
+    };
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener(connectionLost, pauseForConnection);
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener(connectionLost, pauseForConnection);
       window.speechSynthesis?.cancel();
       if (recordingUrl) URL.revokeObjectURL(recordingUrl);
       releaseMedia();
@@ -335,6 +400,8 @@ export function useSpeechMetrics() {
     longestSpeechSeconds,
     cueReady,
     longPause,
+    pauseCount,
+    elapsedSeconds,
     error,
     onsetLatencyMs,
     heardSpeech,
@@ -344,5 +411,6 @@ export function useSpeechMetrics() {
     start,
     stop,
     reset,
+    clearDraft,
   };
 }

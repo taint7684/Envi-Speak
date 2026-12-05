@@ -6,13 +6,20 @@ import {
   Layers,
   Home,
   Settings,
+  AudioLines,
+  Camera,
+  Headphones,
+  MessageCircle,
+  Mic,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ServiceWorkerRegistration } from "@/components/sw-register";
 import { SyncRuntime } from "@/components/sync-runtime";
-import { getLocalSentences } from "@/lib/db";
+import { ConnectionGate } from "@/components/connection-gate";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const mainLinks = [
   { href: "/", label: "Hôm nay", icon: Home },
@@ -21,14 +28,19 @@ const mainLinks = [
   { href: "/progress", label: "Tiến bộ", icon: BarChart3 },
 ];
 
+const learningLinks = [
+  { href: "/ai-speaking", label: "AI Speaking", icon: Mic },
+  { href: "/reflex", label: "Reflex", icon: Zap },
+  { href: "/picture-talk", label: "Talk Picture", icon: Camera },
+  { href: "/conversation", label: "Free Talk AI", icon: MessageCircle },
+  { href: "/shadowing", label: "Shadowing", icon: Headphones },
+  { href: "/pronunciation", label: "Phát âm", icon: AudioLines },
+  { href: "/flashcards", label: "Flashcards", icon: Layers },
+  { href: "/reading", label: "Reading", icon: BookOpen },
+];
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  useEffect(() => {
-    void getLocalSentences().catch(() => {
-      // The catalog screens handle retryable loading errors.
-    });
-  }, []);
-
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -79,6 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div className="topbar-spacer" />
+          <ThemeToggle />
           <Link
             className={`icon-button settings-button${isActive("/settings") ? " is-active" : ""}`}
             href="/settings"
@@ -88,7 +101,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
         </header>
 
-        <main className="main-content">{children}</main>
+        <nav className="learning-nav" aria-label="Chọn bài luyện">
+          {learningLinks.map(({ href, label, icon: Icon }) => (
+            <Link href={href} key={href} aria-current={isActive(href) ? "page" : undefined}>
+              <Icon size={17} aria-hidden="true" />{label}
+            </Link>
+          ))}
+        </nav>
+        <main className="main-content"><ConnectionGate key={pathname}>{children}</ConnectionGate></main>
 
         <nav className="mobile-nav" aria-label="Điều hướng chính">
           {mainLinks.map(({ href, label, icon: Icon }) => (

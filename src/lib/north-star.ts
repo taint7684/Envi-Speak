@@ -28,6 +28,7 @@ export function northStar(events: readonly MetricsEvent[], now = Date.now()) {
   let lifelines = 0;
   let thisWeekLifelines = 0;
   let lastWeekLifelines = 0;
+  let weekPauseCount: number | null = null;
   for (const { ts, type, payload } of events) {
     const timestamp = Date.parse(ts);
     if (!Number.isFinite(timestamp) || timestamp > now) continue;
@@ -44,6 +45,8 @@ export function northStar(events: readonly MetricsEvent[], now = Date.now()) {
     const seconds = numeric(payload.speech_seconds) ?? 0;
     totalSeconds += seconds;
     if (date >= monday) weekSeconds += seconds;
+    const pauses = numeric(payload.pauses_over_3s);
+    if (date >= monday && pauses !== null) weekPauseCount = (weekPauseCount ?? 0) + pauses;
     speakingDays.set(date, (speakingDays.get(date) ?? 0) + seconds);
     const layer = typeof payload.layer === "string" ? payload.layer : "Chung";
     const onset = numeric(payload.onset_latency_ms);
@@ -72,6 +75,7 @@ export function northStar(events: readonly MetricsEvent[], now = Date.now()) {
     dayIndex: Math.min(180, 1 + [...completed].filter((date) => date < today).length),
     latency: [...latency].map(([layer, values]) => ({ layer, ms: Math.round(values.reduce((a, b) => a + b, 0) / values.length) })),
     freeWpm: freeMeasuredSeconds ? Math.round(freeWordCount * 60 / freeMeasuredSeconds) : null,
-    estimatedVietnamese, lifelines, thisWeekLifelines, lastWeekLifelines,
+    estimatedVietnamese, lifelines, thisWeekLifelines, lastWeekLifelines, weekPauseCount,
+    weekLifelinesPerTenMinutes: weekSeconds < 600 ? null : Math.round(thisWeekLifelines * 6000 / weekSeconds) / 10,
   };
 }

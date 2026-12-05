@@ -6,7 +6,7 @@ export async function saveRecording(
   blob: Blob,
   onsetLatencyMs: number | null,
   details?: {
-    module: string; duration: number; longest?: number; layer?: string;
+    module: string; duration: number; longest?: number; pauses?: number; layer?: string;
     completeSentence?: boolean; eventType?: "reading_completed";
   },
 ) {
@@ -56,6 +56,7 @@ export async function saveRecording(
             module: details.module,
             speech_seconds: details.duration,
             ...(details.longest !== undefined ? { longest_speech_seconds: details.longest } : {}),
+            ...(details.pauses !== undefined ? { pauses_over_3s: details.pauses } : {}),
             ...(details.layer ? { layer: details.layer } : {}),
           } : {}),
         },

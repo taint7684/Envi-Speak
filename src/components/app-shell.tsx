@@ -8,9 +8,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ServiceWorkerRegistration } from "@/components/sw-register";
 import { SyncRuntime } from "@/components/sync-runtime";
+import { getLocalSentences } from "@/lib/db";
 
 const mainLinks = [
   { href: "/", label: "Hôm nay", icon: Home },
@@ -20,6 +21,11 @@ const mainLinks = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  useEffect(() => {
+    void getLocalSentences().catch(() => {
+      // The catalog screens handle retryable loading errors.
+    });
+  }, []);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);

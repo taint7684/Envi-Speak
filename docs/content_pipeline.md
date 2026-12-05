@@ -18,7 +18,7 @@ Kiểm kê số mục thực tế và báo các mục trùng hoặc cần rà so
 
 **Nguồn PDF cung cấp 856 câu. 144 câu còn lại sẽ được sinh thêm bằng AI ở Phase 7 (P7) để đủ 1000, tuân thủ đúng chủ đề.** Sinh câu gốc theo các chủ đề còn thiếu, đối chiếu với 856 câu PDF để tránh trùng và áp dụng cùng validator, kiểm audio và quy trình duyệt. Chỉ các câu `approved` được tính vào tổng nghiệm thu.
 
-[Batch 1 thử nghiệm](../data/batch1_from_pdf.json) gồm đúng 20 mục đầu tiên theo thứ tự PDF, trong hai pack 10 câu. Đây là phần thử của lô Reflex đầu tiên, ở trạng thái `draft` và chờ audio, validator đầy đủ và duyệt nội dung.
+Batch 1 thử nghiệm (`public/data/batch1_from_pdf.json` trên máy local) gồm đúng 20 mục đầu tiên theo thứ tự PDF, trong hai pack 10 câu. Đây là phần thử của lô Reflex đầu tiên, ở trạng thái `draft` và chờ audio, validator đầy đủ và duyệt nội dung. Toàn bộ mười tệp `public/data/batch*_from_pdf.json` nằm ngoài Git. Bản chạy local tự tải và lưu chúng trong IndexedDB. Chỉ triển khai bản công khai từ Git checkout sạch để tài liệu nguồn không được phục vụ như tài nguyên web.
 
 ## Chạy script và duyệt theo lô
 

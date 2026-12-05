@@ -1,6 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Rating } from "@/lib/replay";
-import { mockSentences, parseSourceBatch, type Sentence } from "@/lib/content";
+import { fetchSourceCatalog, isCompleteSourceCatalog, mockSentences, type Sentence } from "@/lib/content";
 
 export const GUEST_PROFILE_ID = "guest";
 
@@ -61,23 +61,28 @@ class EnviDatabase extends Dexie {
   }
 }
 
-export async function getLocalSentences(): Promise<Sentence[]> {
-  const rows = await getLocalDb().sentences.toArray();
-  return rows.length ? rows : mockSentences;
+let catalogLoad: Promise<Sentence[]> | undefined;
+
+async function loadSentenceCatalog(): Promise<Sentence[]> {
+  const db = getLocalDb();
+  const saved = await db.sentences.toArray();
+  if (isCompleteSourceCatalog(saved)) return saved;
+
+  try {
+    const source = await fetchSourceCatalog();
+    if (source) {
+      await db.transaction("rw", db.sentences, () => db.sentences.bulkPut(source));
+      return source;
+    }
+  } catch (error) {
+    if (!saved.length) throw error;
+  }
+  return saved.length ? saved : mockSentences;
 }
 
-export async function importSentenceFiles(files: readonly File[]): Promise<number> {
-  const rows = (await Promise.all(files.map(async (file) =>
-    parseSourceBatch(JSON.parse(await file.text())),
-  ))).flat();
-  if (new Set(rows.map(({ id }) => id)).size !== rows.length) {
-    throw new Error("Có mã câu lặp giữa các tệp đã chọn.");
-  }
-  const db = getLocalDb();
-  return db.transaction("rw", db.sentences, async () => {
-    await db.sentences.bulkPut(rows);
-    return db.sentences.count();
-  });
+export function getLocalSentences(): Promise<Sentence[]> {
+  catalogLoad ??= loadSentenceCatalog().finally(() => { catalogLoad = undefined; });
+  return catalogLoad;
 }
 
 let database: EnviDatabase | undefined;

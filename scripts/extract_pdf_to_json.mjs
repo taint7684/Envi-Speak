@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const sourceFile = "docs/references/1000 Cụm từ thông dụng.pdf";
-const approvedBatch = new URL("../data/batch1_from_pdf.json", import.meta.url);
-const outputDir = new URL("../data/", import.meta.url);
+const outputDir = new URL("../public/data/", import.meta.url);
+const approvedBatch = new URL("batch1_from_pdf.json", outputDir);
 const batchSize = 100;
 const approvedCount = 20;
 
@@ -126,9 +126,9 @@ async function main() {
       throw error;
     });
     if (existing?.replaceAll("\r\n", "\n") === content) {
-      console.log(`Giữ data/${name} (${rows.length} mục)`);
+      console.log(`Giữ public/data/${name} (${rows.length} mục)`);
     } else if (existing !== null) {
-      throw new Error(`data/${name} đã có nội dung khác. Dừng xuất để giữ dữ liệu hiện có.`);
+      throw new Error(`public/data/${name} đã có nội dung khác. Dừng xuất để giữ dữ liệu hiện có.`);
     } else {
       pending.push({ name, url, content, count: rows.length });
     }
@@ -137,7 +137,7 @@ async function main() {
   await mkdir(outputDir, { recursive: true });
   for (const { name, url, content, count } of pending) {
     await writeFile(url, content, { encoding: "utf8", flag: "wx" });
-    console.log(`Đã tạo data/${name} (${count} mục)`);
+    console.log(`Đã tạo public/data/${name} (${count} mục)`);
   }
   console.log(`PDF: ${pairs.length} cặp. Batch 1: ${approvedCount}. Các lô tiếp theo: ${remaining.length}.`);
 }

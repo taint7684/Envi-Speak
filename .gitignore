@@ -8,4 +8,5 @@ node_modules/
 .vercel/
 *.log
 /data/batch*_from_pdf.json
+/public/data/batch*.json
 /docs/references/1000 Cụm từ thông dụng.pdf

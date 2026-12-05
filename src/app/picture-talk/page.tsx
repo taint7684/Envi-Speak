@@ -59,8 +59,16 @@ export default function PictureTalkPage() {
     <label>Bộ ảnh <select value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
       {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
     </select></label>
-    <Image unoptimized src={`/picture-talk/${set.id}.png`} alt={`Practice illustration: ${set.scene}`} width={768} height={432}
-      style={{ width: "100%", height: "auto", borderRadius: 20 }} />
+    <figure style={{ margin: 0 }}>
+      <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
+        width={set.image.width} height={set.image.height}
+        style={{ width: "100%", height: "auto", maxHeight: "min(58vh, 520px)", objectFit: "contain", borderRadius: 20 }} />
+      <figcaption>
+        <a href={set.image.source} target="_blank" rel="noreferrer">
+          {set.image.credit} · Pexels
+        </a>
+      </figcaption>
+    </figure>
     <div className="sentence-actions">
       {levels.map((label, i) => <button key={label} type="button" className="button button-outline"
         aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>)}

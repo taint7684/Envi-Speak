@@ -1,18 +1,338 @@
 [
-  { "id": "morning", "topic": 1, "scene": "Breakfast by the window", "details": ["a cup", "the morning light", "the window", "a plate", "a chair"], "question": "What makes a morning routine easy to keep?" },
-  { "id": "family", "topic": 2, "scene": "A family setting the table", "details": ["the table", "a bowl", "two chairs", "the door", "the floor"], "question": "Why is eating together important to some families?" },
-  { "id": "friends", "topic": 3, "scene": "Two friends at a cafe", "details": ["two friends", "a cup", "the table", "a bag", "the window"], "question": "What makes a place good for meeting friends?" },
-  { "id": "meeting", "topic": 4, "scene": "A small team meeting", "details": ["the team", "a chair", "the board", "some paper", "a clock"], "question": "How can a short meeting help a team?" },
-  { "id": "music", "topic": 5, "scene": "Music practice at home", "details": ["a guitar", "a chair", "a book", "the wall", "the floor"], "question": "What makes a hobby worth learning?" },
-  { "id": "kitchen", "topic": 6, "scene": "Making dinner in a small kitchen", "details": ["a bowl", "the table", "some food", "a spoon", "a window"], "question": "What meal would you cook for a friend?" },
-  { "id": "room", "topic": 7, "scene": "A quiet living room", "details": ["a chair", "a lamp", "a plant", "a table", "the window"], "question": "What makes a room comfortable for working?" },
-  { "id": "help", "topic": 8, "scene": "A friend helping with a bag", "details": ["two people", "a bag", "the stairs", "the door", "a coat"], "question": "How do people show that they care?" },
-  { "id": "park", "topic": 9, "scene": "A short walk in a park", "details": ["the path", "a tree", "a seat", "the sky", "a person"], "question": "What helps you relax after a busy day?" },
-  { "id": "station", "topic": 10, "scene": "Waiting at a train station", "details": ["a bag", "a train", "a clock", "a sign", "a seat"], "question": "What would you do if your train were late?" },
-  { "id": "shop", "topic": 11, "scene": "Choosing apples at a market", "details": ["some apples", "a table", "a bag", "a sign", "a box"], "question": "How do you decide whether a price is fair?" },
-  { "id": "phone", "topic": 12, "scene": "A phone on a desk", "details": ["a phone", "the desk", "a book", "a lamp", "a cup"], "question": "When is it helpful to put your phone away?" },
-  { "id": "plan", "topic": 13, "scene": "Writing a plan for next year", "details": ["a notebook", "a pen", "a desk", "a clock", "a chair"], "question": "How can a small step help you reach a big goal?" },
-  { "id": "evening", "topic": 1, "scene": "An evening reading break", "details": ["an open book", "a chair", "a lamp", "a small table", "a cup"], "question": "What helps you switch off at the end of the day?" },
-  { "id": "desk", "topic": 4, "scene": "Planning work at a desk", "details": ["a desk", "a notebook", "a clock", "a pen", "a chair"], "question": "How would you choose the first task of the day?" },
-  { "id": "trip", "topic": 10, "scene": "Looking at a map before a trip", "details": ["a map", "a bag", "a phone", "a table", "a window"], "question": "What would you plan ahead for a first visit?" }
+  {
+    "id": "morning",
+    "topic": 1,
+    "scene": "Breakfast by the window",
+    "details": [
+      "a croissant",
+      "a cup of coffee",
+      "an open window",
+      "a glass of juice",
+      "a breakfast tray"
+    ],
+    "question": "What makes a morning routine easy to keep?",
+    "image": {
+      "url": "https://images.pexels.com/photos/10069877/pexels-photo-10069877.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "Croissants and coffee on a breakfast tray by an open window",
+      "credit": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/a-croissants-on-a-ceramic-plate-near-the-coffee-and-a-glass-of-juice-10069877/"
+    }
+  },
+  {
+    "id": "family",
+    "topic": 2,
+    "scene": "A family at dinner",
+    "details": [
+      "a family",
+      "a dinner table",
+      "a bowl of salad",
+      "a candle",
+      "a plate of food"
+    ],
+    "question": "Why is eating together important to some families?",
+    "image": {
+      "url": "https://images.pexels.com/photos/11368700/pexels-photo-11368700.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 640,
+      "alt": "A family sharing dinner around a table indoors",
+      "credit": "Anna Shvets",
+      "source": "https://www.pexels.com/photo/a-family-having-dinner-at-a-table-11368700/"
+    }
+  },
+  {
+    "id": "friends",
+    "topic": 3,
+    "scene": "Friends at a café",
+    "details": [
+      "a group of friends",
+      "a cup of coffee",
+      "a café table",
+      "a piece of cake",
+      "a shelf"
+    ],
+    "question": "What makes a place good for meeting friends?",
+    "image": {
+      "url": "https://images.pexels.com/photos/4921520/pexels-photo-4921520.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 640,
+      "alt": "Friends talking over coffee and cake in a café",
+      "credit": "RDNE Stock project",
+      "source": "https://www.pexels.com/photo/group-of-friends-hanging-out-on-a-cafe-4921520/"
+    }
+  },
+  {
+    "id": "meeting",
+    "topic": 4,
+    "scene": "A small team meeting",
+    "details": [
+      "three colleagues",
+      "a whiteboard",
+      "a laptop",
+      "a meeting table",
+      "a marker"
+    ],
+    "question": "How can a short meeting help a team?",
+    "image": {
+      "url": "https://images.pexels.com/photos/9301243/pexels-photo-9301243.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 640,
+      "alt": "Three colleagues working around a whiteboard",
+      "credit": "Mikhail Nilov",
+      "source": "https://www.pexels.com/photo/people-having-a-meeting-9301243/"
+    }
+  },
+  {
+    "id": "music",
+    "topic": 5,
+    "scene": "Music practice at home",
+    "details": [
+      "an acoustic guitar",
+      "a sofa",
+      "a laptop",
+      "a small table",
+      "a yellow sweater"
+    ],
+    "question": "What makes a hobby worth learning?",
+    "image": {
+      "url": "https://images.pexels.com/photos/6671704/pexels-photo-6671704.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "A man playing an acoustic guitar on a sofa beside a laptop",
+      "credit": "Tima Miroshnichenko",
+      "source": "https://www.pexels.com/photo/a-man-playing-an-acoustic-guitar-6671704/"
+    }
+  },
+  {
+    "id": "kitchen",
+    "topic": 6,
+    "scene": "Preparing vegetables in the kitchen",
+    "details": [
+      "a cutting board",
+      "a knife",
+      "some vegetables",
+      "a glass bowl",
+      "a kitchen counter"
+    ],
+    "question": "What meal would you cook for a friend?",
+    "image": {
+      "url": "https://images.pexels.com/photos/8552744/pexels-photo-8552744.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1438,
+      "alt": "A woman slicing vegetables on a cutting board",
+      "credit": "Pavel Danilyuk",
+      "source": "https://www.pexels.com/photo/woman-slicing-vegetables-in-the-kitchen-8552744/"
+    }
+  },
+  {
+    "id": "room",
+    "topic": 7,
+    "scene": "A quiet living room",
+    "details": [
+      "a sofa",
+      "a cushion",
+      "a plant",
+      "a coffee table",
+      "a bright window"
+    ],
+    "question": "What makes a room comfortable for working?",
+    "image": {
+      "url": "https://images.pexels.com/photos/23105777/pexels-photo-23105777.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "A sofa with cushions and a plant beside a sunny window",
+      "credit": "Mathias Reding",
+      "source": "https://www.pexels.com/photo/sofa-with-pillows-by-the-window-in-the-living-room-23105777/"
+    }
+  },
+  {
+    "id": "help",
+    "topic": 8,
+    "scene": "Helping someone carry a box",
+    "details": [
+      "two people",
+      "a cardboard box",
+      "a staircase",
+      "a handrail",
+      "a white wall"
+    ],
+    "question": "How do people show that they care?",
+    "image": {
+      "url": "https://images.pexels.com/photos/4246099/pexels-photo-4246099.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 640,
+      "alt": "Two people moving a large cardboard box down a staircase",
+      "credit": "Ketut Subiyanto",
+      "source": "https://www.pexels.com/photo/couple-carrying-box-down-stairs-in-new-apartment-4246099/"
+    }
+  },
+  {
+    "id": "park",
+    "topic": 9,
+    "scene": "A short walk in a park",
+    "details": [
+      "a path",
+      "a row of trees",
+      "a patch of grass",
+      "the sky",
+      "a person walking"
+    ],
+    "question": "What helps you relax after a busy day?",
+    "image": {
+      "url": "https://images.pexels.com/photos/22116794/pexels-photo-22116794.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1448,
+      "alt": "A person walking on a path through a sunlit park",
+      "credit": "Lisa Fotios",
+      "source": "https://www.pexels.com/photo/person-in-jacket-walking-at-park-22116794/"
+    }
+  },
+  {
+    "id": "station",
+    "topic": 10,
+    "scene": "Waiting at a train station",
+    "details": [
+      "a train",
+      "a railway platform",
+      "a group of passengers",
+      "a train door",
+      "a station roof"
+    ],
+    "question": "What would you do if your train were late?",
+    "image": {
+      "url": "https://images.pexels.com/photos/16116887/pexels-photo-16116887.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1707,
+      "alt": "Passengers waiting beside a train at a railway platform",
+      "credit": "Matheus Santana",
+      "source": "https://www.pexels.com/photo/people-waiting-for-a-train-on-a-platform-16116887/"
+    }
+  },
+  {
+    "id": "shop",
+    "topic": 11,
+    "scene": "Fruit at a market",
+    "details": [
+      "some apples",
+      "some oranges",
+      "a market stall",
+      "a fruit crate",
+      "a row of fruit"
+    ],
+    "question": "How do you decide whether a price is fair?",
+    "image": {
+      "url": "https://images.pexels.com/photos/11808199/pexels-photo-11808199.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 640,
+      "alt": "A market stall displaying apples and oranges",
+      "credit": "Mathias Reding",
+      "source": "https://www.pexels.com/photo/market-stalls-with-fruits-like-oranges-and-apples-11808199/"
+    }
+  },
+  {
+    "id": "phone",
+    "topic": 12,
+    "scene": "A phone on a desk",
+    "details": [
+      "a smartphone",
+      "a notebook",
+      "a mug",
+      "a desk",
+      "a plant"
+    ],
+    "question": "When is it helpful to put your phone away?",
+    "image": {
+      "url": "https://images.pexels.com/photos/4765366/pexels-photo-4765366.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 960,
+      "alt": "A smartphone, notebook and coffee mug arranged on a desk",
+      "credit": "I'm Zion",
+      "source": "https://www.pexels.com/photo/a-smartphone-on-a-notebook-4765366/"
+    }
+  },
+  {
+    "id": "plan",
+    "topic": 13,
+    "scene": "Writing a plan",
+    "details": [
+      "an open notebook",
+      "a pen",
+      "a desk",
+      "a cup",
+      "a hand"
+    ],
+    "question": "How can a small step help you reach a big goal?",
+    "image": {
+      "url": "https://images.pexels.com/photos/6779331/pexels-photo-6779331.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1707,
+      "alt": "A hand writing in an open notebook beside a cup",
+      "credit": "Artem Podrez",
+      "source": "https://www.pexels.com/photo/a-person-writing-on-a-small-notebook-6779331/"
+    }
+  },
+  {
+    "id": "evening",
+    "topic": 1,
+    "scene": "An evening reading break",
+    "details": [
+      "an open book",
+      "a lamp",
+      "a bedside table",
+      "a lampshade",
+      "a hand"
+    ],
+    "question": "What helps you switch off at the end of the day?",
+    "image": {
+      "url": "https://images.pexels.com/photos/10999790/pexels-photo-10999790.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "Someone reading an open book under a lamp at night",
+      "credit": "Hatice Baran",
+      "source": "https://www.pexels.com/photo/lamp-and-book-on-nightstand-10999790/"
+    }
+  },
+  {
+    "id": "desk",
+    "topic": 4,
+    "scene": "Planning work at a desk",
+    "details": [
+      "a wooden desk",
+      "a notebook",
+      "a laptop",
+      "a cup of coffee",
+      "a plant"
+    ],
+    "question": "How would you choose the first task of the day?",
+    "image": {
+      "url": "https://images.pexels.com/photos/8534036/pexels-photo-8534036.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "Overhead view of a notebook, laptop and coffee on a wooden desk",
+      "credit": "Hanna Pad",
+      "source": "https://www.pexels.com/photo/blank-cover-of-a-book-near-a-laptop-and-coffee-8534036/"
+    }
+  },
+  {
+    "id": "trip",
+    "topic": 10,
+    "scene": "Checking a map during a trip",
+    "details": [
+      "a map",
+      "a bag",
+      "two travellers",
+      "a doorway",
+      "a city street"
+    ],
+    "question": "What would you plan ahead for a first visit?",
+    "image": {
+      "url": "https://images.pexels.com/photos/4881168/pexels-photo-4881168.jpeg?auto=compress&cs=tinysrgb&w=960",
+      "width": 960,
+      "height": 1440,
+      "alt": "Two travellers with bags looking at a map on a city street",
+      "credit": "Ketut Subiyanto",
+      "source": "https://www.pexels.com/photo/portrait-of-two-women-in-a-city-4881168/"
+    }
+  }
 ]

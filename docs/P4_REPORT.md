@@ -9,6 +9,6 @@ Mở **Luyện → Picture Talk**, chọn một trong 16 bộ ảnh. Chọn Tả
 | AI-off | Triển khai | Nội dung, timer, user count và bản ghi chạy tại trình duyệt |
 | Build và lint | Đạt | Production build, lint và 22 unit test |
 
-Ảnh là placeholder PNG nội bộ, có thể thay bằng ảnh theo nguồn được duyệt. Số từ và số lần dừng nhập thủ công. Vision tự phân tích ảnh chưa được xác minh. Push failed do auth ở P2, giữ commit local.
+Ảnh chụp nghiệm thu P4 dùng placeholder PNG. App hiện dùng 16 ảnh thật trên Pexels, mỗi ảnh có tên tác giả và liên kết tới trang nguồn. Số từ và số lần dừng nhập thủ công. Vision tự phân tích ảnh chưa được xác minh. Push failed do auth ở P2, giữ commit local.
 
 Hồi quy ở P6 lưu ba lượt 4/3/2 với mic giả lập và xác nhận ba thanh WPM xuất hiện.

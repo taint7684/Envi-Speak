@@ -47,6 +47,31 @@ if (!Array.isArray(mockData) || !mockData.every(isSentence)) {
 
 export const mockSentences: Sentence[] = mockData;
 
+const sourceBatchSizes = [20, 100, 100, 100, 100, 100, 100, 100, 100, 36];
+export const sourceSentenceCount = sourceBatchSizes.reduce((sum, size) => sum + size, 0);
+
+export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
+  return rows.length === sourceSentenceCount && rows.every(
+    ({ id, label }, index) => !label && id === `S-${String(index + 1).padStart(4, "0")}`,
+  );
+}
+
+export async function fetchSourceCatalog(): Promise<Sentence[] | null> {
+  const getBatch = (index: number) => fetch(`/data/batch${index + 1}_from_pdf.json`);
+  const first = await getBatch(0);
+  // A clean public checkout intentionally ships without the private catalog.
+  if (first.status === 404) return null;
+  const rows = (await Promise.all(sourceBatchSizes.map(async (expectedSize, index) => {
+    const response = index === 0 ? first : await getBatch(index);
+    if (!response.ok) throw new Error(`Không tải được lô câu ${index + 1}.`);
+    const batch = parseSourceBatch(await response.json());
+    if (batch.length !== expectedSize) throw new Error(`Lô câu ${index + 1} chưa đủ dữ liệu.`);
+    return batch;
+  }))).flat();
+  if (!isCompleteSourceCatalog(rows)) throw new Error("Danh sách câu nguồn chưa đầy đủ.");
+  return rows;
+}
+
 const sourceTopics = [1, 3, 10, 11, 7, 12, 1, 7, 6, 3, 5, 11, 3, 9, 3, 4, 9];
 
 export function parseSourceBatch(value: unknown): Sentence[] {

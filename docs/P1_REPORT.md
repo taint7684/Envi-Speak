@@ -1,6 +1,6 @@
 # Báo cáo P1 — Nền tảng và dữ liệu Reflex
 
-Mở **Luyện → Reflex → Nhập bộ câu trên thiết bị**, chọn cả 10 tệp `data/batch*_from_pdf.json`. Khi thấy “Đã lưu 856 câu trên thiết bị này”, mở **Bắt đầu** trên một câu. Bộ câu được giữ trong IndexedDB của trình duyệt. Mỗi trình duyệt cần nhập riêng.
+Trên máy local, đặt cả 10 tệp `batch*_from_pdf.json` trong `public/data/`, rồi mở app. Bộ câu tự tải và được giữ trong IndexedDB. Mở **Luyện → Reflex**, kiểm tra thấy 856 câu và bấm **Bắt đầu** trên một câu. Bản Git công khai dùng bộ mẫu `[MOCK]` khi không có bộ câu local.
 
 | Cổng | Trạng thái | Bằng chứng |
 | --- | --- | --- |

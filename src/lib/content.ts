@@ -44,6 +44,10 @@ export const sourceSentenceCount = sourceBatchSizes.reduce((sum, size) => sum + 
 export const generatedSentences = parseSourceBatch(generatedSentenceData);
 export const courseSentenceCount = sourceSentenceCount + generatedSentences.length;
 
+export function isSourceSentence({ id }: Pick<Sentence, "id">) {
+  return /^S-\d{4}$/.test(id) && Number(id.slice(2)) >= 1 && Number(id.slice(2)) <= sourceSentenceCount;
+}
+
 export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
   return rows.length === sourceSentenceCount && rows.every(
     ({ id }, index) => id === `S-${String(index + 1).padStart(4, "0")}`,

@@ -3,6 +3,7 @@
 import {
   BarChart3,
   BookOpen,
+  Layers,
   Home,
   Settings,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import { getLocalSentences } from "@/lib/db";
 const mainLinks = [
   { href: "/", label: "Hôm nay", icon: Home },
   { href: "/practice", label: "Luyện", icon: BookOpen },
+  { href: "/flashcards", label: "Flashcards", icon: Layers },
   { href: "/progress", label: "Tiến bộ", icon: BarChart3 },
 ];
 
@@ -88,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main className="main-content">{children}</main>
 
-        <nav className="mobile-nav" aria-label="Hôm nay · Luyện · Tiến bộ">
+        <nav className="mobile-nav" aria-label="Điều hướng chính">
           {mainLinks.map(({ href, label, icon: Icon }) => (
             <Link
               className={`mobile-nav-link${isActive(href) ? " is-active" : ""}`}

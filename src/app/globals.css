@@ -705,6 +705,52 @@ p {
   gap: 10px;
 }
 
+.flashcards-page {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.flashcard {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(20px, 5vw, 38px);
+  text-align: center;
+}
+
+.flashcard h2 {
+  font-size: clamp(26px, 7vw, 42px);
+  overflow-wrap: anywhere;
+}
+
+.flashcard-mic {
+  display: grid;
+  width: 80px;
+  height: 80px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--on-primary);
+}
+
+.flashcard-actions,
+.flashcard-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flashcard .button {
+  min-height: 48px;
+  margin: 0;
+}
+
+.flashcard audio {
+  max-width: 100%;
+}
+
 .sentence-hint {
   padding: 12px 14px;
   margin: 14px 0 0;
@@ -1737,7 +1783,7 @@ p {
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     background: var(--surface);

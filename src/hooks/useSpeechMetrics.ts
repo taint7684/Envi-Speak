@@ -79,9 +79,9 @@ export function useSpeechMetrics() {
   }, []);
 
   const start = useCallback(
-    async (cueText: string) => {
+    async (cueText: string | null) => {
       if (recorderRef.current?.state === "recording") return;
-      if (!cueText.trim()) throw new Error("An English cue is required.");
+      if (cueText !== null && !cueText.trim()) throw new Error("An English cue is required.");
 
       setStatus("requesting");
       setError(null);
@@ -121,6 +121,10 @@ export function useSpeechMetrics() {
           },
         });
         const [stream] = await Promise.all([streamRequest, resumeAudio]);
+        if (contextRef.current !== context) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
         streamRef.current = stream;
 
         const audioTrack = stream.getAudioTracks()[0];
@@ -239,6 +243,13 @@ export function useSpeechMetrics() {
         setStatus("listening");
         animationRef.current = requestAnimationFrame(measure);
 
+        if (cueText === null) {
+          cueEndAtRef.current = performance.now();
+          detectorRef.current.markCueEnd(cueEndAtRef.current);
+          setCueReady(true);
+          return;
+        }
+
         cueTimerRef.current = window.setTimeout(() => {
           const noiseSamples = noiseSamplesRef.current;
           const averageNoise =
@@ -312,6 +323,7 @@ export function useSpeechMetrics() {
       if (recordingUrl) URL.revokeObjectURL(recordingUrl);
       releaseMedia();
       if (recorderRef.current?.state === "recording") {
+        recorderRef.current.onstop = null;
         recorderRef.current.stop();
       }
     };

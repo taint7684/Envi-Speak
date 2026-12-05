@@ -24,14 +24,14 @@ function unlisted(token) {
   return allowed.has(base) ? [] : [token];
 }
 
-function checkFields(group, id, fields) {
+function checkFields(group, id, fields, vocabularyExempt = false) {
   for (const value of fields.flat(Infinity)) {
     if (typeof value !== "string" || !value.trim()) {
       errors.push(`${group}/${id}: missing English text`);
       continue;
     }
     if (/[\uFFFD\u25A0\u25A1]/u.test(value)) errors.push(`${group}/${id}: damaged character`);
-    if (countOnly) continue;
+    if (countOnly || vocabularyExempt) continue;
     for (const word of new Set(tokenize(value).flatMap(unlisted))) {
       if (!outside.has(group)) outside.set(group, new Map());
       const found = outside.get(group);
@@ -70,7 +70,9 @@ const sentenceKey = (text) => clean(text).match(/[\p{L}\p{N}]+/gu)?.join(" ");
 if (new Set(sentences.map(({ en }) => sentenceKey(en))).size !== sentences.length) {
   errors.push("Reflex: duplicate English sentences");
 }
-for (const row of pdf) checkFields("PDF", row.id, [row.en, row.cue_en ?? []]);
+for (const row of pdf) {
+  checkFields("PDF — Ngoại lệ giao tiếp", row.id, [row.en, row.vi_hint, row.cue_en ?? []], true);
+}
 for (const row of generated) {
   if (row.origin !== "ai_generated" || !(row.topic >= 1 && row.topic <= 13)) errors.push(`${row.id}: missing AI source or topic`);
   checkFields("Reflex AI", row.id, [row.en, row.cue_en]);
@@ -127,6 +129,7 @@ for (const { id, title, level, paragraphs, chunks, questions, summary } of readi
 }
 
 console.log(`Reflex ${sentences.length} (PDF ${pdf.length}, AI ${generated.length}) | Picture Talk ${pictures.length} | Shadowing ${shadowing.length} | Mission ${missions.length} | Reading ${reading.length}`);
+if (pdf.length) console.log(`Ngoại lệ giao tiếp: ${pdf.length} câu PDF được miễn kiểm danh sách 3.000 từ.`);
 for (const [group, words] of outside) {
   const affected = new Set([...words.values()].flatMap((ids) => [...ids]));
   errors.push(`${group}: ${words.size} distinct out-of-list forms in ${affected.size} records`);

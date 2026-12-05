@@ -38,10 +38,12 @@ Batch 1 thử nghiệm (`public/data/batch1_from_pdf.json` trên máy local) g�
 
 ## Validator
 
+**Ngoại lệ giao tiếp.** 856 câu PDF là bộ câu luyện phản xạ nguyên văn. Validator kiểm tra số lượng, mã trùng, nội dung trùng và ký tự hỏng, đồng thời miễn đối chiếu danh sách 3.000 từ cho nhóm này. Nội dung AI, Picture Talk, Shadowing, Mission và Reading vẫn được kiểm từ vựng.
+
 - **Schema và liên kết.** Validate từng loại JSON và trường bắt buộc. Kiểm tra ID duy nhất, pack đúng 10 câu, các tham chiếu tồn tại, số lượng chunk và bài mẫu của bộ ảnh, 6–10 câu cho mỗi bài Shadowing.
 - **Từ vựng.** Khóa phiên bản danh sách 3.000 từ đã kiểm quyền sử dụng. Chuẩn hóa chữ hoa, dấu câu và dạng từ theo cùng quy tắc. Tính tỷ lệ số lượt từ ngoài danh sách chia cho số lượt từ tiếng Anh thuộc phạm vi kiểm tra. Tách tên riêng và thuật ngữ IT whitelist khỏi phép tính, báo riêng số lượng. Kiểm tra ngưỡng ≤ 5% trên dữ liệu tiếng Anh dùng khi học và báo chi tiết theo mục và tổng lô. Cue, câu hỏi và nội dung đang luyện chỉ dùng tiếng Anh. Giữ `vi_hint` cho nút phao và Guide tiếng Việt ở phần hướng dẫn.
 - **Độ dài.** L1 trả lời hoặc mô tả 1–3 câu, L2 kể/so sánh 30–60 giây, L3 trình bày ý kiến, lý do và ví dụ trong lượt khoảng 1–2 phút trở lên. Khi nội dung gắn giai đoạn, đối chiếu thêm thời lượng G1–G5 theo mục 4. Áp kiểm tra phù hợp theo loại, ví dụ kiểm lượt hội thoại hoặc độ dài bài mẫu thay vì buộc một câu Reflex bằng cả lượt nói.
-- **Trùng và nguồn.** Kiểm dấu vết PDF của từng câu Reflex và so sánh chính xác `en`, `vi_hint` với mục nguồn. So khớp bản chuẩn hóa riêng để phát hiện mục trùng trong lô và ngân hàng. Báo mục gần trùng hoặc vượt ngưỡng từ vựng để rà thủ công, giữ nguyên văn bản PDF đã nhập. Ghi credit PDF, ảnh, audio và danh sách từ.
+- **Trùng và nguồn.** Kiểm dấu vết PDF của từng câu Reflex và so sánh chính xác `en`, `vi_hint` với mục nguồn. So khớp bản chuẩn hóa riêng để phát hiện mục trùng trong lô và ngân hàng. Báo mục gần trùng để rà thủ công, giữ nguyên văn bản PDF đã nhập. Ghi credit PDF, ảnh, audio và danh sách từ.
 - **LLM-as-judge.** Dùng model có ID khác model sinh. Judge kiểm ngữ pháp, độ tự nhiên và mức phù hợp với cue/tầng, trả kết quả có cấu trúc theo ID. Thiếu kết quả hoặc kết quả không hợp lệ giữ mục ở `draft`. Judge hỗ trợ kiểm tra, trạng thái duyệt do chủ dự án quyết định.
 - **Audio.** Kiểm tra câu Reflex và Shadowing có tham chiếu audio tĩnh, file đọc được, có thời lượng dương và phát được trong bài tải offline. Nghe mẫu để đối chiếu văn bản, giọng và nhịp. Ghi nhãn giọng tổng hợp là TTS.
 

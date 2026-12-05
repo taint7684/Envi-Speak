@@ -1,9 +1,10 @@
-const CACHE_NAME = "envi-speak-shell-v8";
+const CACHE_NAME = "envi-speak-shell-v9";
 const APP_ROUTES = [
   "/",
   "/reflex",
   "/practice",
   "/reading",
+  "/flashcards",
   "/drill",
   "/conversation",
   "/picture-talk",

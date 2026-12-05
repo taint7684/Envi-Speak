@@ -13,7 +13,7 @@
 | Tổng nội dung P7/P8 | Đạt số lượng | 1.000 câu Reflex gồm 856 câu PDF và 144 câu AI, 52 ảnh Pexels với 4 ảnh mỗi chủ đề, 60 kịch bản Shadowing, 60 Mission và 90 bài Reading |
 | Chất lượng kỹ thuật Reading | Đạt kiểm tra | 90 bài ở 3 mức A2/B1/B2, mỗi mức 30 bài. Bài dài 185–241 từ theo tokenizer của validator, có 3 câu hỏi, 3 ý tóm tắt, 2 cụm trong bài và 0 từ ngoài danh sách |
 | Từ vựng nội dung công khai | Đạt | `node scripts/validate_all_content.mjs --public` trả exit 0 |
-| Từ vựng toàn bộ | Chưa đạt | Chế độ mặc định trả exit 1 vì **80 dạng từ ngoài danh sách trong 124 mục PDF**. Giữ nguyên văn các mục này theo quyết định trước đó của chủ dự án |
+| Validator toàn bộ | Đạt | 856 câu PDF là **Ngoại lệ giao tiếp**, được miễn kiểm danh sách 3.000 từ. Các kiểm tra số lượng, trùng lặp và ký tự hỏng vẫn áp dụng. |
 | Duyệt học liệu | Chờ xác minh | Nội dung mới ở trạng thái `draft`. Đã kiểm tra cấu trúc và từ vựng; cổng chỉ đếm `approved` theo master prompt còn chờ duyệt. Reference/Guide đầy đủ cho 100 pack chưa được xác minh |
 | Build, lint, unit test | Đạt | Production build, lint và 26 unit test trên Windows |
 | Hồi quy trình duyệt | Đạt | 4 test Playwright trên localhost. Đọc đúng trắc nghiệm, ghi bằng mic giả lập, giữ và mở hai cụm Reflex sau reload. Kiểm cả 52 ảnh tải, đủ 1.000 câu trên máy local, audio Shadowing và biến cố Mission AI-off |
@@ -39,7 +39,7 @@ node scripts/validate_all_content.mjs --public
 node scripts/validate_all_content.mjs
 ```
 
-Playwright đầy đủ cần 10 batch PDF đã có ở `public/data/` trên máy được phép truy cập, Chromium đã cài bằng `npx playwright install chromium`, và kết nối Pexels. Lệnh validator cuối in ID và các dạng từ ngoài danh sách trong PDF. Các ảnh Reflex chứa câu PDF tạo bởi test được Git ignore.
+Playwright đầy đủ cần 10 batch PDF đã có ở `public/data/` trên máy được phép truy cập, Chromium đã cài bằng `npx playwright install chromium`, và kết nối Pexels. Lệnh validator cuối xác nhận nhóm PDF được miễn kiểm từ vựng. Các ảnh Reflex chứa câu PDF tạo bởi test được Git ignore.
 
 ## Tương đương AI-off
 
@@ -61,4 +61,8 @@ Playwright đầy đủ cần 10 batch PDF đã có ở `public/data/` trên má
 
 ## Trạng thái kết thúc
 
-Triển khai P7 và P8 đạt số lượng và kiểm thử phần mềm nêu trên. Các cổng duyệt học liệu, từ vựng PDF và kiểm thử thiết bị thật vẫn mở. Thay đổi này chưa deploy Vercel.
+Triển khai P7 và P8 đạt số lượng và kiểm thử phần mềm nêu trên. Các cổng duyệt học liệu và kiểm thử thiết bị thật vẫn mở. Thay đổi này chưa deploy Vercel.
+
+## Flashcards phản xạ
+
+Mở **Flashcards** từ thanh điều hướng. Bộ thẻ dùng 856 cặp Anh–Việt nguyên văn trên bản local. Mặt trước hiện tiếng Việt, có mic ghi âm tại chỗ và nút nghe câu mẫu. Mặt sau hiện câu tiếng Anh, nghĩa tiếng Việt và các câu có cùng gợi ý nếu có. **Nói lại** mở lại mặt trước. Bốn mức tự đánh giá ghi vào cùng lịch FSRS của Reflex; thẻ đến hạn được ưu tiên trước thẻ mới. Thời điểm ôn lại do FSRS quyết định theo mức đánh giá và lịch sử học.

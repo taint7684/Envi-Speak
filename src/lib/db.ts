@@ -1,5 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Rating } from "@/lib/replay";
+import { fetchVocabulary, vocabularyRevision, type VocabularyEntry } from "@/lib/vocabulary";
 import { fetchSourceCatalog, generatedSentences, isCompleteSourceCatalog, isSourceSentence, type Sentence } from "@/lib/content";
 
 export const GUEST_PROFILE_ID = "guest";
@@ -47,6 +48,7 @@ class EnviDatabase extends Dexie {
   preferences!: Table<LocalPreference, [string, string]>;
   recordings!: Table<LocalRecording, string>;
   sentences!: Table<Sentence, string>;
+  vocabulary!: Table<VocabularyEntry, string>;
 
   constructor() {
     super("envi-speak");
@@ -58,6 +60,7 @@ class EnviDatabase extends Dexie {
       recordings: "&id, profileId, createdAt, sentenceId",
     });
     this.version(2).stores({ sentences: "&id, topic" });
+    this.version(3).stores({ vocabulary: "&id" });
   }
 }
 
@@ -87,6 +90,33 @@ async function loadSentenceCatalog(): Promise<Sentence[]> {
 export function getLocalSentences(): Promise<Sentence[]> {
   catalogLoad ??= loadSentenceCatalog().finally(() => { catalogLoad = undefined; });
   return catalogLoad;
+}
+
+let vocabularyLoad: Promise<VocabularyEntry[]> | undefined;
+
+async function loadLocalVocabulary() {
+  const db = getLocalDb();
+  const key: [string, string] = ["catalog", "ngsl"];
+  const [saved, revision] = await Promise.all([db.vocabulary.toArray(), db.preferences.get(key)]);
+  if (saved.length && revision?.value === vocabularyRevision) return saved;
+
+  try {
+    const rows = await fetchVocabulary();
+    await db.transaction("rw", db.vocabulary, db.preferences, async () => {
+      await db.vocabulary.clear();
+      await db.vocabulary.bulkAdd(rows);
+      await db.preferences.put({ profileId: key[0], key: key[1], value: vocabularyRevision });
+    });
+    return rows;
+  } catch (error) {
+    if (saved.length) return saved;
+    throw error;
+  }
+}
+
+export function getLocalVocabulary(): Promise<VocabularyEntry[]> {
+  vocabularyLoad ??= loadLocalVocabulary().finally(() => { vocabularyLoad = undefined; });
+  return vocabularyLoad;
 }
 
 let database: EnviDatabase | undefined;
@@ -139,6 +169,7 @@ export async function appendReviewEvent(
   profileId: string,
   sentenceId: string,
   rating: Rating,
+  clearPreference?: string,
 ): Promise<LocalEvent> {
   if (!sentenceId.trim()) throw new Error("sentenceId must not be empty.");
   if (![1, 2, 3, 4].includes(rating)) {
@@ -156,13 +187,14 @@ export async function appendReviewEvent(
     payload: { v: 1, sentence_id: sentenceId, rating },
   };
 
-  await db.transaction("rw", db.events, db.outbox, async () => {
+  await db.transaction("rw", db.events, db.outbox, db.preferences, async () => {
     await db.events.add(event);
     await db.outbox.add({
       profileId,
       eventId: event.id,
       createdAt: event.ts,
     });
+    if (clearPreference) await db.preferences.delete([profileId, clearPreference]);
   });
 
   return event;

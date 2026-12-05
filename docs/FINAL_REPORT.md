@@ -66,3 +66,5 @@ Triển khai P7 và P8 đạt số lượng và kiểm thử phần mềm nêu t
 ## Flashcards phản xạ
 
 Mở **Flashcards** từ thanh điều hướng. Bộ thẻ dùng 856 cặp Anh–Việt nguyên văn trên bản local. Mặt trước hiện tiếng Việt, có mic ghi âm tại chỗ và nút nghe câu mẫu. Mặt sau hiện câu tiếng Anh, nghĩa tiếng Việt và các câu có cùng gợi ý nếu có. **Nói lại** mở lại mặt trước. Bốn mức tự đánh giá ghi vào cùng lịch FSRS của Reflex; thẻ đến hạn được ưu tiên trước thẻ mới. Thời điểm ôn lại do FSRS quyết định theo mức đánh giá và lịch sử học.
+
+Tab **Từ vựng NGSL** cung cấp 300 mục đầu theo thứ hạng NGSL 1.2. Mặt trước tiếp tục dùng tiếng Việt theo ngoại lệ đã duyệt. Mặt sau hiện từ, IPA Anh–Mỹ và ví dụ Anh–Việt. Bộ từ nạp vào bảng Dexie riêng khi mở tab lần đầu, và trạng thái mặt thẻ được giữ riêng theo hồ sơ và bộ. FSRS dùng cùng lịch sử event với bộ giao tiếp, phân biệt thẻ từ bằng mã `V-xxxx`. Bộ NGSL được đưa vào bản công khai theo giấy phép ghi ở [NGSL_VOCAB_LICENSE.md](../data/NGSL_VOCAB_LICENSE.md).

@@ -3,22 +3,28 @@
 import { Mic, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useSpeechMetrics } from "@/hooks/useSpeechMetrics";
-import { isSourceSentence, type Sentence } from "@/lib/content";
-import { appendReviewEvent, getLocalSentences } from "@/lib/db";
+import { isSourceSentence } from "@/lib/content";
+import { appendReviewEvent, getLocalDb, getLocalSentences, getLocalVocabulary } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import type { Rating } from "@/lib/replay";
 import { getReviewProgress } from "@/lib/reviews";
 
-type Flashcard = Sentence & { vi_hint: string };
+type Flashcard = {
+  id: string; en: string; vi_hint: string;
+  ipa?: string; example_en?: string; example_vi?: string;
+};
+type DeckMode = "conversation" | "ngsl";
 const ratings = [["Again", 1], ["Hard", 2], ["Good", 3], ["Easy", 4]] as const;
 
-function Card({ card, alternatives, rate }: {
+function Card({ card, alternatives, initiallyBack, rememberFlip, rate }: {
   card: Flashcard;
   alternatives: string[];
+  initiallyBack: boolean;
+  rememberFlip: (back: boolean) => Promise<unknown>;
   rate: (rating: Rating) => Promise<void>;
 }) {
   const speech = useSpeechMetrics();
-  const [back, setBack] = useState(false);
+  const [back, setBack] = useState(initiallyBack);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const savingRef = useRef(false);
@@ -50,6 +56,12 @@ function Card({ card, alternatives, rate }: {
     void speech.start(null);
   }
 
+  function flip(next: boolean) {
+    setNotice("");
+    setBack(next);
+    void rememberFlip(next).catch(() => setNotice("Chưa lưu được mặt thẻ."));
+  }
+
   async function submit(rating: Rating) {
     if (savingRef.current) return;
     savingRef.current = true;
@@ -67,7 +79,12 @@ function Card({ card, alternatives, rate }: {
     <span className="card-overline">{back ? "Mặt sau" : "Mặt trước"}</span>
     {back ? <>
       <h2 lang="en">{card.en}</h2>
+      {card.ipa && <p className="flashcard-ipa">{card.ipa}</p>}
       <p lang="vi">{card.vi_hint}</p>
+      {card.example_en && <div className="flashcard-example">
+        <p lang="en">{card.example_en}</p>
+        <p lang="vi">{card.example_vi}</p>
+      </div>}
       {alternatives.length > 0 && <div>
         <p>Cách nói khác</p>
         <ul lang="en">{alternatives.map((answer) => <li key={answer}>{answer}</li>)}</ul>
@@ -76,8 +93,7 @@ function Card({ card, alternatives, rate }: {
       <div className="flashcard-actions">
         <button className="button button-outline" type="button" onClick={() => {
           speech.reset();
-          setNotice("");
-          setBack(false);
+          flip(false);
         }} disabled={busy || saving}>Nói lại</button>
         <button className="button button-outline" type="button" onClick={listen}>
           <Volume2 size={18} aria-hidden="true" /> Nghe Audio
@@ -95,13 +111,12 @@ function Card({ card, alternatives, rate }: {
         {listening ? <Square size={24} aria-hidden="true" /> : <Mic size={30} aria-hidden="true" />}
       </button>
       <p role="status">{listening ? "Đang nghe…" : speech.status === "requesting"
-        ? "Đang mở mic…" : "Nói câu tiếng Anh tương ứng."}</p>
+        ? "Đang mở mic…" : card.ipa ? "Nói từ tiếng Anh tương ứng." : "Nói câu tiếng Anh tương ứng."}</p>
       {speech.error && <p>Bạn có thể kiểm tra quyền mic hoặc tiếp tục lật thẻ.</p>}
       <div className="flashcard-actions">
         <button type="button" className="button button-primary" disabled={busy} onClick={() => {
           if (listening) speech.stop();
-          setNotice("");
-          setBack(true);
+          flip(true);
         }}>Xem kết quả</button>
         <button type="button" className="button button-outline" disabled={listening || busy} onClick={listen}>
           <Volume2 size={18} aria-hidden="true" /> Nghe Audio
@@ -114,8 +129,9 @@ function Card({ card, alternatives, rate }: {
 
 const meaningKey = (meaning: string) => meaning.normalize("NFC").toLocaleLowerCase("vi").trim();
 
-export default function FlashcardsPage() {
-  const [deck, setDeck] = useState<{ profileId: string; all: Flashcard[]; queue: Flashcard[] }>();
+function DeckSession({ mode }: { mode: DeckMode }) {
+  const preferenceKey = `flashcards:${mode}`;
+  const [deck, setDeck] = useState<{ profileId: string; all: Flashcard[]; queue: Flashcard[]; resumeId?: string }>();
   const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -123,41 +139,68 @@ export default function FlashcardsPage() {
   useEffect(() => {
     let active = true;
     void (async () => {
-      const [rows, profileId] = await Promise.all([getLocalSentences(), getActiveProfileId()]);
-      const { cards } = await getReviewProgress(profileId);
-      const all = rows.filter((row): row is Flashcard =>
-        isSourceSentence(row) && typeof row.vi_hint === "string" && Boolean(row.vi_hint.trim()));
+      const [all, profileId] = await Promise.all([
+        mode === "ngsl"
+          ? getLocalVocabulary().then((rows) => rows.map((row) => ({ ...row, vi_hint: row.vi })))
+          : getLocalSentences().then((rows) => rows.filter((row): row is typeof row & { vi_hint: string } =>
+            isSourceSentence(row) && typeof row.vi_hint === "string" && Boolean(row.vi_hint.trim()))),
+        getActiveProfileId(),
+      ]);
+      const [{ cards }, preference] = await Promise.all([
+        getReviewProgress(profileId), getLocalDb().preferences.get([profileId, preferenceKey]),
+      ]);
       const now = Date.now();
       const due = all.flatMap((row) => {
         const card = cards.get(row.id);
         return card && card.due.getTime() <= now ? [{ row, due: card.due.getTime() }] : [];
       });
       due.sort((left, right) => left.due - right.due);
-      const queue = [...due.map(({ row }) => row), ...all.filter(({ id }) => !cards.has(id))];
-      if (active) setDeck({ profileId, all, queue });
+      const available = [...due.map(({ row }) => row), ...all.filter(({ id }) => !cards.has(id))];
+      const resumed = available.find(({ id }) => id === preference?.value);
+      const queue = resumed ? [resumed, ...available.filter(({ id }) => id !== resumed.id)] : available;
+      if (active) setDeck({ profileId, all, queue, resumeId: resumed?.id });
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [attempt]);
+  }, [attempt, mode, preferenceKey]);
 
   const card = deck?.queue[index];
   const retry = () => { setFailed(false); setDeck(undefined); setIndex(0); setAttempt((value) => value + 1); };
 
-  return <div className="page-stack flashcards-page">
-    <section className="welcome-row"><h1>Flashcards</h1></section>
+  return <>
     {failed ? <p>Chưa mở được bộ thẻ.</p> : !deck ? <p role="status">Đang mở bộ thẻ…</p> :
       deck.all.length === 0 ? <p>Bộ thẻ PDF có trên bản local khi đủ 10 tệp nguồn.</p> :
       !card ? <p>Đã luyện hết các thẻ đang sẵn sàng. Bạn có thể kiểm tra lại khi đến lịch ôn.</p> :
       <>
-        <p>{deck.all.length} thẻ PDF · Còn {deck.queue.length - index} thẻ trong lượt này</p>
+        <p>{deck.all.length} {mode === "ngsl" ? "từ NGSL" : "thẻ PDF"} · Còn {deck.queue.length - index} thẻ trong lượt này</p>
         <Card key={card.id} card={card}
-          alternatives={deck.all.filter((candidate) => candidate.id !== card.id &&
+          initiallyBack={deck.resumeId === card.id}
+          rememberFlip={(back) => back
+            ? getLocalDb().preferences.put({ profileId: deck.profileId, key: preferenceKey, value: card.id })
+            : getLocalDb().preferences.delete([deck.profileId, preferenceKey])}
+          alternatives={mode === "ngsl" ? [] : deck.all.filter((candidate) => candidate.id !== card.id &&
             meaningKey(candidate.vi_hint) === meaningKey(card.vi_hint)).map(({ en }) => en)}
           rate={async (rating) => {
-            await appendReviewEvent(deck.profileId, card.id, rating);
+            await appendReviewEvent(deck.profileId, card.id, rating, preferenceKey);
             setIndex((value) => value + 1);
           }} />
       </>}
     {(failed || (deck && !card)) &&
       <button type="button" className="button button-outline" onClick={retry}>Kiểm tra lại</button>}
+  </>;
+}
+
+export default function FlashcardsPage() {
+  const [mode, setMode] = useState<DeckMode>("conversation");
+  return <div className="page-stack flashcards-page">
+    <section className="welcome-row"><h1>Flashcards</h1></section>
+    <div className="flashcard-decks" role="group" aria-label="Bộ Flashcards">
+      {([["conversation", "Giao tiếp phản xạ", "856 câu"], ["ngsl", "Từ vựng NGSL", "300 từ"]] as const)
+        .map(([value, label, count]) => <button key={value} type="button"
+          className={mode === value ? "button button-primary" : "button button-outline"}
+          aria-pressed={mode === value} onClick={() => setMode(value)}>
+          <span>{label}</span><small>{count}</small>
+        </button>)}
+    </div>
+    <DeckSession key={mode} mode={mode} />
   </div>;
 }

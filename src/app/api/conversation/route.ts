@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import config from "../../../../config/ai.json";
+import missions from "../../../../data/missions.json";
 import { reserveAiRequest, routeConversation } from "@/lib/ai-router";
 
 export async function POST(request: Request) {
@@ -44,8 +45,10 @@ export async function POST(request: Request) {
           typeof message.content === "string" && message.content.length <= 2000)) {
       return Response.json({ fallback: true }, { status: 400 });
     }
+    const mission = input.mode === "mission" ? missions.find(({ id }) => id === input.missionId) : undefined;
+    if (input.mode === "mission" && !mission) return Response.json({ fallback: true }, { status: 400 });
     if (!reserveAiRequest(owner)) return Response.json({ fallback: true }, { status: 429 });
-    const result = await routeConversation(input.mode, input.messages, request.signal);
+    const result = await routeConversation(input.mode, input.messages, request.signal, fetch, mission);
     return result ? Response.json(result) : Response.json({ fallback: true }, { status: 503 });
   } catch {
     return Response.json({ fallback: true }, { status: 503 });

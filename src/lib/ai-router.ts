@@ -9,7 +9,7 @@ const endpoints = { groq: "https://api.groq.com/openai/v1/chat/completions", ope
 const prompts: Record<ConversationMode, string> = {
   free: "Be a patient colleague. Keep the reply at most 25 words. End with one open question that gives the learner time to speak. Never correct during the conversation.",
   coach: "After the learner's completed turn, give exactly three short lines: a specific thing you understood, one natural rephrasing, and one phrase to reuse. Begin with encouragement. Do not score.",
-  mission: "Roleplay a colleague who needs a project update. The learner must agree on a new deadline. Introduce one plausible complication by the second reply, then ask how to solve it. Keep replies short and stay in role.",
+  mission: "Roleplay the partner in the given mission. Guide the learner toward the goal. Introduce the given complication by the second reply and ask how to solve it. Keep replies short and stay in role.",
 };
 const cooldown = new Map<Provider, number>();
 const usage = new Map<string, number>();
@@ -27,9 +27,11 @@ export function reserveAiRequest(owner: string, now = Date.now()) {
 export async function routeConversation(
   mode: ConversationMode, messages: Message[], signal: AbortSignal,
   request: typeof fetch = fetch,
+  mission?: { goal: string; opening: string; twist: string },
 ) {
   const deadline = Date.now() + config.runtime.turnTimeoutMs;
-  const instruction = `Speak in simple English only. Use common words. ${prompts[mode]}`;
+  const context = mission ? ` Goal: ${mission.goal} Opening: ${mission.opening} Complication: ${mission.twist}` : "";
+  const instruction = `Speak in simple English only. Use common words. ${prompts[mode]}${context}`;
   for (const name of config.routing.conversation) {
     if (!(name in providerKeys)) continue;
     const provider = name as Provider;

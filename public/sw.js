@@ -1,8 +1,9 @@
-const CACHE_NAME = "envi-speak-shell-v7";
+const CACHE_NAME = "envi-speak-shell-v8";
 const APP_ROUTES = [
   "/",
   "/reflex",
   "/practice",
+  "/reading",
   "/drill",
   "/conversation",
   "/picture-talk",
@@ -34,8 +35,14 @@ async function precache() {
 
 async function shadowingAudio(request) {
   const url = new URL(request.url);
-  const cached = await (await caches.open(CACHE_NAME)).match(url.pathname);
-  if (!cached) return fetch(request);
+  const cache = await caches.open(CACHE_NAME);
+  let cached = await cache.match(url.pathname);
+  if (!cached) {
+    const response = await fetch(url.pathname);
+    if (!response.ok) return response;
+    await cache.put(url.pathname, response.clone());
+    cached = response;
+  }
   const range = request.headers.get("Range");
   if (!range) return cached;
   const match = /^bytes=(\d*)-(\d*)$/.exec(range);
@@ -99,7 +106,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/data/batch")) return;
-  if (SHADOWING_AUDIO.includes(url.pathname)) {
+  if (SHADOWING_AUDIO.includes(url.pathname) || /^\/shadowing\/companion-\d{3}\.wav$/.test(url.pathname)) {
     event.respondWith(shadowingAudio(request));
     return;
   }

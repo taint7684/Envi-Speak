@@ -40,7 +40,7 @@ export function northStar(events: readonly MetricsEvent[], now = Date.now()) {
       else if (date >= monday - 7) lastWeekLifelines += 1;
     }
     if (type === "retry_started") xpExtra += 5;
-    if (type !== "practice_recorded" && type !== "sentence_completed") continue;
+    if (type !== "practice_recorded" && type !== "sentence_completed" && type !== "reading_completed") continue;
     const seconds = numeric(payload.speech_seconds) ?? 0;
     totalSeconds += seconds;
     if (date >= monday) weekSeconds += seconds;

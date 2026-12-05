@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import sets from "../../../data/picture_sets_P4.json";
+import sets from "../../../data/picture_sets_P7.json";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";

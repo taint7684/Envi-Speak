@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { ReflexSession } from "@/components/reflex-session";
 import type { Sentence } from "@/lib/content";
 import { getLocalSentences } from "@/lib/db";
+import { getActiveProfileId } from "@/lib/profile";
+import { getCompletedReadingIds, getReadingChunks } from "@/lib/reading";
 
 export function LocalSpeechSession() {
   const { sentenceId } = useParams<{ sentenceId: string }>();
@@ -15,7 +17,10 @@ export function LocalSpeechSession() {
     const finish = (sentence: Sentence | null) => {
       if (active) setResult({ id: sentenceId, sentence });
     };
-    void getLocalSentences()
+    const rows = /^R-\d{3}-C[12]$/.test(sentenceId)
+      ? getActiveProfileId().then(getCompletedReadingIds).then(getReadingChunks)
+      : getLocalSentences();
+    void rows
       .then((rows) => finish(rows.find((row) => row.id === sentenceId) ?? null))
       .catch(() => finish(null));
     return () => { active = false; };

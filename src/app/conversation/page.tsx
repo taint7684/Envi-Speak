@@ -7,6 +7,7 @@ import { saveRecording } from "@/lib/recordings";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { ConversationMode } from "@/lib/ai-router";
 import { appendEvent } from "@/lib/db";
+import missions from "../../../data/missions.json";
 
 const scenarios = {
   free: {
@@ -19,15 +20,12 @@ const scenarios = {
     branches: ["What was your first step?", "What made it difficult?"],
     followup: "How would you explain that task to a new colleague?",
   },
-  mission: {
-    opening: "Can you give me a project update and tell me when it will be ready?",
-    branches: ["Our client needs it a day earlier. What can we deliver first?", "We have lost one person for this week. What deadline can you offer?"],
-    followup: "What should we tell the client about the new plan?",
-  },
 };
 type Message = { role: "assistant" | "user"; content: string };
 
-async function ask(body: FormData | { enabled: true; mode: ConversationMode; messages: Message[] }, signal: AbortSignal) {
+async function ask(body: FormData | {
+  enabled: true; mode: ConversationMode; messages: Message[]; missionId?: string;
+}, signal: AbortSignal) {
   const { data } = await getSupabaseClient().auth.getSession();
   if (signal.aborted || !data.session) throw new Error("Unavailable");
   const headers: Record<string, string> = { Authorization: `Bearer ${data.session.access_token}` };
@@ -43,6 +41,7 @@ async function ask(body: FormData | { enabled: true; mode: ConversationMode; mes
 
 export default function ConversationPage() {
   const [mode, setMode] = useState<ConversationMode>("free");
+  const [missionIndex, setMissionIndex] = useState(0);
   const [enabled, setEnabled] = useState(false);
   const [prompt, setPrompt] = useState(scenarios.free.opening);
   const [notice, setNotice] = useState("");
@@ -62,11 +61,11 @@ export default function ConversationPage() {
     if (!value) active.current?.abort();
   }
 
-  function choose(value: ConversationMode) {
+  function choose(value: ConversationMode, index = missionIndex) {
     active.current?.abort();
     context.current = [];
     setMode(value);
-    setPrompt(scenarios[value].opening);
+    setPrompt(value === "mission" ? missions[index].opening : scenarios[value].opening);
     setReply("");
     setNotice("");
     setTurn(0);
@@ -77,7 +76,12 @@ export default function ConversationPage() {
 
   function localBranch(index: number) {
     setReply("");
-    setPrompt(turn <= 1 ? scenarios[mode].branches[index] : scenarios[mode].followup);
+    if (mode === "mission") {
+      const mission = missions[missionIndex];
+      setPrompt(turn === 0 ? mission.twist : mission.followup);
+    } else {
+      setPrompt(turn <= 1 ? scenarios[mode].branches[index] : scenarios[mode].followup);
+    }
     setTurn((value) => value + 1);
   }
 
@@ -98,7 +102,8 @@ export default function ConversationPage() {
     active.current?.abort();
     active.current = controller;
     const profileId = await getActiveProfileId();
-    const recordingId = await saveRecording(profileId, `conversation-${mode}`, capture.blob, capture.onset, {
+    const exerciseId = mode === "mission" ? missions[missionIndex].id : `conversation-${mode}`;
+    const recordingId = await saveRecording(profileId, exerciseId, capture.blob, capture.onset, {
       module: `conversation-${mode}`, duration: capture.duration, longest: capture.longest, completeSentence: false,
     });
     setLearnerSeconds((seconds) => seconds + capture.duration);
@@ -119,7 +124,8 @@ export default function ConversationPage() {
       }).catch(() => {});
       const userMessage: Message = { role: "user", content: transcript };
       const messages = [...context.current, userMessage].slice(-12);
-      const text = await ask({ enabled: true, mode, messages }, controller.signal);
+      const missionId = mode === "mission" ? missions[missionIndex].id : undefined;
+      const text = await ask({ enabled: true, mode, missionId, messages }, controller.signal);
       if (!enabledRef.current || controller.signal.aborted) return;
       context.current = [...messages, { role: "assistant", content: text }];
       setReply(text);
@@ -147,10 +153,19 @@ export default function ConversationPage() {
         <button key={value} aria-pressed={mode === value} type="button" className="button button-outline"
           onClick={() => choose(value)}>{["Free Talk", "Coach", "Mission"][index]}</button>)}
     </div>
-    {mode === "mission" && <p lang="en">Goal: agree on a new project deadline.</p>}
+    {mode === "mission" && <>
+      <label>Nhiệm vụ <select value={missionIndex} onChange={(event) => {
+        const index = Number(event.target.value);
+        setMissionIndex(index);
+        choose("mission", index);
+      }}>
+        {missions.map(({ id, title }, index) => <option key={id} value={index}>{title}</option>)}
+      </select></label>
+      <p lang="en">{missions[missionIndex].goal}</p>
+    </>}
     {notice && <p role="status">{notice}</p>}
     {!ended && <>
-      <PracticeRecorder key={`${mode}:${turn}`} cue={prompt} onSave={save} />
+      <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} />
       <button type="button" className="button button-outline" onClick={() => speak(prompt)}>Nghe lượt này</button>
       {!enabled && <div className="sentence-actions">
         <button type="button" className="button button-outline" onClick={() => localBranch(0)}>Nói thêm chi tiết</button>

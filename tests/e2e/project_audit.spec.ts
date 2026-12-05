@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const batchPath = /\/data\/batch\d+_from_pdf\.json$/;
 const oldCacheName = "envi-speak-shell-v6";
 
-test("Reflex nạp đủ 856 câu thật từ localhost và thay catalog cũ", async ({ page }) => {
+test("Reflex nạp đủ 1.000 câu từ localhost và thay catalog cũ", async ({ page }) => {
   const fetchedBatches = new Set<string>();
   const hydrationErrors: string[] = [];
   page.on("response", (response) => {
@@ -31,7 +31,7 @@ test("Reflex nạp đủ 856 câu thật từ localhost và thay catalog cũ", a
 
   await page.goto("/reflex");
   await page.waitForTimeout(2_000);
-  await expect(page.getByRole("status")).toHaveText("856 câu");
+  await expect(page.getByRole("status")).toHaveText("1000 câu");
   await expect(page.getByText(/Choose file|Nhập bộ câu trên thiết bị|\[MOCK\]/i)).toHaveCount(0);
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
 
@@ -76,7 +76,7 @@ test("Reflex nạp đủ 856 câu thật từ localhost và thay catalog cũ", a
   }, oldCacheName);
 
   await page.reload();
-  await expect(page.getByRole("status")).toHaveText("856 câu");
+  await expect(page.getByRole("status")).toHaveText("1000 câu");
   await expect.poll(() => page.evaluate((cacheName) => caches.has(cacheName), oldCacheName)).toBe(false);
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
   expect(hydrationErrors).toEqual([]);
@@ -87,13 +87,13 @@ test("Reflex nạp đủ 856 câu thật từ localhost và thay catalog cũ", a
   expect((await start.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(58);
 });
 
-test("Picture Talk tải cả 16 ảnh thật từ Pexels", async ({ page }) => {
+test("Picture Talk tải cả 52 ảnh thật từ Pexels", async ({ page }) => {
   await page.goto("/picture-talk");
   const set = page.getByRole("combobox", { name: "Bộ ảnh" });
-  await expect(set.locator("option")).toHaveCount(16);
+  await expect(set.locator("option")).toHaveCount(52);
   const photo = page.locator("figure img");
 
-  for (let index = 0; index < 16; index += 1) {
+  for (let index = 0; index < 52; index += 1) {
     await set.selectOption(String(index));
     await expect(photo).toHaveAttribute("src", /^https:\/\/images\.pexels\.com\//);
     await photo.scrollIntoViewIfNeeded();

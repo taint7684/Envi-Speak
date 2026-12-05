@@ -28,6 +28,7 @@ export function SentenceCard({ sentence }: { sentence: Sentence }) {
 
   return (
     <article className="sentence-card">
+      {sentence.origin === "ai_generated" && <p className="card-overline">Câu do AI tạo</p>}
       <p className="sentence-cue" lang="en">{sentence.cue_en}</p>
       <h2 lang="en">{sentence.en}</h2>
       <div className="sentence-actions">

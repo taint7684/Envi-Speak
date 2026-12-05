@@ -1,3 +1,5 @@
+import generatedSentenceData from "../../data/batch_ai_generated.json";
+
 export interface Sentence {
   id: string;
   pack: string;
@@ -10,6 +12,7 @@ export interface Sentence {
   cue_en: string;
   vi_hint?: string;
   review_status: "draft" | "auto_checked" | "approved";
+  origin?: "ai_generated" | "reading";
 }
 
 function isSentence(value: unknown): value is Sentence {
@@ -38,6 +41,8 @@ function isSentence(value: unknown): value is Sentence {
 
 const sourceBatchSizes = [20, 100, 100, 100, 100, 100, 100, 100, 100, 36];
 export const sourceSentenceCount = sourceBatchSizes.reduce((sum, size) => sum + size, 0);
+export const generatedSentences = parseSourceBatch(generatedSentenceData);
+export const courseSentenceCount = sourceSentenceCount + generatedSentences.length;
 
 export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
   return rows.length === sourceSentenceCount && rows.every(
@@ -46,8 +51,13 @@ export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
 }
 
 export async function fetchSourceCatalog(): Promise<Sentence[]> {
+  const first = await fetch("/data/batch1_from_pdf.json", { cache: "no-store" });
+  // Git deployments keep the private PDF batches out of the public checkout.
+  if (first.status === 404) return [];
   const rows = (await Promise.all(sourceBatchSizes.map(async (expectedSize, index) => {
-    const response = await fetch(`/data/batch${index + 1}_from_pdf.json`, { cache: "no-store" });
+    const response = index === 0
+      ? first
+      : await fetch(`/data/batch${index + 1}_from_pdf.json`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Không tải được lô câu ${index + 1}.`);
     const batch = parseSourceBatch(await response.json());
     if (batch.length !== expectedSize) throw new Error(`Lô câu ${index + 1} chưa đủ dữ liệu.`);

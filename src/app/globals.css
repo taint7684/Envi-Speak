@@ -680,6 +680,31 @@ p {
   text-align: center;
 }
 
+.reading-passage {
+  max-width: 72ch;
+}
+
+.reading-passage p {
+  margin-block: 1em;
+  line-height: 1.7;
+}
+
+.reading-question {
+  min-width: 0;
+}
+
+.reading-question legend {
+  padding-inline: 8px;
+  font-weight: 650;
+}
+
+.reading-question label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 10px;
+}
+
 .sentence-hint {
   padding: 12px 14px;
   margin: 14px 0 0;

@@ -1,6 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Rating } from "@/lib/replay";
-import { fetchSourceCatalog, isCompleteSourceCatalog, type Sentence } from "@/lib/content";
+import { fetchSourceCatalog, generatedSentences, isCompleteSourceCatalog, sourceSentenceCount, type Sentence } from "@/lib/content";
 
 export const GUEST_PROFILE_ID = "guest";
 
@@ -66,14 +66,22 @@ let catalogLoad: Promise<Sentence[]> | undefined;
 async function loadSentenceCatalog(): Promise<Sentence[]> {
   const db = getLocalDb();
   const saved = await db.sentences.toArray();
-  if (isCompleteSourceCatalog(saved)) return saved;
-
-  const source = await fetchSourceCatalog();
-  await db.transaction("rw", db.sentences, async () => {
-    await db.sentences.clear();
-    await db.sentences.bulkAdd(source);
+  const cachedSource = saved.filter(({ id }) => /^S-\d{4}$/.test(id) && Number(id.slice(2)) <= sourceSentenceCount);
+  const hasSource = isCompleteSourceCatalog(cachedSource);
+  const source = hasSource ? cachedSource : await fetchSourceCatalog().catch(() => {
+    // The public bank remains usable when a private source is unavailable.
+    return [];
   });
-  return source;
+  const catalog = [...source, ...generatedSentences];
+  if (saved.length !== catalog.length || saved.some((row, i) =>
+    row.id !== catalog[i].id || row.en !== catalog[i].en || row.origin !== catalog[i].origin ||
+    row.cue_en !== catalog[i].cue_en || row.vi_hint !== catalog[i].vi_hint)) {
+    await db.transaction("rw", db.sentences, async () => {
+      await db.sentences.clear();
+      await db.sentences.bulkAdd(catalog);
+    });
+  }
+  return catalog;
 }
 
 export function getLocalSentences(): Promise<Sentence[]> {

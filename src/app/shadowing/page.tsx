@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import lessons from "../../../data/shadowing_P5.json";
+import lessons from "../../../data/shadowing_P7.json";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { YouTubePlayer, type YouTubePlayback } from "@/components/youtube-player";
 import { getYouTubeId } from "@/lib/youtube";

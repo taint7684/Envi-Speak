@@ -1,6 +1,6 @@
 import Dexie, { type Table } from "dexie";
 import type { Rating } from "@/lib/replay";
-import { fetchSourceCatalog, isCompleteSourceCatalog, mockSentences, type Sentence } from "@/lib/content";
+import { fetchSourceCatalog, isCompleteSourceCatalog, type Sentence } from "@/lib/content";
 
 export const GUEST_PROFILE_ID = "guest";
 
@@ -68,16 +68,12 @@ async function loadSentenceCatalog(): Promise<Sentence[]> {
   const saved = await db.sentences.toArray();
   if (isCompleteSourceCatalog(saved)) return saved;
 
-  try {
-    const source = await fetchSourceCatalog();
-    if (source) {
-      await db.transaction("rw", db.sentences, () => db.sentences.bulkPut(source));
-      return source;
-    }
-  } catch (error) {
-    if (!saved.length) throw error;
-  }
-  return saved.length ? saved : mockSentences;
+  const source = await fetchSourceCatalog();
+  await db.transaction("rw", db.sentences, async () => {
+    await db.sentences.clear();
+    await db.sentences.bulkAdd(source);
+  });
+  return source;
 }
 
 export function getLocalSentences(): Promise<Sentence[]> {

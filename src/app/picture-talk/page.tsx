@@ -55,14 +55,13 @@ export default function PictureTalkPage() {
   }
 
   return <div className="page-stack">
-    <h1>Picture Talk</h1>
+    <section className="welcome-row"><h1>Picture Talk</h1></section>
     <label>Bộ ảnh <select value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
       {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
     </select></label>
-    <figure style={{ margin: 0 }}>
+    <figure className="picture-talk-photo">
       <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
-        width={set.image.width} height={set.image.height}
-        style={{ width: "100%", height: "auto", maxHeight: "min(58vh, 520px)", objectFit: "contain", borderRadius: 20 }} />
+        width={set.image.width} height={set.image.height} loading="eager" />
       <figcaption>
         <a href={set.image.source} target="_blank" rel="noreferrer">
           {set.image.credit} · Pexels

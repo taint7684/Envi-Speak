@@ -1,5 +1,5 @@
 import curriculumData from "../../docs/curriculum_P1.json";
-import { mockSentences, type Sentence } from "./content";
+import type { Sentence } from "./content";
 
 export interface DayPlanStats {
   completedSentenceIds: readonly string[];
@@ -30,7 +30,6 @@ export interface DayPlan {
   interestMatched: boolean;
   roleFocus: string | null;
   nextSentence: Sentence | null;
-  contentLabel: "[MOCK]" | null;
 }
 
 type Layer = DayPlan["layer"];
@@ -60,7 +59,7 @@ export function getDayPlan(
   dayIndex: number,
   userStats: DayPlanStats,
   userProfile: DayPlanProfile,
-  sentences: readonly Sentence[] = mockSentences,
+  sentences: readonly Sentence[] = [],
 ): DayPlan {
   if (!Number.isInteger(dayIndex) || dayIndex < 1 || dayIndex > 180) {
     throw new RangeError("dayIndex must be an integer from 1 to 180.");
@@ -128,6 +127,5 @@ export function getDayPlan(
     roleFocus:
       userProfile.role && week.round === 2 ? topic.round2Focus : null,
     nextSentence,
-    contentLabel: sentences.every((sentence) => sentence.label === "[MOCK]") ? "[MOCK]" : null,
   };
 }

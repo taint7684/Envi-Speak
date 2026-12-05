@@ -1,8 +1,5 @@
-import mockSentenceData from "../../data/mock_sentences_P1.json";
-
 export interface Sentence {
   id: string;
-  label?: "[MOCK]";
   pack: string;
   topic: number;
   round: number;
@@ -21,7 +18,6 @@ function isSentence(value: unknown): value is Sentence {
 
   return (
     typeof sentence.id === "string" &&
-    (sentence.label === undefined || sentence.label === "[MOCK]") &&
     typeof sentence.pack === "string" &&
     typeof sentence.topic === "number" &&
     typeof sentence.round === "number" &&
@@ -40,29 +36,18 @@ function isSentence(value: unknown): value is Sentence {
   );
 }
 
-const mockData: unknown = mockSentenceData;
-if (!Array.isArray(mockData) || !mockData.every(isSentence)) {
-  throw new Error("The P1 mock sentence data is invalid.");
-}
-
-export const mockSentences: Sentence[] = mockData;
-
 const sourceBatchSizes = [20, 100, 100, 100, 100, 100, 100, 100, 100, 36];
 export const sourceSentenceCount = sourceBatchSizes.reduce((sum, size) => sum + size, 0);
 
 export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
   return rows.length === sourceSentenceCount && rows.every(
-    ({ id, label }, index) => !label && id === `S-${String(index + 1).padStart(4, "0")}`,
+    ({ id }, index) => id === `S-${String(index + 1).padStart(4, "0")}`,
   );
 }
 
-export async function fetchSourceCatalog(): Promise<Sentence[] | null> {
-  const getBatch = (index: number) => fetch(`/data/batch${index + 1}_from_pdf.json`);
-  const first = await getBatch(0);
-  // A clean public checkout intentionally ships without the private catalog.
-  if (first.status === 404) return null;
+export async function fetchSourceCatalog(): Promise<Sentence[]> {
   const rows = (await Promise.all(sourceBatchSizes.map(async (expectedSize, index) => {
-    const response = index === 0 ? first : await getBatch(index);
+    const response = await fetch(`/data/batch${index + 1}_from_pdf.json`, { cache: "no-store" });
     if (!response.ok) throw new Error(`Không tải được lô câu ${index + 1}.`);
     const batch = parseSourceBatch(await response.json());
     if (batch.length !== expectedSize) throw new Error(`Lô câu ${index + 1} chưa đủ dữ liệu.`);
@@ -79,7 +64,7 @@ export function parseSourceBatch(value: unknown): Sentence[] {
     throw new Error("Tệp không có danh sách câu.");
   }
   return value.map((item: unknown) => {
-    if (isSentence(item) && !item.label) return item;
+    if (isSentence(item)) return item;
     const row = item as Record<string, unknown> | null;
     const id = typeof row?.id === "string" ? /^S-(\d{4})$/.exec(row.id) : null;
     const source = row?.source as { section?: unknown } | undefined;

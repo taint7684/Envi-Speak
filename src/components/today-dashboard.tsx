@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Mic, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getDayPlan, type DayPlan } from "@/lib/curriculum";
 import { getLocalDb, getLocalSentences } from "@/lib/db";
@@ -18,7 +18,7 @@ interface TodayData {
 
 export function TodayDashboard() {
   const [data, setData] = useState<TodayData | null>(null);
-  const [errorMessage, setErrorMessage] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -55,9 +55,7 @@ export function TodayDashboard() {
     void loadToday().catch((caught: unknown) => {
       console.error("Could not load local study data.", caught);
       if (active) {
-        setErrorMessage(
-          caught instanceof Error ? caught.message : "Local study data could not be loaded.",
-        );
+        setLoadFailed(true);
       }
     });
 
@@ -74,15 +72,11 @@ export function TodayDashboard() {
 
       <section className="hero-card">
         <div className="hero-copy">
-          {data?.plan.contentLabel && <span className="hero-kicker">{data.plan.contentLabel}</span>}
-          <h2>{data?.plan.topicTitle ?? "Hôm nay"}</h2>
-          {data && <p>Ngày {data.plan.dayIndex} · {Math.round(data.study.todaySeconds / 60)} phút nói hôm nay · {data.study.streak} ngày liên tiếp</p>}
-          <p className="english-chunk" lang="en">
-            {data?.plan.chunk ?? ""}
-          </p>
-          <Link className="button button-light" href="/reflex">
+          <h2>{data?.plan.topicTitle ?? "Cùng luyện nói"}</h2>
+          <p>Cứ nói theo cách của bạn.</p>
+          <Link className="button button-light today-start" href="/reflex">
             Bắt đầu
-            <ArrowRight size={17} aria-hidden="true" />
+            <ArrowRight size={22} aria-hidden="true" />
           </Link>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -96,41 +90,20 @@ export function TodayDashboard() {
         </div>
       </section>
 
-      <div className="section-heading">
-        <h2>Tiến bộ</h2>
-      </div>
-
-      <section className="home-grid">
-        <Link className="feature-card practice-feature" href="/reflex">
-          <div className="feature-icon feature-icon-teal">
-            <Mic size={22} aria-hidden="true" />
-          </div>
-          <span className="card-overline">Luyện</span>
-          <h3>{data ? `${data.completedCount} / ${data.total}` : "—"}</h3>
-          <span className="card-link">
-            Bắt đầu <ArrowRight size={15} aria-hidden="true" />
-          </span>
-        </Link>
-
+      {data && <section className="home-grid">
         <Link className="feature-card progress-feature" href="/progress">
           <div className="feature-icon feature-icon-peach">
             <Sparkles size={21} aria-hidden="true" />
           </div>
           <span className="card-overline">Tiến bộ</span>
-          <h3>{data ? `${data.completedCount} / ${data.total}` : "—"}</h3>
-          <p>
-            {data
-              ? `${data.plan.phaseId} · ${data.plan.layer} · ${data.plan.dailyMinutes} phút`
-              : ""}
-          </p>
-          <span className="empty-status">Nói được là thắng.</span>
+          <h3>{data.completedCount} / {data.total} câu đã luyện</h3>
+          <p>{Math.round(data.study.todaySeconds / 60)} phút nói hôm nay</p>
+          <span className="card-link">Xem tiến bộ <ArrowRight size={15} aria-hidden="true" /></span>
         </Link>
-      </section>
+      </section>}
 
-      {errorMessage && (
-        <p className="sync-error" role="alert">
-          {errorMessage}
-        </p>
+      {loadFailed && (
+        <p role="status">Tiến độ sẽ hiện khi bộ câu sẵn sàng.</p>
       )}
     </div>
   );

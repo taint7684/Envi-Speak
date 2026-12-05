@@ -129,7 +129,6 @@ export function SpeechSession({ sentence }: { sentence: Sentence }) {
       </Link>
 
       <div className="speech-content">
-        <span className="mock-tag">{sentence.label}</span>
         <div className="speech-state" aria-live="polite">
           {statusText}
         </div>

@@ -1,6 +1,6 @@
 # Báo cáo P1 — Nền tảng và dữ liệu Reflex
 
-Trên máy local, đặt cả 10 tệp `batch*_from_pdf.json` trong `public/data/`, rồi mở app. Bộ câu tự tải và được giữ trong IndexedDB. Mở **Luyện → Reflex**, kiểm tra thấy 856 câu và bấm **Bắt đầu** trên một câu. Bản Git công khai dùng bộ mẫu `[MOCK]` khi không có bộ câu local.
+Trên máy local, đặt cả 10 tệp `batch*_from_pdf.json` trong `public/data/`, rồi mở app. Bộ câu tự tải và được giữ trong IndexedDB. Mở **Luyện → Reflex**, kiểm tra thấy 856 câu và bấm **Bắt đầu** trên một câu. Khi thiếu dữ liệu local, Reflex hiển thị trạng thái tải chưa thành công và cho thử lại.
 
 | Cổng | Trạng thái | Bằng chứng |
 | --- | --- | --- |

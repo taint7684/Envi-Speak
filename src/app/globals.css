@@ -440,11 +440,6 @@ p {
   max-width: 510px;
 }
 
-.hero-kicker {
-  color: #c9e8dd;
-  font-size: 9px;
-}
-
 .hero-card h2 {
   max-width: 490px;
   margin: 13px 0 8px;
@@ -464,7 +459,7 @@ p {
 
 .button {
   display: inline-flex;
-  min-height: 43px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 9px;
@@ -485,6 +480,13 @@ p {
 .button-light:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgb(0 0 0 / 14%);
+}
+
+.today-start {
+  min-width: 176px;
+  min-height: 58px;
+  padding-inline: 22px;
+  font-size: 19px;
 }
 
 .button-primary {
@@ -610,33 +612,23 @@ p {
   background: var(--surface);
 }
 
-.sentence-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.reflex-page .sentence-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.mock-tag {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  padding: 0 9px;
-  border: 1px solid var(--notice-bg);
-  border-radius: 999px;
-  background: var(--notice-bg);
-  color: var(--notice-text);
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.3px;
+.reflex-page .sentence-card:focus-within {
+  border-color: var(--teal);
 }
 
-.sentence-layer {
-  color: var(--muted);
-  font-size: 14px;
+@media (hover: hover) and (pointer: fine) {
+  .reflex-page .sentence-card:hover {
+    border-color: var(--teal);
+    box-shadow: var(--shadow);
+  }
 }
 
 .sentence-cue {
-  margin: 16px 0 6px;
+  margin: 0 0 6px;
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
@@ -661,6 +653,31 @@ p {
 
 .sentence-start {
   margin-left: auto;
+}
+
+.reflex-page .sentence-actions .button {
+  min-width: 44px;
+  min-height: 48px;
+  margin-top: 0;
+}
+
+.picture-talk-photo {
+  margin: 0;
+}
+
+.picture-talk-photo img {
+  width: 100%;
+  height: auto;
+  max-height: min(48vh, 520px);
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+.picture-talk-photo figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
 }
 
 .sentence-hint {

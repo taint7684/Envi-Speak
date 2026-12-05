@@ -28,11 +28,7 @@ export function SentenceCard({ sentence }: { sentence: Sentence }) {
 
   return (
     <article className="sentence-card">
-      <div className="sentence-card-top">
-        {sentence.label && <span className="mock-tag">{sentence.label}</span>}
-        <span className="sentence-layer">{sentence.layer}</span>
-      </div>
-      <p className="sentence-cue">{sentence.cue_en}</p>
+      <p className="sentence-cue" lang="en">{sentence.cue_en}</p>
       <h2 lang="en">{sentence.en}</h2>
       <div className="sentence-actions">
         <button
@@ -52,7 +48,7 @@ export function SentenceCard({ sentence }: { sentence: Sentence }) {
           disabled={!sentence.vi_hint}
         >
           <Lightbulb size={18} aria-hidden="true" />
-          Xem gợi ý tiếng Việt
+          {hintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}
         </button>
         <Link className="button button-primary sentence-start" href={`/speak/${encodeURIComponent(sentence.id)}`}>
           Bắt đầu

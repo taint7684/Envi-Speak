@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getDayPlan } from "../src/lib/curriculum";
+import type { Sentence } from "../src/lib/content";
 
 const emptyStats = { completedSentenceIds: [], knownWords: 1200 };
 const profile = {
@@ -7,6 +8,11 @@ const profile = {
   role: "IT" as const,
   dailyMinutes: 30 as const,
 };
+const sentences: Sentence[] = [1, 2, 3].map((number) => ({
+  id: `test-${number}`, pack: "test", topic: 1, round: 1, layer: "L1",
+  cefr: "B1", en: "Test sentence.", slots: [], cue_en: "Say the sentence.",
+  review_status: "draft",
+}));
 
 describe("getDayPlan", () => {
   it.each([
@@ -28,24 +34,24 @@ describe("getDayPlan", () => {
         weekIndex,
         topicId,
         round,
-        contentLabel: "[MOCK]",
       });
     },
   );
 
   it("chooses the next uncompleted sentence deterministically", () => {
-    const first = getDayPlan(1, emptyStats, profile);
+    const first = getDayPlan(1, emptyStats, profile, sentences);
     const next = getDayPlan(
       1,
       {
         ...emptyStats,
-        completedSentenceIds: ["MOCK-S-0001", "MOCK-S-0002"],
+        completedSentenceIds: ["test-1", "test-2"],
       },
       profile,
+      sentences,
     );
 
-    expect(first.nextSentence?.id).toBe("MOCK-S-0001");
-    expect(next.nextSentence?.id).toBe("MOCK-S-0003");
+    expect(first.nextSentence?.id).toBe("test-1");
+    expect(next.nextSentence?.id).toBe("test-3");
     expect(next.interestMatched).toBe(true);
     expect(next.dailyMinutes).toBe(30);
     expect(next.estimatedNewWordTarget).toBe(11);

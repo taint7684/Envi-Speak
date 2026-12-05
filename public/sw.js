@@ -1,8 +1,4 @@
-const CACHE_NAME = "envi-speak-shell-v6";
-const SPEECH_ROUTES = Array.from(
-  { length: 20 },
-  (_, index) => `/speak/MOCK-S-${String(index + 1).padStart(4, "0")}`,
-);
+const CACHE_NAME = "envi-speak-shell-v7";
 const APP_ROUTES = [
   "/",
   "/reflex",
@@ -17,7 +13,6 @@ const APP_ROUTES = [
   "/onboarding",
   "/manifest.webmanifest",
   "/icon.svg",
-  ...SPEECH_ROUTES,
 ];
 const SHADOWING_AUDIO = [
   "morning", "family", "friends", "work", "hobby", "food", "home",
@@ -103,7 +98,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/data/batch")) return;
   if (SHADOWING_AUDIO.includes(url.pathname)) {
     event.respondWith(shadowingAudio(request));
     return;
@@ -112,7 +107,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     const path = url.pathname.replace(/\/$/, "") || "/";
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();

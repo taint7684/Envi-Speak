@@ -41,14 +41,55 @@ export interface LocalRecording {
   onsetLatencyMs: number | null;
 }
 
+export interface YouTubeClipSegment {
+  id: string;
+  start: number;
+  end: number;
+  text?: string;
+  hard?: boolean;
+}
+
+export interface YouTubeClip {
+  id: string;
+  profileId: string;
+  videoId: string;
+  url: string;
+  title: string;
+  author: string;
+  thumbnail: string;
+  tags: string[];
+  level: string;
+  segments: YouTubeClipSegment[];
+  transcript?: string;
+  createdAt: string;
+  lastPracticedAt: string | null;
+}
+
+export interface NotebookItem {
+  id: string;
+  profileId: string;
+  kind: "vocab" | "error";
+  content: string;
+  meaning?: string;
+  sourceSentence?: string;
+  sourceQuestion?: string;
+  topic?: string;
+  status: "new" | "review" | "known";
+  createdAt: string;
+  updatedAt: string;
+  reviewCount: number;
+}
+
 class EnviDatabase extends Dexie {
   events!: Table<LocalEvent, [string, string]>;
   outbox!: Table<OutboxItem, [string, string]>;
   syncStates!: Table<SyncState, string>;
   preferences!: Table<LocalPreference, [string, string]>;
   recordings!: Table<LocalRecording, string>;
+  notebook!: Table<NotebookItem, string>;
   sentences!: Table<Sentence, string>;
   vocabulary!: Table<VocabularyEntry, string>;
+  youtubeClips!: Table<YouTubeClip, string>;
 
   constructor() {
     super("envi-speak");
@@ -61,6 +102,8 @@ class EnviDatabase extends Dexie {
     });
     this.version(2).stores({ sentences: "&id, topic" });
     this.version(3).stores({ vocabulary: "&id" });
+    this.version(4).stores({ notebook: "&id, profileId, kind, status, updatedAt" });
+    this.version(5).stores({ youtubeClips: "&id, profileId, lastPracticedAt" });
   }
 }
 
@@ -117,6 +160,32 @@ async function loadLocalVocabulary() {
 export function getLocalVocabulary(): Promise<VocabularyEntry[]> {
   vocabularyLoad ??= loadLocalVocabulary().finally(() => { vocabularyLoad = undefined; });
   return vocabularyLoad;
+}
+
+let clipsLoad: Promise<YouTubeClip[]> | undefined;
+
+async function loadClips(profileId: string): Promise<YouTubeClip[]> {
+  const db = getLocalDb();
+  return db.youtubeClips.where("profileId").equals(profileId).toArray();
+}
+
+export function getLocalClips(profileId: string): Promise<YouTubeClip[]> {
+  clipsLoad ??= loadClips(profileId).finally(() => { clipsLoad = undefined; });
+  return clipsLoad;
+}
+
+export async function saveClip(clip: YouTubeClip): Promise<void> {
+  const db = getLocalDb();
+  await db.transaction("rw", db.youtubeClips, async () => {
+    await db.youtubeClips.put(clip);
+  });
+  clipsLoad = undefined;
+}
+
+export async function deleteClip(clipId: string): Promise<void> {
+  const db = getLocalDb();
+  await db.youtubeClips.delete(clipId);
+  clipsLoad = undefined;
 }
 
 let database: EnviDatabase | undefined;

@@ -1,91 +1,71 @@
-"use client";
+﻿"use client";
 
-import { appendEvent, getLocalDb, GUEST_PROFILE_ID } from "@/lib/db";
-import { importGuestEvents, syncAccount } from "@/lib/sync";
+import { useState } from "react";
+import Image from "next/image";
 import { getSupabaseClient } from "@/lib/supabase";
-import { useState, type FormEvent } from "react";
+import { useSyncAccount } from "@/components/sync-runtime";
+
+const signals = {
+  idle: "Đang chuẩn bị đồng bộ…",
+  syncing: "Đang đồng bộ…",
+  synced: "Đã đồng bộ với tài khoản Google.",
+  offline: "Chờ kết nối mạng.",
+  retry: "Dữ liệu đã lưu trên máy. Bạn có thể thử đồng bộ lại.",
+};
 
 export function SyncPanel() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const { configured, ready, user, status, synchronize } = useSyncAccount();
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const picture = user?.user_metadata?.avatar_url;
+  const avatar = typeof picture === "string" && /^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(picture) ? picture : undefined;
 
-  const enableSync = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  async function openGoogle() {
     setBusy(true);
-    setStatus("");
-    setErrorMessage("");
-
+    setNotice("");
     try {
-      const client = getSupabaseClient();
-      const { data, error } = await client.auth.getSession();
-      if (error) throw new Error(`Supabase session check failed: ${error.message}`);
+      const { error } = await getSupabaseClient().auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/settings`, queryParams: { prompt: "select_account" } },
+      });
+      if (error) throw error;
+    } catch {
+      setNotice("Chưa mở được Google. Hãy kiểm tra cấu hình rồi thử lại.");
+      setBusy(false);
+    }
+  }
 
-      const session = data.session;
-      if (!session) {
-        await appendEvent(GUEST_PROFILE_ID, "sync_requested", { v: 1 });
-        const { error: signInError } = await client.auth.signInWithOtp({
-          email: email.trim(),
-          options: {
-            emailRedirectTo: `${window.location.origin}/settings`,
-          },
-        });
-        if (signInError) {
-          throw new Error(`Supabase sign-in failed: ${signInError.message}`);
-        }
-        setStatus("Bật đồng bộ");
-        return;
-      }
-
-      await appendEvent(session.user.id, "sync_enabled", { v: 1 });
-      const guestEvents = await getLocalDb().events
-        .where("profileId")
-        .equals(GUEST_PROFILE_ID)
-        .count();
-      if (guestEvents > 0) await importGuestEvents(session.user.id);
-
-      const result = await syncAccount(session.user.id);
-      setStatus(
-        result.status === "synced"
-          ? "Tiến độ đã được đồng bộ."
-          : result.status === "offline"
-            ? "Đang ngoại tuyến. Bạn vẫn có thể luyện với các bài đã tải."
-            : "Đăng nhập lại",
-      );
-    } catch (caught) {
-      const message =
-        caught instanceof Error ? caught.message : "The sync operation failed.";
-      console.error("Could not enable Supabase sync.", caught);
-      setErrorMessage(message);
+  async function signOut() {
+    setBusy(true);
+    setNotice("");
+    try {
+      const { error } = await getSupabaseClient().auth.signOut({ scope: "local" });
+      if (error) throw error;
+    } catch {
+      setNotice("Bạn có thể thử đăng xuất lại.");
     } finally {
       setBusy(false);
     }
-  };
+  }
 
-  return (
-    <form className="sync-panel" onSubmit={enableSync}>
-      <label className="sync-email">
-        <span>Email</span>
-        <input
-          autoComplete="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-      </label>
-      <button className="button button-primary" type="submit" disabled={busy}>
-        Bật đồng bộ
-      </button>
-      <p className="sync-status" aria-live="polite">
-        {status}
-      </p>
-      {errorMessage && (
-        <p className="sync-error" role="alert">
-          {errorMessage}
-        </p>
-      )}
-    </form>
-  );
+  return <section className="sync-panel" aria-label="Tài khoản và đồng bộ">
+    <h2>Tài khoản và đồng bộ</h2>
+    {!configured ? <p>Đồng bộ chưa được cấu hình. Bạn vẫn có thể học và lưu trên máy này.</p>
+      : !ready ? <p role="status">Đang kiểm tra tài khoản…</p>
+      : user ? <>
+        {avatar && <Image src={avatar} alt="" width={36} height={36} unoptimized referrerPolicy="no-referrer" />}
+        <p>{typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "Tài khoản của bạn"}</p>
+        {user.email && <p>{user.email}</p>}
+        <p role="status">{signals[status]}</p>
+        <div className="sentence-actions">
+          <button type="button" className="button button-primary" disabled={busy || status === "syncing"}
+            onClick={() => void synchronize()}>Đồng bộ ngay</button>
+          <button type="button" className="button button-outline" disabled={busy} onClick={() => void signOut()}>Đăng xuất</button>
+        </div>
+      </> : <>
+        <p>Bạn đang học ở chế độ khách. Đăng nhập để lưu tiến độ theo tài khoản của bạn.</p>
+        <button type="button" className="button button-primary" disabled={busy} onClick={() => void openGoogle()}>Đăng nhập bằng Google</button>
+      </>}
+    {notice && <p role="status">{notice}</p>}
+  </section>;
 }

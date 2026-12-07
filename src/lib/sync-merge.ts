@@ -9,6 +9,16 @@ export interface SyncEventRow {
   sync_seq: string;
 }
 
+export function normalizeSyncSequence(value: unknown): string {
+  if (typeof value === "string" && /^\d+$/.test(value)) return value;
+  if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0) {
+    return String(value);
+  }
+  throw new Error(
+    "Sync sequence must be a decimal string or a safe non-negative integer.",
+  );
+}
+
 function stableJson(value: unknown): string {
   if (Array.isArray(value)) {
     return `[${value.map(stableJson).join(",")}]`;

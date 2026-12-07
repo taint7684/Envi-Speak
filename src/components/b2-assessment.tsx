@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getLocalDb } from "@/lib/db";
+import { saveAccountPreference } from "@/lib/account-data";
 import { getActiveProfileId } from "@/lib/profile";
 import { getRecording, saveRecording } from "@/lib/recordings";
 import { b2Criteria, b2Readiness, type B2Criterion, type B2Result } from "@/lib/b2-assessment";
@@ -113,7 +114,7 @@ function CriterionForm({ criterion, value, onStore }: {
           }} />{text}
         </label>)}
         <label>{criterion.id === "interaction" || criterion.id === "intelligibility" ? "Bằng chứng từ người đối thoại hoặc người nghe" : "Ghi chú tự đánh giá"}
-          <textarea value={draft.note} maxLength={3000} onChange={(event) => patch({ note: event.target.value })} />
+          <textarea data-clarity-mask="true" value={draft.note} maxLength={3000} onChange={(event) => patch({ note: event.target.value })} />
         </label>
         <button className="button button-primary" type="button" disabled={saving} onClick={() => void save()}>Lưu kết quả</button>
         {status && <p role="status">{status}</p>}
@@ -144,7 +145,7 @@ export function B2Assessment() {
   }, []);
 
   async function store(key: string, value: B2Result) {
-    await getLocalDb().preferences.put({ profileId: profile, key, value });
+    await saveAccountPreference(profile, key, value);
     setResults((old) => ({ ...old, [key]: value }));
   }
 

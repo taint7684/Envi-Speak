@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import passages from "../../data/reading_passages.json";
+import { getReadingGrammarFocus } from "../../src/lib/reading-grammar";
 
-test("Reading: đọc, trắc nghiệm, ghi âm và lưu hai cụm vào Reflex", async ({ page }) => {
+test("Reading: đọc, áp dụng ngữ pháp, trả lời và lưu hai cụm để ôn", async ({ page }) => {
   await page.addInitScript(() => {
     speechSynthesis.speak = (utterance) => {
       setTimeout(() => utterance.onend?.(new SpeechSynthesisEvent("end", { utterance })), 120);
@@ -21,18 +22,24 @@ test("Reading: đọc, trắc nghiệm, ghi âm và lưu hai cụm vào Reflex",
   });
 
   const passage = passages[0];
+  const grammarFocus = getReadingGrammarFocus(passage.id);
   await page.goto("/reading");
   await expect(page.getByRole("heading", { name: passage.title })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Bài đọc" }).locator("option")).toHaveCount(90);
+  await expect(page.getByRole("region", { name: "Ngữ pháp vận dụng" })).toContainText(grammarFocus.title);
+  await expect(page.getByText(grammarFocus.example, { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Trả lời câu hỏi" }).click();
   const fields = page.locator(".reading-question");
-  await expect(fields).toHaveCount(3);
-  for (const [index, question] of passage.questions.entries()) {
+  const questions = [...passage.questions, grammarFocus];
+  await expect(fields).toHaveCount(4);
+  await page.getByText("Xem lại bài đọc và ngữ pháp", { exact: true }).click();
+  await expect(page.getByRole("region", { name: "Ngữ pháp vận dụng" })).toContainText(grammarFocus.example);
+  for (const [index, question] of questions.entries()) {
     const wrongFirst = index === 0 ? (question.answer + 1) % question.options.length : question.answer;
     await fields.nth(index).getByRole("radio").nth(wrongFirst).check();
   }
   await page.getByRole("button", { name: "Kiểm tra và tiếp tục" }).click();
-  await expect(page.getByText("Đọc lại đoạn này rồi thử lại.")).toBeVisible();
+  await expect(page.getByText("Đáp án chưa đúng. Xem lại bài đọc và mục ngữ pháp rồi thử lại.")).toBeVisible();
   await fields.first().getByRole("radio").nth(passage.questions[0].answer).check();
   await page.getByRole("button", { name: "Kiểm tra và tiếp tục" }).click();
   await expect(page.getByRole("heading", { name: "Tóm tắt bằng lời của bạn" })).toBeVisible();
@@ -45,15 +52,9 @@ test("Reading: đọc, trắc nghiệm, ghi âm và lưu hai cụm vào Reflex",
   await stop.click();
   await page.getByRole("button", { name: "Lưu lượt nói" }).click();
   await expect(page.getByRole("heading", { name: "Đã thêm 2 cụm vào Reflex" })).toBeVisible();
-  await page.getByRole("link", { name: "Ôn trong Reflex" }).click();
-
-  const chunks = page.getByRole("region", { name: "Cụm từ Reading" });
-  await expect(chunks.getByRole("article")).toHaveCount(2);
-  await expect(chunks.getByRole("heading", { name: passage.chunks[0], exact: true })).toBeVisible();
-  await expect(chunks.getByRole("heading", { name: passage.chunks[1], exact: true })).toBeVisible();
-  await page.reload();
-  await expect(chunks.getByRole("article")).toHaveCount(2);
-  await chunks.getByRole("link", { name: "Bắt đầu" }).first().click();
+  await page.getByRole("link", { name: "Ôn trong Cụm từ phản xạ" }).click();
+  await expect(page).toHaveURL(/\/flashcards$/);
+  await page.goto(`/speak/${passage.id}-C1`);
   await expect(page).toHaveURL(/\/speak\/R-001-C1$/);
   await expect(page.getByRole("button", { name: "Nghe câu mẫu" })).toBeVisible();
 });

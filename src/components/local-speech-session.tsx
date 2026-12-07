@@ -27,6 +27,6 @@ export function LocalSpeechSession() {
   }, [sentenceId]);
 
   if (result?.id !== sentenceId) return <p>Đang mở bài học…</p>;
-  if (!result.sentence) return <Link href="/reflex">Về bài học</Link>;
+  if (!result.sentence) return <Link href="/flashcards">Về Cụm từ phản xạ</Link>;
   return <ReflexSession key={sentenceId} sentence={result.sentence} />;
 }

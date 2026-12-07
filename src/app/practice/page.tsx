@@ -8,6 +8,7 @@ export default function PracticePage() {
       </section>
 
       <section className="mode-grid">
+        <article className="mode-card"><h2>Ngữ pháp nói</h2><Link className="button button-outline" href="/spoken-grammar">Xây câu và luyện nói</Link></article>
         <article className="mode-card"><h2>Reading</h2><Link className="button button-outline" href="/reading">Đọc và tóm tắt</Link></article>
         <article className="mode-card"><h2>Shadowing &amp; Retell</h2><Link className="button button-outline" href="/shadowing">Mở bài nhại</Link></article>
         <article className="mode-card"><h2>Picture Talk</h2><Link className="button button-outline" href="/picture-talk">Luyện với ảnh</Link></article>
@@ -15,7 +16,7 @@ export default function PracticePage() {
         <article className="mode-card">
           <h2>Luyện thường</h2>
           <p>Cứ nói theo cách của bạn.</p>
-          <Link className="button button-primary" href="/reflex">
+          <Link className="button button-primary" href="/flashcards">
             Bắt đầu
           </Link>
         </article>

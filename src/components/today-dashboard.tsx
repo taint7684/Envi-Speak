@@ -74,7 +74,7 @@ export function TodayDashboard() {
         <div className="hero-copy">
           <h2>{data?.plan.topicTitle ?? "Cùng luyện nói"}</h2>
           <p>Cứ nói theo cách của bạn.</p>
-          <Link className="button button-light today-start" href="/reflex">
+          <Link className="button button-light today-start" href="/flashcards">
             Bắt đầu
             <ArrowRight size={22} aria-hidden="true" />
           </Link>

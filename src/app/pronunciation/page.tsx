@@ -35,6 +35,7 @@ export default function PronunciationPage() {
   async function save(turn: CapturedTurn) {
     await saveRecording(await getActiveProfileId(), `pronunciation-${index + 1}`, turn.blob, turn.onset, {
       module: "pronunciation", duration: turn.duration, longest: turn.longest, completeSentence: false,
+      criterion: "intelligibility",
     });
   }
 

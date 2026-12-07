@@ -11,35 +11,46 @@ import {
   Headphones,
   MessageCircle,
   Mic,
-  Zap,
+  LibraryBig,
+  ListOrdered,
+  ListChecks,
+  CircleHelp,
+  NotebookPen,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { ServiceWorkerRegistration } from "@/components/sw-register";
-import { SyncRuntime } from "@/components/sync-runtime";
+import { SyncRuntime, useSyncAccount } from "@/components/sync-runtime";
 import { ConnectionGate } from "@/components/connection-gate";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { ClarityConsent } from "@/components/clarity-consent";
 
 const mainLinks = [
   { href: "/", label: "Hôm nay", icon: Home },
   { href: "/practice", label: "Luyện", icon: BookOpen },
-  { href: "/flashcards", label: "Flashcards", icon: Layers },
+  { href: "/flashcards", label: "Cụm từ phản xạ", icon: Layers },
   { href: "/progress", label: "Tiến bộ", icon: BarChart3 },
 ];
 
 const learningLinks = [
   { href: "/ai-speaking", label: "AI Speaking", icon: Mic },
-  { href: "/reflex", label: "Reflex", icon: Zap },
   { href: "/picture-talk", label: "Talk Picture", icon: Camera },
   { href: "/conversation", label: "Free Talk AI", icon: MessageCircle },
   { href: "/shadowing", label: "Shadowing", icon: Headphones },
   { href: "/pronunciation", label: "Phát âm", icon: AudioLines },
-  { href: "/flashcards", label: "Flashcards", icon: Layers },
+  { href: "/flashcards", label: "Cụm từ phản xạ", icon: Layers },
   { href: "/reading", label: "Reading", icon: BookOpen },
+  { href: "/vocabulary", label: "Từ vựng", icon: LibraryBig },
+  { href: "/spoken-grammar", label: "Ngữ pháp nói", icon: ListOrdered },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
+  return <SyncRuntime><AppShellContent>{children}</AppShellContent></SyncRuntime>;
+}
+
+function AppShellContent({ children }: { children: ReactNode }) {
+  const { ready, user } = useSyncAccount();
   const pathname = usePathname();
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -47,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-frame">
       <ServiceWorkerRegistration />
-      <SyncRuntime />
+      <ClarityConsent />
       <aside className="sidebar">
         <Link className="brand" href="/" aria-label="EnVi Speak">
           <span className="brand-mark">e</span>
@@ -68,6 +79,30 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span>{label}</span>
             </Link>
           ))}
+          <Link
+            className={`nav-link${isActive("/notebook") ? " is-active" : ""}`}
+            href="/notebook"
+            aria-current={isActive("/notebook") ? "page" : undefined}
+          >
+            <NotebookPen size={19} strokeWidth={1.9} aria-hidden="true" />
+            <span>Sổ tay</span>
+          </Link>
+          <Link
+            className={`nav-link${isActive("/study-plan") ? " is-active" : ""}`}
+            href="/study-plan"
+            aria-current={isActive("/study-plan") ? "page" : undefined}
+          >
+            <ListChecks size={19} strokeWidth={1.9} aria-hidden="true" />
+            <span>Tham khảo cách học</span>
+          </Link>
+          <Link
+            className={`nav-link${isActive("/guide") ? " is-active" : ""}`}
+            href="/guide"
+            aria-current={isActive("/guide") ? "page" : undefined}
+          >
+            <CircleHelp size={19} strokeWidth={1.9} aria-hidden="true" />
+            <span>Hướng dẫn sử dụng</span>
+          </Link>
         </nav>
 
         <div className="sidebar-bottom">
@@ -108,7 +143,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        <main className="main-content"><ConnectionGate key={pathname}>{children}</ConnectionGate></main>
+        <main className="main-content">
+          {!ready && <p role="status">Đang mở hồ sơ học…</p>}
+          <div hidden={!ready} inert={!ready}>
+            <ConnectionGate key={`${user?.id ?? "guest"}:${pathname}`}>{children}</ConnectionGate>
+          </div>
+        </main>
 
         <nav className="mobile-nav" aria-label="Điều hướng chính">
           {mainLinks.map(({ href, label, icon: Icon }) => (

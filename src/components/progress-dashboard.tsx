@@ -7,6 +7,9 @@ import { getLocalDb, getLocalSentences } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import { getReviewProgress } from "@/lib/reviews";
 import { northStar } from "@/lib/north-star";
+import { cloudChanged } from "@/lib/account-data";
+import { speakingTopics } from "@/lib/speaking-topics";
+import { useSyncAccount } from "@/components/sync-runtime";
 
 interface ProgressData {
   completedCount: number;
@@ -14,9 +17,14 @@ interface ProgressData {
   averageOnsetLatencyMs: number | null;
   completedIds: string[];
   study: ReturnType<typeof northStar>;
+  notebookCount: number;
+  completedTopics: number;
+  sessionsInWeek: number;
+  sessions: { id: string; ts: string; topic: string; level: string }[];
 }
 
 export function ProgressDashboard() {
+  const { user } = useSyncAccount();
   const [data, setData] = useState<ProgressData | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -26,7 +34,18 @@ export function ProgressDashboard() {
       const profileId = await getActiveProfileId();
       const progress = await getReviewProgress(profileId);
       const sentences = await getLocalSentences();
-      const study = northStar(await getLocalDb().events.where("profileId").equals(profileId).toArray());
+      const db = getLocalDb();
+      const events = await db.events.where("profileId").equals(profileId).toArray();
+      const notebook = await db.notebook.where("profileId").equals(profileId).toArray();
+      const study = northStar(events);
+      const topicIds = new Set(events
+        .filter((event) => event.type === "ai_speaking_session_completed")
+        .map((event) => event.payload.topic_id)
+        .filter((value): value is string => typeof value === "string"));
+      const weekStart = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      const sessionsInWeek = events.filter((event) =>
+        event.type === "ai_speaking_session_completed" &&
+        Date.parse(event.ts) >= weekStart).length;
       if (active) {
         setData({
           completedCount: sentences.filter((sentence) => progress.completedSentenceIds.includes(sentence.id)).length,
@@ -34,11 +53,22 @@ export function ProgressDashboard() {
           averageOnsetLatencyMs: progress.averageOnsetLatencyMs,
           completedIds: progress.completedSentenceIds,
           study,
+          notebookCount: notebook.length,
+          completedTopics: topicIds.size,
+          sessionsInWeek,
+          sessions: events
+            .filter(({ type }) => type === "ai_speaking_session_completed")
+            .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 10)
+            .map(({ id, ts, payload }) => ({
+              id, ts,
+              topic: speakingTopics.find((item) => item.id === payload.topic_id)?.title ?? "AI Speaking",
+              level: typeof payload.level === "string" ? payload.level : "",
+            })),
         });
       }
     };
 
-    void loadProgress().catch((caught: unknown) => {
+    const refresh = () => void loadProgress().catch((caught: unknown) => {
       console.error("Could not load local progress.", caught);
       if (active) {
         setErrorMessage(
@@ -46,9 +76,12 @@ export function ProgressDashboard() {
         );
       }
     });
+    refresh();
+    window.addEventListener(cloudChanged, refresh);
 
     return () => {
       active = false;
+      window.removeEventListener(cloudChanged, refresh);
     };
   }, []);
 
@@ -59,6 +92,7 @@ export function ProgressDashboard() {
       <section className="welcome-row">
         <h1>Tiến bộ</h1>
       </section>
+      <p>{user?.email ? `Hồ sơ: ${user.email}` : "Hồ sơ học trên thiết bị này"}</p>
       {data && <section className="sentence-card">
         <h2>Thời gian nói</h2>
         <dl>
@@ -73,9 +107,20 @@ export function ProgressDashboard() {
           <dt>Lần dừng trên 3 giây trong lượt đã đo tuần này</dt><dd>{data.study.weekPauseCount ?? "—"}</dd>
           <dt>XP</dt><dd>{data.study.xp}</dd>
         </dl>
+        <dl className="speaking-progress-summary">
+          <dt>Buổi luyện trong tuần</dt><dd>{data.sessionsInWeek}</dd>
+          <dt>Chủ đề đã hoàn thành</dt><dd>{data.completedTopics}</dd>
+          <dt>Mục từ/lỗi trong Sổ tay</dt><dd>{data.notebookCount}</dd>
+        </dl>
         {data.study.latency.length > 0 && <ul>{data.study.latency.map(({ layer, ms }) =>
           <li key={layer}>Onset {layer}: {ms} ms</li>)}</ul>}
         <Link className="button button-outline" href="/milestones">Mirror, Real-World và đánh giá</Link>
+      </section>}
+      {data && data.sessions.length > 0 && <section className="sentence-card">
+        <h2>Buổi AI Speaking gần đây</h2>
+        <ul>{data.sessions.map(({ id, ts, topic, level }) => <li key={id}>
+          <time dateTime={ts}>{new Date(ts).toLocaleDateString("vi-VN")}</time> · {topic}{level ? ` · ${level}` : ""}
+        </li>)}</ul>
       </section>}
       <details className="sentence-card">
         <summary>Mục tiêu luyện nói B2 trong app</summary>
@@ -117,7 +162,7 @@ export function ProgressDashboard() {
               Onset latency: {data.averageOnsetLatencyMs} ms
             </p>
           )}
-        <Link className="button button-primary" href="/reflex">
+        <Link className="button button-primary" href="/flashcards">
           Bắt đầu
           <ArrowRight size={17} aria-hidden="true" />
         </Link>

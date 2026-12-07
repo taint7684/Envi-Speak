@@ -1,15 +1,30 @@
-export function getYouTubeId(input: string) {
+export function getYouTubeId(input: string): string | null {
   try {
-    const url = new URL(input);
+    // Cho phép nhập cả mã video trần (11 ký tự) hoặc link đầy đủ.
+    const trimmed = input.trim();
+    if (/^[\w-]{11}$/.test(trimmed)) return trimmed;
+
+    const url = new URL(trimmed);
     const host = url.hostname.toLowerCase();
-    if (url.protocol !== "https:") return null;
     const pieces = url.pathname.split("/").filter(Boolean);
-    const id = host === "youtu.be" ? pieces[0]
-      : ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(host)
-        ? url.searchParams.get("v") ?? (["embed", "shorts"].includes(pieces[0]) ? pieces[1] : "")
-        : "";
+    let id: string | null = null;
+    if (host === "youtu.be") {
+      id = pieces[0] ?? null;
+    } else if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(host)) {
+      id = url.searchParams.get("v") ?? null;
+      if (!id && ["embed", "shorts", "live"].includes(pieces[0])) id = pieces[1] ?? null;
+    } else if (host.includes("youtube-nocookie.com")) {
+      id = url.searchParams.get("v") ?? null;
+      if (!id && pieces[0] === "embed") id = pieces[1] ?? null;
+    }
     return id && /^[\w-]{11}$/.test(id) ? id : null;
   } catch {
     return null;
   }
+}
+
+export function stripYouTubeParams(input: string): string {
+  const id = getYouTubeId(input);
+  if (!id) return input;
+  return `https://www.youtube.com/watch?v=${id}`;
 }

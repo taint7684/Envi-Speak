@@ -121,7 +121,7 @@ export default function MilestonesPage() {
       </ul></details>
       <label>Trước (1–10) <input type="number" min="1" max="10" value={before} onChange={(e) => setBefore(e.target.valueAsNumber)} /></label>
       <label>Sau (1–10) <input type="number" min="1" max="10" value={after} onChange={(e) => setAfter(e.target.valueAsNumber)} /></label>
-      <label>Điều vướng nhất <textarea value={note} onChange={(event) => setNote(event.target.value)} /></label>
+      <label>Điều vướng nhất <textarea data-clarity-mask="true" value={note} onChange={(event) => setNote(event.target.value)} /></label>
       <button type="button" className="button button-primary"
         disabled={busy || !note.trim() || ![before, after].every((value) => Number.isInteger(value) && value >= 1 && value <= 10)}
         onClick={() => void saveReflection()}>Lưu nhiệm vụ</button>

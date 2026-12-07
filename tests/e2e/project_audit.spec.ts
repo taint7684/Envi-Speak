@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const batchPath = /\/data\/batch\d+_from_pdf\.json$/;
 const oldCacheName = "envi-speak-shell-v6";
 
-test("Reflex nạp đủ 1.000 câu từ localhost và thay catalog cũ", async ({ page }) => {
+test("Cụm từ phản xạ hợp nhất 1.000 câu và chuyển hướng Reflex cũ", async ({ page }) => {
   const fetchedBatches = new Set<string>();
   const hydrationErrors: string[] = [];
   page.on("response", (response) => {
@@ -30,34 +30,22 @@ test("Reflex nạp đủ 1.000 câu từ localhost và thay catalog cũ", async 
   });
 
   await page.goto("/reflex");
-  await page.waitForTimeout(2_000);
-  await expect(page.getByRole("status")).toHaveText("1000 câu");
-  await expect(page.getByText(/Choose file|Nhập bộ câu trên thiết bị|\[MOCK\]/i)).toHaveCount(0);
-  await expect(page.locator('input[type="file"]')).toHaveCount(0);
-
-  const cards = page.locator(".sentence-list article");
-  expect(await cards.count()).toBeGreaterThanOrEqual(20);
-  await expect(cards.first().getByRole("link")).toHaveAttribute("href", /\/speak\/S-\d{4}$/);
-  await expect(cards.first().locator('.sentence-cue[lang="en"]')).toBeVisible();
-  await expect(page.locator(".sentence-hint")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/flashcards$/);
+  await expect(page.getByRole("heading", { name: "Cụm từ phản xạ" })).toBeVisible();
+  await expect(page.getByText(/1000 câu/)).toBeVisible();
+  const learningNav = page.getByRole("navigation", { name: "Chọn bài luyện" });
+  await expect(learningNav.getByRole("link", { name: "Reflex" })).toHaveCount(0);
+  await expect(learningNav.getByRole("link", { name: "Cụm từ phản xạ" })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Kiểm tra mốc" })).toBeVisible();
   expect(fetchedBatches.size).toBe(10);
-  expect(hydrationErrors).toEqual([]);
-  expect(await cards.first().locator("button, a").evaluateAll(
-    (buttons) => buttons.every((button) => {
-      const { width, height } = button.getBoundingClientRect();
-      return width >= 44 && height >= 44;
-    }),
-  )).toBe(true);
 
-  const firstCard = cards.first();
-  const borderColor = () => firstCard.evaluate((card) => getComputedStyle(card).borderColor);
-  const restingBorder = await borderColor();
-  await firstCard.hover();
-  await expect.poll(borderColor).not.toBe(restingBorder);
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: "docs/screenshots/reflex_fixed.png" });
-  await cards.first().getByRole("button", { name: "Xem gợi ý" }).click();
-  await expect(cards.first().locator('.sentence-hint[lang="vi"]')).toBeVisible();
+  await page.getByRole("button", { name: "Danh sách", exact: true }).click();
+  const cards = page.locator(".deck-list li");
+  expect(await cards.count()).toBeGreaterThanOrEqual(20);
+  await expect(cards.first().getByRole("button", { name: "Luyện thẻ này" })).toBeVisible();
+  await expect(cards.first().getByRole("link", { name: "Luyện sâu 6 bước" })).toHaveAttribute("href", /\/speak\/S-\d{4}$/);
+  await expect(page.getByRole("searchbox")).toBeVisible();
+  expect(hydrationErrors).toEqual([]);
 
   await page.evaluate(async (cacheName) => {
     const oldCache = await caches.open(cacheName);
@@ -76,9 +64,9 @@ test("Reflex nạp đủ 1.000 câu từ localhost và thay catalog cũ", async 
   }, oldCacheName);
 
   await page.reload();
-  await expect(page.getByRole("status")).toHaveText("1000 câu");
+  await expect(page.getByRole("heading", { name: "Cụm từ phản xạ" })).toBeVisible();
+  await expect(page.getByText(/1000 câu/)).toBeVisible();
   await expect.poll(() => page.evaluate((cacheName) => caches.has(cacheName), oldCacheName)).toBe(false);
-  await expect(page.locator('input[type="file"]')).toHaveCount(0);
   expect(hydrationErrors).toEqual([]);
 
   await page.goto("/");

@@ -9,11 +9,7 @@ export async function POST(request: Request) {
   const owner = process.env.ENVI_AI_USER_ID;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!token || !owner || !url || !key) return Response.json({ fallback: true }, { status: 403 });
   try {
-    const auth = createClient(url, key, { auth: { persistSession: false } }).auth;
-    const { data } = await auth.getUser(token);
-    if (data.user?.id !== owner) return Response.json({ fallback: true }, { status: 403 });
     const type = request.headers.get("Content-Type") ?? "";
     if (type.includes("multipart/form-data")) {
       const length = Number(request.headers.get("Content-Length"));
@@ -21,9 +17,10 @@ export async function POST(request: Request) {
       const form = await request.formData();
       const file = form.get("audio");
       const apiKey = process.env.GROQ_API_KEY;
+      if (!apiKey) return Response.json({ fallback: true, reason: "missing-groq-key" }, { status: 400 });
       if (form.get("enabled") !== "true" || !(file instanceof File) || file.size === 0 ||
-          file.size > 5_000_000 || !apiKey) return Response.json({ fallback: true }, { status: 400 });
-      if (!reserveAiRequest(owner)) return Response.json({ fallback: true }, { status: 429 });
+          file.size > 5_000_000) return Response.json({ fallback: true, reason: "invalid-audio" }, { status: 400 });
+      if (!reserveAiRequest(owner || "public-stt")) return Response.json({ fallback: true, reason: "daily-limit" }, { status: 429 });
       const upload = new FormData();
       upload.append("file", file);
       upload.append("model", config.runtime.sttModel);
@@ -37,8 +34,13 @@ export async function POST(request: Request) {
         ? Response.json({ text: result.text.trim() })
         : Response.json({ fallback: true }, { status: 503 });
     }
+    if (token && owner && url && key) {
+      const auth = createClient(url, key, { auth: { persistSession: false } }).auth;
+      const { data } = await auth.getUser(token);
+      if (data.user?.id !== owner) return Response.json({ fallback: true, reason: "unauthorized" }, { status: 403 });
+    }
     const input = await request.json();
-    if (input.enabled !== true || !["free", "coach", "mission", "speaking"].includes(input.mode) ||
+    if (input.enabled !== true || !["free", "coach", "mission", "speaking", "generate"].includes(input.mode) ||
         (input.level !== undefined && !Object.hasOwn(levelInstructions, input.level)) ||
         !Array.isArray(input.messages) || !input.messages.length || input.messages.length > 12 ||
         !input.messages.every((message: { role?: unknown; content?: unknown } | null) =>
@@ -48,7 +50,7 @@ export async function POST(request: Request) {
     }
     const mission = input.mode === "mission" ? missions.find(({ id }) => id === input.missionId) : undefined;
     if (input.mode === "mission" && !mission) return Response.json({ fallback: true }, { status: 400 });
-    if (!reserveAiRequest(owner)) return Response.json({ fallback: true }, { status: 429 });
+    if (!reserveAiRequest(owner || "public-ai")) return Response.json({ fallback: true, reason: "daily-limit" }, { status: 429 });
     const result = await routeConversation(input.mode, input.messages, request.signal, fetch, mission, input.level as SpeakingLevel | undefined);
     return result ? Response.json(result) : Response.json({ fallback: true }, { status: 503 });
   } catch {

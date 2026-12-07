@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeRemoteEvents } from "../src/lib/sync-merge";
+import { mergeRemoteEvents, normalizeSyncSequence } from "../src/lib/sync-merge";
 import { replayReviewState } from "../src/lib/replay";
 import type { LocalEvent } from "../src/lib/db";
 import type { SyncEventRow } from "../src/lib/sync-merge";
@@ -36,6 +36,14 @@ function asLocalEvent(event: SyncEventRow, profileId: string): LocalEvent {
 }
 
 describe("event sync merge", () => {
+  it("normalizes safe numeric sync sequences without losing large string precision", () => {
+    expect(normalizeSyncSequence(42)).toBe("42");
+    expect(normalizeSyncSequence("9007199254740993")).toBe("9007199254740993");
+    expect(() =>
+      normalizeSyncSequence(Number.MAX_SAFE_INTEGER + 1),
+    ).toThrow(/safe non-negative integer/);
+  });
+
   it("merges offline 5→7 progress once and leaves the cursor monotonic", () => {
     const firstFive = Array.from({ length: 5 }, (_, index) =>
       reviewEvent(`event-${index + 1}`, "desktop", index + 1, String(index + 1)),

@@ -72,7 +72,7 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
 
   return (
     <div className="page-stack">
-      <Link href="/reflex">Về Reflex</Link>
+      <Link href="/flashcards">Về Cụm từ phản xạ</Link>
       <h1>{stages[step]}</h1>
       <progress max={6} value={step + 1} aria-label="Tiến độ Reflex" />
       {step === 0 && <>
@@ -100,12 +100,18 @@ export function ReflexSession({ sentence }: { sentence: Sentence }) {
           setReady(false);
         }}>Tiếp tục</button>}
       {step === 5 && result !== "saved" && <div className="sentence-actions">
-        {(["Chưa nhớ", "Còn chậm", "Nhớ được", "Bật ra"] as const).map((label, index) =>
-          <button key={label} type="button" className="button button-outline" disabled={result === "saving"}
+        {(["Chưa nhớ", "Còn chậm", "Bật ra"] as const).map((label, index) =>
+          <button key={label} type="button" className="button button-outline"
+            disabled={result === "saving"}
             onClick={() => void finish((index + 1) as Rating)}>{label}</button>)}
+        {latency !== null && (
+          <p className="card-overline" style={{ fontSize: "0.85rem", marginTop: "6px" }}>
+            Phản xạ {latency.toFixed(0)} ms · {latency < 2000 ? "Nhanh (Easy)" : latency < 4000 ? "Bình thường (Good)" : latency < 6000 ? "Chậm (Hard)" : "Rất chậm (Again)"}
+          </p>
+        )}
       </div>}
       {result === "retry" && <p role="status">Bạn có thể thử lưu lịch ôn lại.</p>}
-      {result === "saved" && <Link className="button button-primary" href="/reflex">Đã lưu lịch ôn · Luyện tiếp</Link>}
+      {result === "saved" && <Link className="button button-primary" href="/flashcards">Đã lưu lịch ôn · Luyện tiếp</Link>}
     </div>
   );
 }

@@ -1,5 +1,16 @@
 import { createUuid, getDeviceId, getLocalDb } from "@/lib/db";
 
+export type SpeakingCriterion =
+  | "monologue"
+  | "interaction"
+  | "workplace_progress"
+  | "workplace_requirements"
+  | "workplace_confirm"
+  | "workplace_pushback"
+  | "workplace_explain"
+  | "fluency"
+  | "intelligibility";
+
 export async function saveRecording(
   profileId: string,
   sentenceId: string,
@@ -7,7 +18,7 @@ export async function saveRecording(
   onsetLatencyMs: number | null,
   details?: {
     module: string; duration: number; longest?: number; pauses?: number; layer?: string;
-    completeSentence?: boolean; eventType?: "reading_completed";
+    completeSentence?: boolean; eventType?: "reading_completed"; criterion?: SpeakingCriterion;
   },
 ) {
   if (!profileId.trim() || !sentenceId.trim()) {
@@ -52,12 +63,13 @@ export async function saveRecording(
           sentence_id: sentenceId,
           recording_id: id,
           onset_latency_ms: onsetLatencyMs,
-          ...(details ? {
+            ...(details ? {
             module: details.module,
             speech_seconds: details.duration,
             ...(details.longest !== undefined ? { longest_speech_seconds: details.longest } : {}),
             ...(details.pauses !== undefined ? { pauses_over_3s: details.pauses } : {}),
             ...(details.layer ? { layer: details.layer } : {}),
+            ...(details.criterion ? { criterion: details.criterion } : {}),
           } : {}),
         },
       });

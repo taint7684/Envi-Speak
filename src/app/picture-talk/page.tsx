@@ -6,6 +6,8 @@ import sets from "../../../data/picture_sets_P7.json";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
+import { appendEvent } from "@/lib/db";
+import { appendWordStatus } from "@/lib/word-status";
 
 const levels = ["Tả", "Kể", "Ý kiến", "Giải thích"];
 const commonChunks = ["in the middle", "on the left", "on the right", "next to", "in front of", "in the background", "at first", "after that", "I think", "for example"];
@@ -20,6 +22,7 @@ export default function PictureTalkPage() {
   const [results, setResults] = useState<{ seconds: number; words: number; pauses: number }[]>([]);
   const [words, setWords] = useState("");
   const [pauses, setPauses] = useState("");
+  const [seen, setSeen] = useState<Set<string>>(() => new Set([sets[0].id]));
   const set = sets[index];
   const durations = long ? [120, 90, 60] : [90, 60, 45];
   const round = results.length;
@@ -37,6 +40,7 @@ export default function PictureTalkPage() {
   ][level];
 
   function nextPicture(value: number) {
+    setSeen((old) => new Set([...old, sets[value].id]));
     setIndex(value);
     setLevel(0);
     setDrill(false);
@@ -45,10 +49,25 @@ export default function PictureTalkPage() {
     setPauses("");
   }
 
+  function tryNewPicture() {
+    const unseen = sets.map((item, value) => ({ item, value })).find(({ item }) => !seen.has(item.id));
+    nextPicture(unseen?.value ?? (index + 1) % sets.length);
+  }
+
   async function record(capture: CapturedTurn) {
-    await saveRecording(await getActiveProfileId(), set.id, capture.blob, capture.onset, {
-      module: "picture", duration: capture.duration, completeSentence: false,
+    const profileId = await getActiveProfileId();
+    await saveRecording(profileId, set.id, capture.blob, capture.onset, {
+      module: "picture", duration: capture.duration, longest: capture.longest, pauses: capture.pauses,
+      completeSentence: false, criterion: "monologue",
     });
+    await Promise.all(set.details.slice(0, 3).map((word) => appendWordStatus("produced", { word, sentenceId: set.id }).catch(() => {})));
+    await appendEvent(profileId, "picture_turn_completed", {
+      v: 1,
+      picture_id: set.id,
+      level,
+      drill,
+      unseen: !seen.has(set.id),
+    }).catch(() => {});
     if (drill) {
       setResults((old) => [...old, { seconds: capture.duration, words: Number(words), pauses: Number(pauses) }]);
       setWords("");
@@ -56,8 +75,10 @@ export default function PictureTalkPage() {
     }
   }
 
-  return <div className="page-stack">
+  return <div className="page-stack picture-study">
     <section className="welcome-row"><h1>Picture Talk</h1></section>
+    <div className="picture-workspace">
+    <aside className="picture-reference speaking-form" aria-label="Ảnh đang luyện">
     <label>Bộ ảnh <select value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
       {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
     </select></label>
@@ -70,6 +91,9 @@ export default function PictureTalkPage() {
         </a>
       </figcaption>
     </figure>
+    <button className="button button-outline" type="button" onClick={tryNewPicture}>Thử ảnh mới chưa từng xem</button>
+    </aside>
+    <div className="picture-controls page-stack">
     <div className="sentence-actions">
       {levels.map((label, i) => <button key={label} type="button" className="button button-outline"
         aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>)}
@@ -107,6 +131,7 @@ export default function PictureTalkPage() {
     <details className="speaking-hints"><summary>Xem gợi ý tiếng Việt</summary>
       <p>{["Chọn một chi tiết và nói nó ở đâu.", "Kể một việc trước và một việc sau cảnh này.", "Nêu ý kiến, lý do và một ví dụ.", "Giải thích một ý như khi chỉ cho người mới."][level]}</p>
     </details>
-    <button className="button button-outline" type="button" onClick={() => nextPicture((index + 1) % sets.length)}>Thử ảnh khác</button>
+    </div>
+    </div>
   </div>;
 }

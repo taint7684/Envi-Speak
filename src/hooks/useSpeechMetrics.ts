@@ -38,6 +38,7 @@ export function useSpeechMetrics(draftKey?: string) {
   const [speakingLevel, setSpeakingLevel] = useState(0);
   const [recordingBlob, setRecordingBlob] = useState<Blob | null>(null);
   const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
+  const deviceChangeRef = useRef<(() => void) | null>(null);
 
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -95,6 +96,10 @@ export function useSpeechMetrics(draftKey?: string) {
       void contextRef.current.close();
     }
     contextRef.current = null;
+    if (deviceChangeRef.current && navigator.mediaDevices?.removeEventListener) {
+      navigator.mediaDevices.removeEventListener("devicechange", deviceChangeRef.current);
+      deviceChangeRef.current = null;
+    }
   }, []);
 
   const stop = useCallback(() => {
@@ -150,14 +155,36 @@ export function useSpeechMetrics(draftKey?: string) {
       contextRef.current = context;
       try {
         const resumeAudio = context.resume();
+        let permissionTimedOut = false;
         const streamRequest = navigator.mediaDevices.getUserMedia({
           audio: {
             autoGainControl: true,
             echoCancellation: true,
             noiseSuppression: true,
+            channelCount: 1,
           },
         });
-        const [stream] = await Promise.all([streamRequest, resumeAudio]);
+        void streamRequest.then((lateStream) => {
+          if (permissionTimedOut) lateStream.getTracks().forEach((track) => track.stop());
+        }).catch(() => {});
+        let permissionTimeoutId = 0;
+        const permissionTimeout = new Promise<never>((_, reject) => {
+          permissionTimeoutId = window.setTimeout(() => {
+            permissionTimedOut = true;
+            reject(new DOMException("Microphone permission timed out.", "NotAllowedError"));
+          }, 12000);
+        });
+        const [stream] = await Promise.all([
+          Promise.race([streamRequest, permissionTimeout]).then((resolvedStream) => {
+            if (permissionTimedOut) {
+              resolvedStream.getTracks().forEach((track) => track.stop());
+              throw new DOMException("Microphone permission timed out.", "NotAllowedError");
+            }
+            return resolvedStream;
+          }),
+          resumeAudio,
+        ]);
+        window.clearTimeout(permissionTimeoutId);
         if (contextRef.current !== context || !navigator.onLine) {
           stream.getTracks().forEach((track) => track.stop());
           return;
@@ -171,6 +198,15 @@ export function useSpeechMetrics(draftKey?: string) {
           setStatus("error");
           return;
         }
+        const handleDeviceChange = () => {
+          if (recorderRef.current?.state === "recording" &&
+            !streamRef.current?.getAudioTracks().some((track) => track.readyState === "live")) {
+            interruptedRef.current = true;
+            stop();
+          }
+        };
+        deviceChangeRef.current = handleDeviceChange;
+        navigator.mediaDevices?.addEventListener?.("devicechange", handleDeviceChange);
 
         const source = context.createMediaStreamSource(stream);
         const analyser = context.createAnalyser();

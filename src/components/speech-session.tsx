@@ -133,7 +133,7 @@ export function SpeechSession({ sentence }: { sentence: Sentence }) {
 
   return (
     <div className="speech-session">
-      <Link className="back-link" href="/reflex">
+      <Link className="back-link" href="/flashcards">
         <ArrowLeft size={16} aria-hidden="true" />
         Về bài học
       </Link>
@@ -196,7 +196,7 @@ export function SpeechSession({ sentence }: { sentence: Sentence }) {
               >
                 {retryLabel}
               </button>
-              <Link className="button button-outline" href="/reflex">
+              <Link className="button button-outline" href="/flashcards">
                 Về bài học
               </Link>
             </div>

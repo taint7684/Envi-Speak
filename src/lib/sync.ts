@@ -4,8 +4,9 @@ import {
   type LocalEvent,
   type OutboxItem,
 } from "@/lib/db";
-import { getSupabaseClient } from "@/lib/supabase";
-import { mergeRemoteEvents } from "@/lib/sync-merge";
+import { getAccountDataClient, getSupabaseClient } from "@/lib/supabase";
+import { projectAccountChanges, seedLegacyAccountData } from "@/lib/account-data";
+import { mergeRemoteEvents, normalizeSyncSequence } from "@/lib/sync-merge";
 
 const PAGE_SIZE = 100;
 
@@ -57,6 +58,7 @@ function parseRemoteEvent(value: unknown): RemoteEvent {
     throw new Error("Supabase returned an invalid event.");
   }
   const event = value as Record<string, unknown>;
+  const syncSeq = normalizeSyncSequence(event.sync_seq);
   if (
     typeof event.id !== "string" ||
     typeof event.device_id !== "string" ||
@@ -65,9 +67,7 @@ function parseRemoteEvent(value: unknown): RemoteEvent {
     typeof event.type !== "string" ||
     !event.payload ||
     typeof event.payload !== "object" ||
-    Array.isArray(event.payload) ||
-    typeof event.sync_seq !== "string" ||
-    !/^\d+$/.test(event.sync_seq)
+    Array.isArray(event.payload)
   ) {
     throw new Error("Supabase returned an event with invalid fields.");
   }
@@ -78,7 +78,7 @@ function parseRemoteEvent(value: unknown): RemoteEvent {
     ts: event.ts,
     type: event.type,
     payload: event.payload as Record<string, unknown>,
-    sync_seq: event.sync_seq,
+    sync_seq: syncSeq,
   };
 }
 
@@ -133,6 +133,7 @@ async function readCursor(profileId: string): Promise<string> {
 
 async function pushOutbox(
   profileId: string,
+  client: ReturnType<typeof getAccountDataClient>,
 ): Promise<number> {
   const db = getLocalDb();
   let pushed = 0;
@@ -159,7 +160,6 @@ async function pushOutbox(
       localEvents.push(event);
     }
 
-    const client = getSupabaseClient();
     const { error: pushError } = await client
       .from("events")
       .upsert(
@@ -180,6 +180,7 @@ async function pushOutbox(
     const { data: confirmedRows, error: confirmError } = await client
       .from("events")
       .select("id,device_id,ts,type,payload,sync_seq")
+      .eq("user_id", profileId)
       .in("id", eventIds);
     if (confirmError) {
       throw new Error(`Supabase event confirmation failed: ${confirmError.message}`);
@@ -217,12 +218,11 @@ async function pushOutbox(
   return pushed;
 }
 
-async function pullPages(profileId: string): Promise<{
+async function pullPages(profileId: string, client: ReturnType<typeof getAccountDataClient>): Promise<{
   pulled: number;
   cursor: string;
 }> {
   const db = getLocalDb();
-  const client = getSupabaseClient();
   let cursor = await readCursor(profileId);
   let pulled = 0;
 
@@ -230,6 +230,7 @@ async function pullPages(profileId: string): Promise<{
     const { data, error } = await client
       .from("events")
       .select("id,device_id,ts,type,payload,sync_seq")
+      .eq("user_id", profileId)
       .gt("sync_seq", cursor)
       .order("sync_seq", { ascending: true })
       .limit(PAGE_SIZE);
@@ -241,34 +242,33 @@ async function pullPages(profileId: string): Promise<{
     const page = (data ?? []).map(parseRemoteEvent);
     if (page.length === 0) break;
 
-    const existing = await db.events
-      .where("profileId")
-      .equals(profileId)
-      .toArray();
-    const merged = mergeRemoteEvents(profileId, existing, page, cursor);
-
-    await db.transaction(
+    const merged = await db.transaction(
       "rw",
       db.events,
       db.outbox,
       db.syncStates,
+      db.preferences,
+      db.notebook,
       async () => {
-        for (const remoteEvent of merged.toAdd) {
-          await db.events.add({
+        const existing = await db.events.where("profileId").equals(profileId).toArray();
+        const merge = mergeRemoteEvents(profileId, existing, page, await readCursor(profileId));
+        const local = merge.toAdd.map((remoteEvent) => ({
             profileId,
             id: remoteEvent.id,
             device_id: remoteEvent.device_id,
             ts: remoteEvent.ts,
             type: remoteEvent.type,
             payload: remoteEvent.payload,
-          });
-        }
+        }));
+        await db.events.bulkAdd(local);
+        await projectAccountChanges(profileId, [...existing, ...local], local);
 
         await db.syncStates.put({
           profileId,
-          cursor: merged.cursor,
+          cursor: merge.cursor,
           lastSyncedAt: new Date().toISOString(),
         });
+        return merge;
       },
     );
 
@@ -294,8 +294,8 @@ async function runSync(profileId: string): Promise<SyncResult> {
   const { data, error } = await client.auth.getSession();
   if (error) throw new Error(`Supabase session check failed: ${error.message}`);
 
-  const userId = data.session?.user.id;
-  if (!userId) {
+  const session = data.session;
+  if (!session) {
     return {
       status: "signed_out",
       pushed: 0,
@@ -303,16 +303,24 @@ async function runSync(profileId: string): Promise<SyncResult> {
       cursor: await readCursor(profileId),
     };
   }
-  if (userId !== profileId) {
+  if (session.user.id !== profileId) {
     throw new Error("The active Supabase account does not match the sync profile.");
   }
 
-  const pushed = await pushOutbox(profileId);
-  const pulled = await pullPages(profileId);
+  // Bind these requests to the verified account session for the duration of the run.
+  const account = getAccountDataClient(session.access_token);
+  const before = await pullPages(profileId, account);
+  await seedLegacyAccountData(profileId);
+  const pushed = await pushOutbox(profileId, account);
+  const pulled = pushed ? await pullPages(profileId, account) : before;
+  const db = getLocalDb();
+  await db.transaction("rw", db.syncStates, async () => {
+    await db.syncStates.put({ profileId, cursor: await readCursor(profileId), lastSyncedAt: new Date().toISOString() });
+  });
   return {
     status: "synced",
     pushed,
-    pulled: pulled.pulled,
+    pulled: before.pulled + (pushed ? pulled.pulled : 0),
     cursor: pulled.cursor,
   };
 }

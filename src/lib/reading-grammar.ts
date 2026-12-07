@@ -1,0 +1,335 @@
+export type ReadingGrammarFocus = {
+  id: string;
+  title: string;
+  hint: string;
+  example: string;
+  question: string;
+  options: string[];
+  answer: number;
+};
+
+export const readingGrammarFocuses: ReadingGrammarFocus[] = [
+  {
+    id: "sentence-order",
+    title: "Thứ tự câu cơ bản",
+    hint: "Câu tiếng Anh thường theo thứ tự chủ ngữ → động từ → tân ngữ.",
+    example: "I made a short list.",
+    question: "Chọn câu theo đúng thứ tự chủ ngữ → động từ → tân ngữ.",
+    options: ["I made a short list.", "Made I a short list.", "I a short list made."],
+    answer: 0,
+  },
+  {
+    id: "adverb-position",
+    title: "Vị trí trạng từ tần suất",
+    hint: "Usually thường đứng trước động từ chính; với be, trạng từ đứng sau be.",
+    example: "I usually check the list before work.",
+    question: "Chọn câu có trạng từ usually ở vị trí tự nhiên.",
+    options: [
+      "I usually check the list before work.",
+      "I check usually the list before work.",
+      "I check the list usually before work.",
+    ],
+    answer: 0,
+  },
+  {
+    id: "place",
+    title: "Cụm chỉ nơi chốn",
+    hint: "Cụm nơi chốn thường đặt sau động từ và tân ngữ.",
+    example: "I left my keys by the door.",
+    question: "I left my keys ___ the door.",
+    options: ["by", "at", "on"],
+    answer: 0,
+  },
+  {
+    id: "time",
+    title: "Cụm chỉ thời gian",
+    hint: "Đặt cụm thời gian sau phần chính của câu để câu dễ hiểu.",
+    example: "I check the list before work.",
+    question: "I check the list ___ I leave home.",
+    options: ["before", "at", "on"],
+    answer: 0,
+  },
+  {
+    id: "days",
+    title: "Giới từ với thứ trong tuần",
+    hint: "Dùng on trước thứ hoặc ngày cụ thể.",
+    example: "I call my father on Sunday.",
+    question: "I call my father ___ Sunday.",
+    options: ["on", "in", "at"],
+    answer: 0,
+  },
+  {
+    id: "present-simple",
+    title: "Present Simple",
+    hint: "Dùng hiện tại đơn cho thói quen; he/she/it thường thêm -s/-es.",
+    example: "My sister works at home each day.",
+    question: "My sister ___ at home each day.",
+    options: ["works", "work", "is work"],
+    answer: 0,
+  },
+  {
+    id: "present-continuous",
+    title: "Present Continuous",
+    hint: "Dùng am/is/are + V-ing cho việc đang diễn ra.",
+    example: "I am making a short list now.",
+    question: "I ___ a short list now.",
+    options: ["am making", "make yesterday", "am make"],
+    answer: 0,
+  },
+  {
+    id: "present-perfect",
+    title: "Present Perfect",
+    hint: "Dùng have/has + V3 cho kết quả có liên hệ với hiện tại.",
+    example: "I have finished the list, so I can leave.",
+    question: "I have ___ the list, so I can leave.",
+    options: ["finished", "finish", "finishing"],
+    answer: 0,
+  },
+  {
+    id: "past-simple",
+    title: "Past Simple",
+    hint: "Dùng quá khứ đơn cho việc đã kết thúc ở thời điểm quá khứ.",
+    example: "I left my keys by the door yesterday.",
+    question: "I ___ my keys by the door yesterday.",
+    options: ["left", "leave", "leaves"],
+    answer: 0,
+  },
+  {
+    id: "future-will",
+    title: "Future with will",
+    hint: "Sau will dùng động từ nguyên mẫu.",
+    example: "I will check the list tomorrow.",
+    question: "I will ___ the list tomorrow.",
+    options: ["check", "checks", "checked"],
+    answer: 0,
+  },
+  {
+    id: "going-to",
+    title: "Be going to",
+    hint: "Dùng be going to + động từ nguyên mẫu cho dự định đã có.",
+    example: "I am going to check the list tonight.",
+    question: "I am going to ___ the list tonight.",
+    options: ["check", "checked", "checking"],
+    answer: 0,
+  },
+  {
+    id: "conditionals",
+    title: "Câu điều kiện loại 1",
+    hint: "If + hiện tại đơn, will + động từ nguyên mẫu cho khả năng có thể xảy ra.",
+    example: "If I have time, I will call my sister.",
+    question: "If I have time, I ___ my sister.",
+    options: ["will call", "called yesterday", "would call yesterday"],
+    answer: 0,
+  },
+  {
+    id: "passive",
+    title: "Passive Voice",
+    hint: "Câu bị động dùng be + V3; chọn be theo thì và chủ ngữ.",
+    example: "The door was locked before I left.",
+    question: "The door ___ before I left.",
+    options: ["was locked", "locked by me", "is locking"],
+    answer: 0,
+  },
+  {
+    id: "relative-clauses",
+    title: "Mệnh đề quan hệ",
+    hint: "Dùng who để nối thông tin bổ sung về người.",
+    example: "I spoke to the person who helped me.",
+    question: "I spoke to the person ___ helped me.",
+    options: ["who", "where", "when"],
+    answer: 0,
+  },
+  {
+    id: "connectors",
+    title: "Từ nối chỉ nhượng bộ",
+    hint: "Although + mệnh đề nêu điều trái với kết quả mong đợi.",
+    example: "Although I was late, I stayed calm.",
+    question: "___ I was late, I stayed calm.",
+    options: ["Although", "Because of", "As a result"],
+    answer: 0,
+  },
+  {
+    id: "hedging",
+    title: "Hedging",
+    hint: "It seems that giúp nêu nhận định thận trọng thay vì khẳng định tuyệt đối.",
+    example: "It seems that a short plan can help.",
+    question: "It ___ that a short plan can help.",
+    options: ["seems", "seem", "is seem"],
+    answer: 0,
+  },
+];
+
+const grammarVariations: Record<string, ReadingGrammarFocus[]> = {
+  conditionals: [
+    readingGrammarFocuses[11],
+    {
+      id: "conditionals",
+      title: "Zero Conditional",
+      hint: "If + hiện tại đơn, hiện tại đơn dùng cho quy luật hoặc kết quả thường đúng.",
+      example: "If I have time, I make a short list.",
+      question: "If I have time, I ___ a short list.",
+      options: ["make", "will made", "would make yesterday"],
+      answer: 0,
+    },
+    {
+      id: "conditionals",
+      title: "Second Conditional",
+      hint: "If + quá khứ đơn, would + động từ nguyên mẫu dùng cho giả định hiện tại.",
+      example: "If I had more time, I would call my sister.",
+      question: "If I had more time, I ___ my sister.",
+      options: ["would call", "will call", "called yesterday"],
+      answer: 0,
+    },
+    {
+      id: "conditionals",
+      title: "Third Conditional",
+      hint: "If + had + V3, would have + V3 nói về một việc đã không xảy ra trong quá khứ.",
+      example: "If I had left early, I would have caught the train.",
+      question: "If I had left early, I ___ the train.",
+      options: ["would have caught", "will catch", "would catch now"],
+      answer: 0,
+    },
+  ],
+  passive: [
+    readingGrammarFocuses[12],
+    {
+      id: "passive",
+      title: "Passive Voice · Hiện tại",
+      hint: "Bị động hiện tại đơn dùng am/is/are + V3.",
+      example: "The list is checked each day.",
+      question: "The list ___ each day.",
+      options: ["is checked", "checks", "is checking"],
+      answer: 0,
+    },
+    {
+      id: "passive",
+      title: "Passive Voice · Tương lai",
+      hint: "Bị động với will dùng will be + V3.",
+      example: "The room will be cleaned tomorrow.",
+      question: "The room will be ___ tomorrow.",
+      options: ["cleaned", "clean", "cleaning"],
+      answer: 0,
+    },
+    {
+      id: "passive",
+      title: "Passive Voice · Hiện tại hoàn thành",
+      hint: "Bị động hiện tại hoàn thành dùng has/have been + V3.",
+      example: "The room has been cleaned.",
+      question: "The room has been ___.",
+      options: ["cleaned", "cleaning", "clean"],
+      answer: 0,
+    },
+  ],
+  "relative-clauses": [
+    readingGrammarFocuses[13],
+    {
+      id: "relative-clauses",
+      title: "Mệnh đề quan hệ · Which",
+      hint: "Dùng which để nối thông tin về vật.",
+      example: "I used the list which helped me stay calm.",
+      question: "I used the list ___ helped me stay calm.",
+      options: ["which", "who", "where"],
+      answer: 0,
+    },
+    {
+      id: "relative-clauses",
+      title: "Mệnh đề quan hệ · Where",
+      hint: "Dùng where để nối thông tin về nơi chốn.",
+      example: "This is the room where we meet.",
+      question: "This is the room ___ we meet.",
+      options: ["where", "who", "which"],
+      answer: 0,
+    },
+    {
+      id: "relative-clauses",
+      title: "Mệnh đề quan hệ · That",
+      hint: "That có thể nối thông tin cần thiết về người hoặc vật.",
+      example: "This is the list that helps me.",
+      question: "This is the list ___ helps me.",
+      options: ["that", "where", "who"],
+      answer: 0,
+    },
+  ],
+  connectors: [
+    readingGrammarFocuses[14],
+    {
+      id: "connectors",
+      title: "Từ nối · Whereas",
+      hint: "Whereas nối hai ý để làm rõ điểm khác nhau.",
+      example: "I liked the plan, whereas my sister chose another way.",
+      question: "I liked the plan, ___ my sister chose another way.",
+      options: ["whereas", "although", "as a result"],
+      answer: 0,
+    },
+    {
+      id: "connectors",
+      title: "Từ nối · So that",
+      hint: "So that nêu mục đích; theo sau là một mệnh đề.",
+      example: "I wrote a note so that I would remember.",
+      question: "I wrote a note ___ I would remember.",
+      options: ["so that", "whereas", "although"],
+      answer: 0,
+    },
+    {
+      id: "connectors",
+      title: "Từ nối · As a result",
+      hint: "As a result đứng trước kết quả của một việc.",
+      example: "The road was busy. As a result, we arrived late.",
+      question: "The road was busy. ___, we arrived late.",
+      options: ["As a result", "Although", "Whereas"],
+      answer: 0,
+    },
+  ],
+  hedging: [
+    readingGrammarFocuses[15],
+    {
+      id: "hedging",
+      title: "Làm rõ ý · What I mean is",
+      hint: "What I mean is that giúp giải thích lại một ý cho rõ hơn.",
+      example: "What I mean is that a short plan can help.",
+      question: "What I mean ___ that a short plan can help.",
+      options: ["is", "are", "does"],
+      answer: 0,
+    },
+    {
+      id: "hedging",
+      title: "Nêu góc nhìn · From my point of view",
+      hint: "From my point of view giúp nêu ý kiến cá nhân một cách rõ ràng.",
+      example: "From my point of view, a short plan can help.",
+      question: "From my point of ___, a short plan can help.",
+      options: ["view", "think", "opinion of"],
+      answer: 0,
+    },
+    {
+      id: "hedging",
+      title: "Thuật lại lời nói · Said",
+      hint: "Dùng said + that + mệnh đề để thuật lại lời nói.",
+      example: "She said that the short plan could help.",
+      question: "She ___ that the short plan could help.",
+      options: ["said", "told me", "asked me"],
+      answer: 0,
+    },
+    {
+      id: "hedging",
+      title: "Thuật lại lời nói · Told",
+      hint: "Dùng told + người nghe + that + mệnh đề.",
+      example: "He told me that the room was ready.",
+      question: "He ___ me that the room was ready.",
+      options: ["told", "said to", "asked"],
+      answer: 0,
+    },
+  ],
+};
+
+export function getReadingGrammarFocus(passageId: string): ReadingGrammarFocus {
+  const passageNumber = Number(passageId.replace(/^R-/, ""));
+  if (!Number.isInteger(passageNumber) || passageNumber < 1) {
+    throw new Error(`Invalid reading passage ID: ${passageId}`);
+  }
+  const index = (passageNumber - 1) % readingGrammarFocuses.length;
+  const focus = readingGrammarFocuses[index];
+  const variations = grammarVariations[focus.id];
+  return variations
+    ? variations[Math.floor((passageNumber - 1) / readingGrammarFocuses.length) % variations.length]
+    : focus;
+}

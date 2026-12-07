@@ -23,7 +23,7 @@ const scenarios = {
   },
 };
 type Message = { role: "assistant" | "user"; content: string };
-type TalkMode = Exclude<ConversationMode, "speaking">;
+type TalkMode = Exclude<ConversationMode, "speaking" | "generate">;
 
 export default function ConversationPage() {
   const [level, setLevel] = useState<"basic" | "intermediate" | "advanced">("basic");
@@ -103,6 +103,7 @@ export default function ConversationPage() {
     const recordingId = await saveRecording(profileId, exerciseId, capture.blob, capture.onset, {
       module: `conversation-${mode}`, duration: capture.duration, longest: capture.longest,
       pauses: capture.pauses, completeSentence: false,
+      criterion: mode === "mission" ? "workplace_confirm" : mode === "coach" ? "interaction" : "interaction",
     });
     setLearnerSeconds((seconds) => seconds + capture.duration);
     if (!useAi || !enabledRef.current || controller.signal.aborted) return;
@@ -184,7 +185,7 @@ export default function ConversationPage() {
         <button type="button" className="button button-outline" onClick={() => localBranch(0)}>Nói thêm chi tiết</button>
         <button type="button" className="button button-outline" onClick={() => localBranch(1)}>Nêu phương án khác</button>
       </div>}
-      {reply && mode === "coach" && <p lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
+      {reply && mode === "coach" && <p data-clarity-mask="true" lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
       <button type="button" className="button button-outline" onClick={() => {
         active.current?.abort();
         setEnded(true);

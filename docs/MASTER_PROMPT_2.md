@@ -1,5 +1,7 @@
 # EnVi Speak — MASTER PROMPT 2
 
+AI Speaking, quyền truy cập AI server và Hồ sơ B2 áp dụng đặc tả mới trong [MASTER PROMPT 3](MASTER_PROMPT_3.md).
+
 ## 1. Mục tiêu
 
 EnVi Speak là ứng dụng luyện nói tiếng Anh A2–B1–B2 trên web và mobile. Cốt lõi là luyện nói nhiều hơn, phản hồi rõ ràng, ít dịch trong đầu, ít áp lực và có thể tiếp tục bằng luồng không AI.
@@ -106,11 +108,12 @@ Luồng chuẩn:
 
 Thứ tự ưu tiên:
 
-1. `SpeechRecognition` của trình duyệt khi hỗ trợ.
-2. Groq Whisper ở chế chế Luyện với AI.
-3. Nhập tay, dán, đọc chính tả hoặc copy lệnh AI ngoài.
+1. Whisper chạy trên máy sau lần tải mô hình.
+2. Groq Whisper ở chế độ Luyện với AI cho chủ sở hữu đã đăng nhập.
+3. `SpeechRecognition` của trình duyệt khi có bản chép.
+4. Nhập tay, dán, đọc chính tả hoặc copy lệnh AI ngoài.
 
-Groq STT dùng endpoint `/api/conversation`, model `whisper-large-v3-turbo`. STT đã bỏ gate Supabase bắt buộc để có thể chạy khi người dùng không đăng nhập nhưng máy chủ vẫn có Groq key. Lượt AI feedback vẫn qua API và `ai-router`.
+Groq STT dùng endpoint `/api/conversation`, model `whisper-large-v3-turbo`. Server kiểm phiên Supabase và UUID chủ sở hữu cho cả Groq STT và lượt góp ý. Khách dùng Whisper trên máy hoặc Tự đối chiếu. [Cấu hình AI Speaking](AI_SPEAKING_DEPLOYMENT.md)
 
 Nếu API trả thiếu key, 400, 429, 503, JSON hỏng, timeout hoặc chưa đăng nhập:
 

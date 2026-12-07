@@ -10,6 +10,8 @@ import { northStar } from "@/lib/north-star";
 import { cloudChanged } from "@/lib/account-data";
 import { speakingTopics } from "@/lib/speaking-topics";
 import { useSyncAccount } from "@/components/sync-runtime";
+import { gateConfirmed } from "@/components/b2-evidence";
+import { b2Criteria } from "@/lib/b2-assessment";
 
 interface ProgressData {
   completedCount: number;
@@ -20,6 +22,7 @@ interface ProgressData {
   notebookCount: number;
   completedTopics: number;
   sessionsInWeek: number;
+  confirmedGates: number;
   sessions: { id: string; ts: string; topic: string; level: string }[];
 }
 
@@ -56,6 +59,7 @@ export function ProgressDashboard() {
           notebookCount: notebook.length,
           completedTopics: topicIds.size,
           sessionsInWeek,
+          confirmedGates: b2Criteria.filter(({ id }) => gateConfirmed(id, events)).length,
           sessions: events
             .filter(({ type }) => type === "ai_speaking_session_completed")
             .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 10)
@@ -93,6 +97,7 @@ export function ProgressDashboard() {
         <h1>Tiến bộ</h1>
       </section>
       <p>{user?.email ? `Hồ sơ: ${user.email}` : "Hồ sơ học trên thiết bị này"}</p>
+      {data && <p><Link href="/milestones">Hồ sơ B2</Link> · {data.confirmedGates}/5 cổng đủ bằng chứng theo các phiên mới</p>}
       {data && <section className="sentence-card">
         <h2>Thời gian nói</h2>
         <dl>

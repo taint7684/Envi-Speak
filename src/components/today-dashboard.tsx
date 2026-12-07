@@ -8,12 +8,15 @@ import { getLocalDb, getLocalSentences } from "@/lib/db";
 import { getActiveProfileId, getLearnerProfile } from "@/lib/profile";
 import { getReviewProgress } from "@/lib/reviews";
 import { northStar } from "@/lib/north-star";
+import { suggestedSpeakingReview, suggestedTaskReview } from "@/lib/b2-speaking";
+import { speakingTopics } from "@/lib/speaking-topics";
 
 interface TodayData {
   plan: DayPlan;
   completedCount: number;
   total: number;
   study: ReturnType<typeof northStar>;
+  speaking: { href: string; label: string };
 }
 
 export function TodayDashboard() {
@@ -27,7 +30,19 @@ export function TodayDashboard() {
       const profile = await getLearnerProfile(profileId);
       const progress = await getReviewProgress(profileId);
       const sentences = await getLocalSentences();
-      const study = northStar(await getLocalDb().events.where("profileId").equals(profileId).toArray());
+      const events = await getLocalDb().events.where("profileId").equals(profileId).toArray();
+      const study = northStar(events);
+      const review = suggestedSpeakingReview(events);
+      const taskReview = suggestedTaskReview(events);
+      const speaking = review ? {
+        href: `/ai-speaking?${new URLSearchParams({ topic: review.topic, level: String(review.level), review: review.id, slot: String(review.slot) })}`,
+        label: `Ôn nói · ${speakingTopics.find(({ id }) => id === review.topic)?.title ?? "Chủ đề đã luyện"}`,
+      } : taskReview ? {
+        href: `/ai-speaking?${new URLSearchParams({ task: taskReview.task, index: String(taskReview.index), scene: String(taskReview.scene), review: taskReview.id, slot: String(taskReview.slot) })}`,
+        label: taskReview.task === "workplace" ? "Ôn tình huống BA/IT đã luyện" : "Ôn bài độc thoại đã luyện",
+      } : study.dayIndex > 42 ? { href: "/ai-speaking?task=fluency", label: "Luyện phản xạ 10 phút" }
+        : study.dayIndex > 14 ? { href: "/ai-speaking?task=workplace", label: "Luyện một tình huống BA/IT" }
+        : { href: "/ai-speaking", label: "Luyện nói một chủ đề quen" };
       const plan = getDayPlan(
         study.dayIndex,
         {
@@ -48,6 +63,7 @@ export function TodayDashboard() {
           completedCount: sentences.filter((sentence) => progress.completedSentenceIds.includes(sentence.id)).length,
           total: sentences.length,
           study,
+          speaking,
         });
       }
     };
@@ -69,6 +85,7 @@ export function TodayDashboard() {
       <section className="welcome-row">
         <h1>Hôm nay</h1>
       </section>
+      {data && <p><Link href={data.speaking.href}>{data.speaking.label}</Link></p>}
 
       <section className="hero-card">
         <div className="hero-copy">

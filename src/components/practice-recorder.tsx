@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Mic, Square } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSpeechMetrics } from "@/hooks/useSpeechMetrics";
@@ -133,6 +133,11 @@ export function PracticeRecorder({ cue, onSave, maxSeconds, pauseHints, silent, 
     return combined;
   }
 
+  const stopTimedTurn = useEffectEvent(() => {
+    capturedTranscriptRef.current = stopLiveTranscript();
+    stop();
+  });
+
   useEffect(() => { onStatus?.(status === "listening" ? "recording" : status === "recorded" ? "recorded" : status === "processing" ? "processing" : "idle"); }, [status, onStatus]);
   useEffect(() => {
     if (speech.error === "no-speech") onNoSpeech?.();
@@ -181,14 +186,11 @@ export function PracticeRecorder({ cue, onSave, maxSeconds, pauseHints, silent, 
     const tick = () => {
       const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
       setRemaining(seconds);
-      if (seconds === 0) {
-        capturedTranscriptRef.current = stopLiveTranscript();
-        stop();
-      }
+      if (seconds === 0) stopTimedTurn();
     };
     const timer = window.setInterval(tick, 150);
     return () => window.clearInterval(timer);
-  }, [maxSeconds, status, stop, cueReady]);
+  }, [maxSeconds, status, cueReady]);
 
   async function save() {
     if (!speech.recordingBlob || state === "saving" || state === "saved") return;

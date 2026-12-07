@@ -3,6 +3,7 @@ import { createUuid, getDeviceId, getLocalDb } from "@/lib/db";
 export type SpeakingCriterion =
   | "monologue"
   | "interaction"
+  | "workplace"
   | "workplace_progress"
   | "workplace_requirements"
   | "workplace_confirm"

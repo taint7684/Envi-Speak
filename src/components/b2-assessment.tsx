@@ -1,11 +1,13 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { cloudChanged, saveAccountPreference } from "@/lib/account-data";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
-import { getLocalDb } from "@/lib/db";
-import { saveAccountPreference } from "@/lib/account-data";
+import { getLocalDb, type LocalEvent } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import { getRecording, saveRecording } from "@/lib/recordings";
+import { EvidenceList, ListenerEvidence, gateConfirmed, readGateEvidence } from "@/components/b2-evidence";
 import { b2Criteria, b2Readiness, type B2Criterion, type B2Result } from "@/lib/b2-assessment";
 
 const milestones = [1, 30, 60, 90, 135, 180];
@@ -125,6 +127,7 @@ function CriterionForm({ criterion, value, onStore }: {
 }
 
 export function B2Assessment() {
+  const [evidence, setEvidence] = useState<LocalEvent[]>([]);
   const [milestone, setMilestone] = useState(180);
   const [selected, setSelected] = useState(0);
   const [results, setResults] = useState<Record<string, B2Result>>({});
@@ -134,14 +137,18 @@ export function B2Assessment() {
   const criterion = b2Criteria[selected];
   useEffect(() => {
     let active = true;
-    void getActiveProfileId().then(async (id) => {
+    const load = () => void getActiveProfileId().then(async (id) => {
       const rows = await getLocalDb().preferences.where("profileId").equals(id).toArray();
+      const gateRows = await readGateEvidence(id);
       if (!active) return;
+      setEvidence(gateRows);
       setProfile(id);
       setResults(Object.fromEntries(rows.filter(({ key }) => key.startsWith("b2-assessment:")).map(({ key, value }) => [key, value as B2Result])));
       setReady(true);
     }).catch(() => { if (active) setLoadError(true); });
-    return () => { active = false; };
+    load();
+    window.addEventListener(cloudChanged, load);
+    return () => { active = false; window.removeEventListener(cloudChanged, load); };
   }, []);
 
   async function store(key: string, value: B2Result) {
@@ -150,9 +157,12 @@ export function B2Assessment() {
   }
 
   const key = prefix(milestone) + criterion.id;
+  const selectedEvidence = evidence.filter(({ payload }) => payload.gate === criterion.id);
+  const practiceUrl = criterion.id === "interaction" ? "/conversation" : `/ai-speaking?task=${criterion.id}`;
   return <section className="page-stack" aria-label="Cổng đánh giá B2">
     <div className="sentence-card speaking-form">
       <h2>Cổng đánh giá B2</h2>
+      <p>Hồ sơ B2 · Xác nhận bằng bản ghi và checklist. Các phép đo thời gian và tốc độ là ước tính.</p>
       <p>Lộ trình A2 → B1 → B2</p>
       <label>Mốc đánh giá <select value={milestone} onChange={(event) => setMilestone(Number(event.target.value))}>
         {milestones.map((value) => <option key={value} value={value}>{value === 1 ? "Baseline" : `Ngày ${value}`}</option>)}
@@ -163,11 +173,15 @@ export function B2Assessment() {
           return <button className={selected === index ? "button button-primary" : "button button-outline"} key={item.id}
             type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
             <span>{item.title}</span>
-            <small>{saved?.checkedAt && b2Readiness(item, saved) ? "Đủ bằng chứng" : saved ? "Đang bổ sung" : "Chưa đánh giá"}</small>
+            <small>{gateConfirmed(item.id, evidence) ? "Đủ bằng chứng"
+              : saved || evidence.some(({ payload }) => payload.gate === item.id) ? "Đang tích lũy" : "Chưa bắt đầu"}</small>
           </button>;
         })}
       </div>
     </div>
+    {criterion.id !== "intelligibility" && <p><Link href={practiceUrl}>Mở bài luyện {criterion.title.toLowerCase()}</Link></p>}
+    {criterion.id === "intelligibility" && ready && <ListenerEvidence onSaved={() => void readGateEvidence(profile).then(setEvidence)} />}
+    {selectedEvidence.length > 0 && <section className="sentence-card"><h3>Bằng chứng đã lưu</h3><EvidenceList rows={selectedEvidence} /></section>}
     {ready ? <CriterionForm key={key} criterion={criterion} value={results[key] ?? empty} onStore={(value) => store(key, value)} />
       : <p role="status">{loadError ? "Bạn có thể tải lại trang để mở bằng chứng." : "Đang mở bằng chứng…"}</p>}
   </section>;

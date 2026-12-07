@@ -4,11 +4,16 @@ import { useEffect, useState } from "react";
 import { getLocalDb, type NotebookItem } from "@/lib/db";
 import { getActiveProfileId } from "@/lib/profile";
 import { cloudChanged, saveNotebookItems } from "@/lib/account-data";
+import { topSpeakingErrors } from "@/lib/b2-speaking";
+import { PracticeRecorder } from "@/components/practice-recorder";
+import { saveRecording } from "@/lib/recordings";
 
 export default function NotebookPage() {
   const [tab, setTab] = useState<"vocab" | "error">("vocab");
   const [items, setItems] = useState<NotebookItem[]>([]);
   const [status, setStatus] = useState("");
+  const [top, setTop] = useState<ReturnType<typeof topSpeakingErrors>>([]);
+  const [practicing, setPracticing] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -43,7 +48,11 @@ export default function NotebookPage() {
         rows.push(item);
         seen.set(key, item);
       }
-      if (active) setItems(rows);
+      const events = await db.events.where("profileId").equals(profileId).toArray();
+      if (active) {
+        setItems(rows);
+        setTop(topSpeakingErrors(events));
+      }
       }).catch(() => { if (active) setStatus("Chưa mở được Sổ tay."); });
     }
     load();
@@ -75,6 +84,10 @@ export default function NotebookPage() {
       <button type="button" className="button button-outline" aria-pressed={tab === "error"} onClick={() => setTab("error")}>Lỗi thường gặp</button>
     </div>
     {status && <p role="status">{status}</p>}
+    {tab === "error" && top.length > 0 && <section className="sentence-card">
+      <h2>5 điểm cần luyện lại nhiều nhất</h2>
+      <ol>{top.map(({ content, attempts }) => <li key={content}><span lang="en">{content}</span> · {attempts.size} lượt</li>)}</ol>
+    </section>}
     {visible.length === 0 && <section className="sentence-card"><p>Chưa có mục nào trong mục này.</p></section>}
     <div className="notebook-list">
       {visible.map((item) => <article className="sentence-card notebook-item" key={item.id}>
@@ -87,13 +100,17 @@ export default function NotebookPage() {
           <button type="button" className="button button-outline" onClick={() => void updateStatus(item, "review")}>Cần ôn</button>
           <button type="button" className="button button-outline" onClick={() => void updateStatus(item, "known")}>Đã thuộc</button>
           <button type="button" className="button button-primary" onClick={() => {
-            window.speechSynthesis?.cancel();
-            const text = item.sourceSentence || item.content;
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = "en-US";
-            window.speechSynthesis?.speak(utterance);
+            setPracticing((current) => current === item.id ? "" : item.id);
           }}>Luyện lại nhanh</button>
         </div>
+        {practicing === item.id && <PracticeRecorder cue={item.sourceSentence || item.content} onSave={async (turn) => {
+          const profile = await getActiveProfileId();
+          if (profile !== item.profileId) return;
+          await saveRecording(profile, `notebook:${item.id}`, turn.blob, turn.onset, {
+            module: "notebook", duration: turn.duration, pauses: turn.pauses,
+          });
+          setStatus("Đã lưu lượt nói trong Sổ tay.");
+        }} />}
       </article>)}
     </div>
   </div>;

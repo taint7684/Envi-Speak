@@ -216,13 +216,13 @@ export function useSpeechMetrics(draftKey?: string) {
         analyserRef.current = analyser;
 
         const mimeType = [
-          "audio/mp4",
           "audio/webm;codecs=opus",
+          "audio/mp4",
           "audio/webm",
         ].find((candidate) => MediaRecorder.isTypeSupported(candidate));
         const recorder = new MediaRecorder(
           stream,
-          mimeType ? { mimeType } : undefined,
+          { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 32000 },
         );
         recorderRef.current = recorder;
         recorder.ondataavailable = (event) => {
@@ -297,7 +297,7 @@ export function useSpeechMetrics(draftKey?: string) {
             const latency = detectorRef.current.observe(rms, performance.now());
             if (latency !== null) {
               speakingDetectedRef.current = true;
-              if (cueWasSpoken) {
+              if (cueWasSpoken || cueText === null) {
                 onsetRef.current = latency;
                 setOnsetLatencyMs(latency);
               }

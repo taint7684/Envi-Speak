@@ -24,7 +24,7 @@ test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("Could you give me an example?");
   await page.getByLabel("Ghi chú hoặc cụm để ôn").fill("check what a requirement means");
   await page.getByRole("button", { name: "Lưu để ôn" }).click();
-  await expect(page.getByRole("status")).toHaveText("Đã lưu vào ghi chú ôn tập.");
+  await expect(page.getByRole("status")).toContainText("Đã lưu vào ghi chú ôn tập.");
   await page.reload();
   await topic.selectOption("8");
   await level.selectOption("2");
@@ -135,36 +135,18 @@ test("AI gặp lỗi hoặc timeout chuyển về luồng tự đối chiếu", 
   await page.goto("/ai-speaking");
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I need to check the requirement.");
+  await page.getByLabel("Tôi đã soát bản chép").check();
   await page.getByRole("button", { name: "Nhận góp ý" }).click();
   await expect(page.getByText(/không nhận được phản hồi|chuyển sang Tự đối chiếu|bạn có thể/i).first()).toBeVisible({ timeout: 12_000 });
 });
 
-test("AI STT Groq chạy không cần session Supabase và giữ bản ghi", async ({ page }) => {
-  let sttRequestWithoutAuthorization = false;
-  await page.route("**/api/conversation", async (route) => {
-    const request = route.request();
-    if (request.method() === "POST" && request.postDataBuffer()) {
-      sttRequestWithoutAuthorization = !request.headers().authorization;
-      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ text: "I need to clarify the requirement." }) });
-      return;
-    }
-    await route.abort();
+test("Groq STT refuses a guest before processing audio", async ({ request }) => {
+  const response = await request.post("/api/conversation", {
+    multipart: { enabled: "true", audio: { name: "turn.wav", mimeType: "audio/wav", buffer: Buffer.from("audio") } },
   });
-  await page.goto("/ai-speaking");
-  await page.getByRole("button", { name: "Luyện với AI" }).click();
-  const result = await page.evaluate(async () => {
-    const form = new FormData();
-    form.append("enabled", "true");
-    form.append("audio", new Blob(["audio"], { type: "audio/webm" }), "turn.webm");
-    const response = await fetch("/api/conversation", { method: "POST", body: form });
-    return (await response.json()) as { text?: string };
-  });
-  expect(result.text).toBe("I need to clarify the requirement.");
-  await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill(result.text || "");
-  await expect(page.getByLabel("Bạn đã nói — có thể sửa trực tiếp")).toHaveValue("I need to clarify the requirement.");
-  expect(sttRequestWithoutAuthorization).toBe(true);
+  expect(response.status()).toBe(403);
+  expect(await response.json()).toMatchObject({ fallback: true, reason: "unauthorized" });
 });
-
 test("AI 429 và JSON hỏng đều fallback không mất bản chép", async ({ page }) => {
   await page.route("**/api/conversation", async (route) => {
     const body = route.request().postData();
@@ -178,6 +160,7 @@ test("AI 429 và JSON hỏng đều fallback không mất bản chép", async ({
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   const field = page.getByLabel("Bạn đã nói — có thể sửa trực tiếp");
   await field.fill("I need to confirm the requirement.");
+  await page.getByLabel("Tôi đã soát bản chép").check();
   await page.getByRole("button", { name: "Nhận góp ý" }).click();
   await expect(field).toHaveValue("I need to confirm the requirement.");
   await expect(page.getByRole("button", { name: "Tự đối chiếu" })).toBeVisible({ timeout: 12_000 });
@@ -214,6 +197,8 @@ test("Luyện thường đủ 5 câu, copy, lưu Sổ tay chống trùng và tó
   }
 
   await expect(page.getByRole("heading", { name: "Tóm tắt buổi luyện" })).toBeVisible();
+  await page.goto("/progress");
+  await expect(page.getByRole("heading", { name: "Buổi AI Speaking gần đây" })).toBeVisible();
   await page.goto("/notebook");
   await expect(page.getByRole("heading", { name: "Sổ tay" })).toBeVisible();
   await page.getByRole("button", { name: "Từ vựng mới" }).click();
@@ -253,6 +238,7 @@ test("Luyện với AI chép thành công và JSON hỏng được fallback", as
   await page.goto("/ai-speaking");
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I need to check the requirement.");
+  await page.getByLabel("Tôi đã soát bản chép").check();
   await page.getByRole("button", { name: "Nhận góp ý" }).click();
   await expect(page.getByRole("heading", { name: "Góp ý ngắn" })).toBeVisible();
   await expect(page.getByText("Could you clarify the requirement?", { exact: true })).toBeVisible();

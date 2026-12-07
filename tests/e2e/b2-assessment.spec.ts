@@ -34,7 +34,8 @@ test("B2 assessment saves microphone evidence and listener notes separately", as
   for (const box of await page.getByRole("checkbox").all()) await box.check();
   await page.getByLabel("Bằng chứng từ người đối thoại hoặc người nghe").fill("The conversation partner confirmed the examples.");
   await page.getByRole("button", { name: "Lưu kết quả" }).click();
-  await expect(page.getByRole("button", { name: /Tương tác đời sống.*Đủ bằng chứng/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Tương tác đời sống.*Đang tích lũy/ })).toBeVisible();
+  await expect(page.getByText("Đủ tiêu chí theo bằng chứng đã lưu")).toBeVisible();
   await page.reload();
   await open.click();
   await expect(page.locator('audio[aria-label="Bản ghi bằng chứng"]')).toBeVisible();

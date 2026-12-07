@@ -8,6 +8,7 @@ import { askAi, transcribeWithAi } from "@/lib/ai-client";
 import { connectionLost } from "@/components/connection-gate";
 import type { ConversationMode } from "@/lib/ai-router";
 import { appendEvent } from "@/lib/db";
+import { InteractionEvidence } from "@/components/b2-evidence";
 import missions from "../../../data/missions.json";
 
 const scenarios = {
@@ -23,9 +24,10 @@ const scenarios = {
   },
 };
 type Message = { role: "assistant" | "user"; content: string };
-type TalkMode = Exclude<ConversationMode, "speaking" | "generate">;
+type TalkMode = Exclude<ConversationMode, "speaking" | "generate" | "explain">;
 
 export default function ConversationPage() {
+  const [recordingIds, setRecordingIds] = useState<string[]>([]);
   const [level, setLevel] = useState<"basic" | "intermediate" | "advanced">("basic");
   const [mode, setMode] = useState<TalkMode>("free");
   const [missionIndex, setMissionIndex] = useState(0);
@@ -106,6 +108,7 @@ export default function ConversationPage() {
       criterion: mode === "mission" ? "workplace_confirm" : mode === "coach" ? "interaction" : "interaction",
     });
     setLearnerSeconds((seconds) => seconds + capture.duration);
+    if (mode === "free") setRecordingIds((ids) => [...ids, recordingId]);
     if (!useAi || !enabledRef.current || controller.signal.aborted) return;
     const timeout = window.setTimeout(() => controller.abort("timeout"), 8000);
     setNotice("Đang chuẩn bị lượt tiếp theo…");
@@ -148,6 +151,7 @@ export default function ConversationPage() {
   const total = learnerSeconds + partnerSeconds;
   return <div className="page-stack">
     <h1>Free Talk AI</h1>
+    {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
     <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
     <div className="sentence-actions">
       {(["free", "coach", "mission"] as const).map((value, index) =>

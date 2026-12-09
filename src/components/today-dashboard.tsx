@@ -117,7 +117,7 @@ export function TodayDashboard() {
   const progressPct = data.total > 0 ? Math.round((data.completedCount / data.total) * 100) : 0;
 
   return (
-    <div className="page-stack today-page">
+    <div className="layout-wide page-stack today-page">
       <section className="welcome-row">
         <h1>Hôm nay</h1>
         <p className="lede">Một việc chính hôm nay: {data.speaking.label.toLowerCase()}. Bắt đầu ngay, không cần chuẩn bị nhiều.</p>

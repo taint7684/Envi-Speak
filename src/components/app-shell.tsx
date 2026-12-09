@@ -113,7 +113,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <div className="app-frame">
+    <div className="app-frame flex min-h-screen w-full bg-background">
       <ServiceWorkerRegistration />
       <ClarityConsent />
 

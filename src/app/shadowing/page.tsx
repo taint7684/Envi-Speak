@@ -159,12 +159,16 @@ export default function ShadowingPage() {
               <CardTitle>Dùng video YouTube</CardTitle>
             </CardHeader>
             <CardContent>
-              <form onSubmit={(event) => { event.preventDefault(); void openVideo(); }}>
-                <Select label="Link YouTube" value={link} onChange={(event) => setLink(event.target.value)}>
-                  <option value="">Dán link YouTube vào đây</option>
-                </Select>
-                <Button type="submit" variant="outline">Mở video</Button>
-              </form>
+                <form onSubmit={(event) => { event.preventDefault(); void openVideo(); }}>
+                  <input
+                    type="text"
+                    placeholder="Dán link YouTube vào đây"
+                    value={link}
+                    onChange={(event) => setLink(event.target.value)}
+                    className="w-full min-h-[44px] px-3 py-1 rounded-xl border border-line bg-page text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal-600 focus:ring-1 focus:ring-teal-600"
+                  />
+                  <Button type="submit" variant="outline">Mở video</Button>
+                </form>
               {notice && <p className="shadowing-notice" role="status">{notice}</p>}
               {videoId ? (
                 <div>

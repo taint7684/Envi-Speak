@@ -156,8 +156,7 @@ a:focus-visible {
 .app-frame {
   display: flex;
   min-height: 100vh;
-  max-width: 1600px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .sidebar {
@@ -170,6 +169,8 @@ a:focus-visible {
   padding: 29px 18px 17px;
   border-right: 1px solid var(--line);
   background: var(--surface);
+  flex-shrink: 0;
+  top: 0;
 }
 
 .brand,
@@ -451,16 +452,22 @@ a, [role="link"] {
 }
 
 .main-content {
-  width: min(100%, 1120px);
+  flex: 1;
+  width: 100%;
   min-height: calc(100vh - 72px);
-  padding: 32px 52px 64px;
-  margin: 0 auto;
+  padding: 1.5rem 2rem 4rem;
+  overflow-y: auto;
+  margin-left: 252px;
 }
 
 .page-stack {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 .welcome-row {
@@ -3487,9 +3494,9 @@ p {
 
 .practice-layout-body {
   flex: 1;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
+  min-height: 0;
 }
 
 .practice-layout-left,
@@ -3518,6 +3525,8 @@ p {
   padding: 12px 20px 24px;
   background: var(--page);
   border-top: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
@@ -4295,3 +4304,50 @@ p {
 .practice-layout-footer { position: sticky; bottom: 0; transform: none; opacity: 1; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--page); }
 .practice-layout-footer-inner { max-width: none; flex-wrap: wrap; }
 .practice-layout *[class*="scroll"], .practice-layout-left > *, .practice-layout-right > * { max-height: none; }
+
+/* ==== Master Prompt 5: Layout tổng đồng nhất ==== */
+.layout-wide {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Today: nút Bắt đầu to, nổi bật */
+.today-start-button {
+  min-width: 220px;
+  min-height: 56px;
+  font-size: 19px;
+  font-weight: 700;
+  padding-inline: 24px;
+}
+
+/* Today: khoảng cách "X / Y câu" rõ ràng */
+.today-progress-value {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Error / Loading: không đỏ, nút rõ ràng */
+.error-page, .loading-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+/* Mobile: reset margin-left main-content khi sidebar ẩn */
+@media (max-width: 680px) {
+  .main-content { margin-left: 0; }
+  .main-column { margin-left: 0; }
+}
+
+/* Reading: khung đọc rộng trên desktop */
+.reading-passage-card,
+.reading-questions-card,
+.reading-summary-card {
+  width: 100%;
+  max-width: 800px;
+}

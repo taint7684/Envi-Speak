@@ -1,9 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { Layers, MessageSquare, BookOpen, RotateCcw } from "lucide-react";
-import { arrangeChunks, b2Grammar, completedSentence, normalizeGrammarAnswer, sentenceLayers, tenses, type GrammarLesson } from "@/lib/spoken-grammar";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
+import { Layers, MessageSquare, BookOpen, RotateCcw, Check, X, Mic, Volume2 } from "lucide-react";
+import { arrangeChunks, b2Grammar, completedSentence, normalizeGrammarAnswer, sentenceLayers, tenses, type GrammarLesson, type VietnameseMistake, type DialogueLine } from "@/lib/spoken-grammar";
 import { appendGrammarAttempt } from "@/lib/word-status";
+import { getReviewProgress } from "@/lib/reviews";
+import { getActiveProfileId } from "@/lib/profile";
+import { appendEvent } from "@/lib/db";
+import { PracticeLayout } from "@/components/layout/practice-layout";
 
 type Section = "build" | "tenses" | "b2";
 const sections = [
@@ -51,11 +59,11 @@ function BuildSentence({ layerIndex }: { layerIndex: number }) {
       <span>{checked ? "Bạn có thể sửa đáp án rồi chấm lại." : "Hoàn thành các câu rồi kiểm tra cùng lúc."}</span>
     </div>
     <div className="sentence-actions">
-      <button type="button" className="button button-primary" disabled={answeredCount === 0}
-        onClick={checkAll}>{checked ? "Chấm lại toàn bộ" : bottom ? "Kiểm tra kết quả 50 câu" : "Kiểm tra 50 câu"}</button>
-      {bottom && <button type="button" className="button button-outline" onClick={resetAll}>
+      <Button type="button" variant="default" disabled={answeredCount === 0}
+        onClick={checkAll}>{checked ? "Chấm lại toàn bộ" : bottom ? "Kiểm tra kết quả 50 câu" : "Kiểm tra 50 câu"}</Button>
+      {bottom && <Button type="button" variant="outline" onClick={resetAll}>
         <RotateCcw size={16} aria-hidden="true" /> Làm lại 50 câu
-      </button>}
+      </Button>}
     </div>
   </div>;
 
@@ -123,6 +131,8 @@ function BuildSentence({ layerIndex }: { layerIndex: number }) {
 function Lesson({ lesson }: { lesson: GrammarLesson }) {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [checked, setChecked] = useState(false);
+  const [showTheory, setShowTheory] = useState(true);
+  const [speakingDone, setSpeakingDone] = useState(false);
   const answeredCount = lesson.questions.filter((question, index) => {
     const answer = answers[index] ?? "";
     return question.mode === "fill" ? answer.trim().length > 0 : answer.length > 0;
@@ -189,92 +199,157 @@ function Lesson({ lesson }: { lesson: GrammarLesson }) {
       <span>{checked ? "Bạn có thể sửa đáp án rồi chấm lại." : "Làm các dạng bài theo thứ tự hoặc chọn câu bất kỳ."}</span>
     </div>
     <div className="sentence-actions">
-      <button type="button" className="button button-primary" disabled={answeredCount === 0}
-        onClick={checkAnswers}>{checked ? "Chấm lại toàn bộ" : bottom ? `Kiểm tra kết quả ${lesson.questions.length} câu` : `Kiểm tra ${lesson.questions.length} câu`}</button>
-      {bottom && <button type="button" className="button button-outline" onClick={resetAll}>
+      <Button type="button" variant="default" disabled={answeredCount === 0}
+        onClick={checkAnswers}>{checked ? "Chấm lại toàn bộ" : bottom ? `Kiểm tra kết quả ${lesson.questions.length} câu` : `Kiểm tra ${lesson.questions.length} câu`}</Button>
+      {bottom && <Button type="button" variant="outline" onClick={resetAll}>
         <RotateCcw size={16} aria-hidden="true" /> Làm lại
-      </button>}
+      </Button>}
     </div>
   </div>;
 
-  return <div className="page-stack grammar-workspace">
-    <section className="sentence-card grammar-guide">
-      <h2>Công thức và cách dùng</h2>
-      <ul className="grammar-patterns">{lesson.patterns.map((pattern) => <li key={pattern}>{pattern}</li>)}</ul>
-      <dl className="grammar-uses">{lesson.uses.map(({ label, example }) => <div key={label}>
-        <dt>{label}</dt><dd lang="en">{example}</dd>
-      </div>)}</dl>
-      <details className="grammar-explanations">
-        <summary>Giải thích kỹ và lỗi thường gặp</summary>
-        <ul>{lesson.explanations.map((explanation) => <li key={explanation}>{explanation}</li>)}</ul>
-      </details>
-    </section>
-    <section className="sentence-card grammar-guide">
-      <h2>Bài tập · {lesson.questions.length} câu</h2>
-      {submitBar()}
-      <div className="grammar-exercise-list" aria-label={`${lesson.questions.length} bài tập ngữ pháp`}>
-        {lesson.questions.map((question, index) => {
-          const answer = answers[index] ?? "";
-          const answered = question.mode === "fill" ? answer.trim().length > 0 : answer.length > 0;
-          const correct = question.mode === "fill"
-            ? normalizeGrammarAnswer(answer) === normalizeGrammarAnswer(question.answer)
-            : answer === question.answer;
-          const correction = question.mode === "correction";
-          const startingText = correction
-            ? completedSentence(question.frame, question.options.find((part) => part !== question.answer) ?? question.answer)
-            : question.frame;
-          const sentence = completedSentence(question.frame, question.answer);
-          const difficulty = { easy: "Cơ bản", medium: "Đang lên", hard: "Thử thách" }[question.difficulty];
-          const status = correct ? "Đúng" : answered ? "Chưa đúng" : "Chưa làm";
-          return <article className={`grammar-exercise-card${checked ? correct ? " is-correct" : answered ? " is-incorrect" : " is-unanswered" : ""}`}
-            key={index} data-testid="grammar-question-item">
-            <header className="grammar-exercise-heading">
-              <strong>Câu {index + 1} / {lesson.questions.length}</strong>
-              <span>{difficulty} · {{ choice: "Trắc nghiệm", fill: "Điền từ", correction: "Sửa lỗi", completion: "Hoàn thành" }[question.mode]}</span>
-            </header>
-            <p className="grammar-scene" lang="en">{question.scene}</p>
-            {question.mode === "fill" ? <p lang="en" className="grammar-question">
-              {question.frame.split("___")[0]}
-              <input className="grammar-fill-input" aria-label={`Câu ${index + 1}: điền từ còn thiếu`}
-                autoComplete="off" value={answer} onChange={(event) => updateAnswer(index, event.target.value)} />
-              {question.frame.split("___")[1]}
-            </p> : <>
-              <p lang="en" className="grammar-question">{startingText}</p>
-              <div className={`grammar-options${correction ? " is-correction" : ""}`} lang="en">
-                {question.options.map((value) => {
-                  const isSelected = answer === value;
-                  const isCorrectOption = checked && value === question.answer;
-                  const isWrongSelection = checked && isSelected && !correct;
-                  const className = isCorrectOption ? "button button-primary is-answer-correct"
-                    : isWrongSelection ? "button button-outline is-answer-incorrect"
-                      : isSelected ? "button button-primary" : "button button-outline";
-                  return <button key={value} type="button" className={className} aria-pressed={isSelected}
-                    onClick={() => updateAnswer(index, value)}>
-                    {correction ? completedSentence(question.frame, value) : value}
-                  </button>;
-                })}
-              </div>
-            </>}
-            {checked && <div className={`grammar-result${correct ? " is-correct" : answered ? " is-incorrect" : " is-unanswered"}`}>
-              <strong>{status}</strong>
-              <p lang="en">{sentence}</p>
-              {correct && <div className="sentence-actions">
-                <button type="button" className="button button-outline" onClick={() => speak(sentence)}>Nghe câu đúng</button>
-                <button type="button" className="button button-outline" onClick={() => {
-                  void appendGrammarAttempt({
-                    sentenceId: `${lesson.id}:${index + 1}:spoken`,
-                    structure: lesson.title,
-                    ok: true,
-                  }).catch(() => {});
-                }}>Nói to câu đúng</button>
-              </div>}
-            </div>}
-          </article>;
-        })}
-      </div>
-      {submitBar(true)}
-    </section>
-  </div>;
+  return (
+    <div className="page-stack grammar-workspace">
+      {showTheory && (
+        <section className="sentence-card grammar-guide">
+          <div className="sentence-actions" style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap", marginBottom: "12px" }}>
+            <Button variant="outline" onClick={() => setShowTheory(false)}>Bỏ qua lý thuyết → Bài tập</Button>
+          </div>
+          <h2>Công thức và cách dùng</h2>
+          <ul className="grammar-patterns">{lesson.patterns.map((pattern) => <li key={pattern}>{pattern}</li>)}</ul>
+
+          <section className="grammar-when">
+            <h3>KHI NÀO dùng</h3>
+            <ul>{lesson.whenToUse.map((text, i) => <li key={i}>{text}</li>)}</ul>
+            <h3>KHI NÀO KHÔNG dùng</h3>
+            <ul>{lesson.whenNotToUse.map((text, i) => <li key={i}>{text}</li>)}</ul>
+          </section>
+
+          <section className="grammar-mistakes">
+            <h3>Lỗi hay gặp của người Việt</h3>
+            <table className="mistake-table">
+              <thead>
+                <tr><th>Sai</th><th>Đúng</th><th>Lý do</th></tr>
+              </thead>
+              <tbody>
+                {lesson.vietnameseMistakes.map((m: VietnameseMistake, i) => <tr key={i}>
+                  <td lang="en"><span className="mistake-wrong">{m.wrong}</span></td>
+                  <td lang="en"><span className="mistake-right">{m.right}</span></td>
+                  <td>{m.reason}</td>
+                </tr>)}
+              </tbody>
+            </table>
+          </section>
+
+          <section className="grammar-uses">
+            <h3>Câu mẫu đời sống và công việc</h3>
+            <dl className="grammar-uses-list">{lesson.uses.map(({ label, example }) => <div key={label}>
+              <dt>{label}</dt><dd lang="en">{example}</dd>
+            </div>)}</dl>
+          </section>
+
+          <section className="grammar-dialogue">
+            <h3>Mini hội thoại</h3>
+            <div className="dialogue-bubble">
+              {lesson.miniDialogue.map((line: DialogueLine, i) => <div key={i} className="dialogue-line">
+                <strong>{line.speaker}:</strong> <span lang="en">{line.text}</span>
+              </div>)}
+            </div>
+          </section>
+
+          <section className="grammar-speaking-practice">
+            <h3>Nói practiced về chính bạn</h3>
+            <p>{lesson.speakingPrompt}</p>
+            <PracticeRecorder key={lesson.id} cue={lesson.speakingPrompt} onSave={async (turn) => {
+              const profileId = await getActiveProfileId();
+              await appendEvent(profileId, "grammar_speaking", {
+                v: 1, lessonId: lesson.id, structure: lesson.title,
+                duration: turn.duration, longest: turn.longest, pauses: turn.pauses,
+              }).catch(() => {});
+              setSpeakingDone(true);
+            }} />
+            {speakingDone && <p role="status">Đã lưu lượt nói. Hãy nghe lại và so sánh.</p>}
+          </section>
+        </section>
+      )}
+
+      {!showTheory && (
+        <>
+          <section className="sentence-card grammar-guide">
+            <h2>Bài tập · {lesson.questions.length} câu</h2>
+            {submitBar()}
+            <div className="grammar-exercise-list" aria-label={`${lesson.questions.length} bài tập ngữ pháp`}>
+              {lesson.questions.map((question, index) => {
+                const answer = answers[index] ?? "";
+                const answered = question.mode === "fill" ? answer.trim().length > 0 : answer.length > 0;
+                const correct = question.mode === "fill"
+                  ? normalizeGrammarAnswer(answer) === normalizeGrammarAnswer(question.answer)
+                  : answer === question.answer;
+                const correction = question.mode === "correction";
+                const startingText = correction
+                  ? completedSentence(question.frame, question.options.find((part) => part !== question.answer) ?? question.answer)
+                  : question.frame;
+                const sentence = completedSentence(question.frame, question.answer);
+                const difficulty = { easy: "Cơ bản", medium: "Đang lên", hard: "Thử thách" }[question.difficulty];
+                const status = correct ? "Đúng" : answered ? "Chưa đúng" : "Chưa làm";
+                return <article className={`grammar-exercise-card${checked ? correct ? " is-correct" : answered ? " is-incorrect" : " is-unanswered" : ""}`}
+                  key={index} data-testid="grammar-question-item">
+                  <header className="grammar-exercise-heading">
+                    <strong>Câu {index + 1} / {lesson.questions.length}</strong>
+                    <span>{difficulty} · {{ choice: "Trắc nghiệm", fill: "Điền từ", correction: "Sửa lỗi", completion: "Hoàn thành" }[question.mode]}</span>
+                  </header>
+                  <p className="grammar-scene" lang="en">{question.scene}</p>
+                  {question.mode === "fill" ? <p lang="en" className="grammar-question">
+                    {question.frame.split("___")[0]}
+                    <input className="grammar-fill-input" aria-label={`Câu ${index + 1}: điền từ còn thiếu`}
+                      autoComplete="off" value={answer} onChange={(event) => updateAnswer(index, event.target.value)} />
+                    {question.frame.split("___")[1]}
+                  </p> : <>
+                    <p lang="en" className="grammar-question">{startingText}</p>
+                    <div className={`grammar-options${correction ? " is-correction" : ""}`} lang="en">
+                      {question.options.map((value) => {
+                        const isSelected = answer === value;
+                        const isCorrectOption = checked && value === question.answer;
+                        const isWrongSelection = checked && isSelected && !correct;
+                        const className = isCorrectOption ? "button button-primary is-answer-correct"
+                          : isWrongSelection ? "button button-outline is-answer-incorrect"
+                            : isSelected ? "button button-primary" : "button button-outline";
+                        return <button key={value} type="button" className={className} aria-pressed={isSelected}
+                          onClick={() => updateAnswer(index, value)}>
+                          {correction ? completedSentence(question.frame, value) : value}
+                        </button>;
+                      })}
+                    </div>
+                  </>}
+                  {checked && !correct && answered && <div className="grammar-explanation">
+                    <strong>Sai. Đáp án đúng:</strong> <span lang="en">{sentence}</span>
+                    <p>Vì sao: Cấu trúc này yêu cầu dùng từ/động từ phù hợp với thì và chủ ngữ trong câu.</p>
+                  </div>}
+                  {checked && correct && <div className="grammar-explanation is-correct">
+                    <strong>Đúng.</strong> <span lang="en">{sentence}</span>
+                  </div>}
+                  {checked && correct && <div className="sentence-actions">
+                    <Button type="button" variant="outline" onClick={() => speak(sentence)}>Nghe câu đúng</Button>
+                    <Button type="button" variant="outline" onClick={() => {
+                      void appendGrammarAttempt({
+                        sentenceId: `${lesson.id}:${index + 1}:spoken`,
+                        structure: lesson.title,
+                        ok: true,
+                      }).catch(() => {});
+                    }}>Nói to câu đúng</Button>
+                  </div>}
+                </article>;
+              })}
+            </div>
+            {submitBar(true)}
+          </section>
+
+          <div className="sentence-actions" style={{ justifyContent: "flex-start" }}>
+            <Button variant="outline" onClick={() => setShowTheory(true)}>← Quay lại lý thuyết</Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
 
 export default function SpokenGrammarPage() {
@@ -282,21 +357,25 @@ export default function SpokenGrammarPage() {
   const [index, setIndex] = useState(0);
   const choices = section === "build" ? sentenceLayers : section === "tenses" ? tenses : b2Grammar;
 
-  return <div className="page-stack spoken-grammar">
-    <section className="welcome-row"><h1>Ngữ pháp nói</h1></section>
-    <div className="deck-views" role="group" aria-label="Lớp ngữ pháp">
-      {sections.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={section === id}
-        className={section === id ? "button button-primary" : "button button-outline"}
-        onClick={() => { if (section !== id) { setSection(id); setIndex(0); } }}>
-        <Icon size={20} aria-hidden="true" />{label}
-      </button>)}
-    </div>
-    <section className="sentence-card speaking-form">
-      <label>Chọn bài ngữ pháp <select aria-label="Chọn bài ngữ pháp" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
-        {choices.map(({ title }, i) => <option key={title} value={i}>{section === "build" ? `${i + 1}. ` : ""}{title}</option>)}
-      </select></label>
-    </section>
-    {section === "build" ? <BuildSentence key={index} layerIndex={index} /> :
-      <Lesson key={`${section}:${index}`} lesson={(section === "tenses" ? tenses : b2Grammar)[index]} />}
-  </div>;
+  return (
+    <PracticeLayout title="Ngữ pháp nói" left={
+      <>
+        <section className="welcome-row"><h1>Ngữ pháp nói</h1></section>
+        <div className="deck-views" role="group" aria-label="Lớp ngữ pháp">
+          {sections.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={section === id}
+            className={section === id ? "button button-primary" : "button button-outline"}
+            onClick={() => { if (section !== id) { setSection(id); setIndex(0); } }}>
+            <Icon size={20} aria-hidden="true" />{label}
+          </button>)}
+        </div>
+        <section className="sentence-card speaking-form">
+          <label>Chọn bài ngữ pháp <select aria-label="Chọn bài ngữ pháp" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+            {choices.map(({ title }, i) => <option key={title} value={i}>{section === "build" ? `${i + 1}. ` : ""}{title}</option>)}
+          </select></label>
+        </section>
+        {section === "build" ? <BuildSentence key={index} layerIndex={index} /> :
+          <Lesson key={`${section}:${index}`} lesson={(section === "tenses" ? tenses : b2Grammar)[index]} />}
+      </>
+    } right={null} />
+  );
 }

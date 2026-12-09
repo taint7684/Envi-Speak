@@ -11,13 +11,21 @@ export type GrammarQuestion = {
   difficulty: GrammarDifficulty;
 };
 
+export type VietnameseMistake = { wrong: string; right: string; reason: string };
+export type DialogueLine = { speaker: string; text: string };
+
 export type GrammarLesson = {
   id: string;
   title: string;
   patterns: string[];
-  explanations: string[];
+  whenToUse: string[];
+  whenNotToUse: string[];
+  vietnameseMistakes: VietnameseMistake[];
   uses: GrammarUse[];
+  miniDialogue: DialogueLine[];
+  speakingPrompt: string;
   questions: GrammarQuestion[];
+  explanations: string[];
   speak: string;
 };
 
@@ -30,6 +38,8 @@ export type SentenceLayerExercise = {
 function lesson(
   id: string, title: string, patterns: string[], uses: string[],
   questions: string[], speak: string,
+  whenToUse: string[], whenNotToUse: string[],
+  vietnameseMistakes: VietnameseMistake[], miniDialogue: DialogueLine[], speakingPrompt: string,
 ): GrammarLesson {
   return {
     id, title, patterns, explanations: [], speak,
@@ -37,6 +47,7 @@ function lesson(
       const [label, example] = row.split("|");
       return { label, example };
     }),
+    whenToUse, whenNotToUse, vietnameseMistakes, miniDialogue, speakingPrompt,
     questions: questions.map((row, index) => {
       const [scene, frame, answer, first, second] = row.split("|");
       const options = [first, second];
@@ -65,7 +76,27 @@ export const tenses = [
       "Ask about a rule|___ this system need a password?|Does|Do|Is",
       "Say how your team usually works|We ___ at home on Fridays.|work|works|worked last Friday",
       "Correct the present fact about two people|My friends ___ in town.|are|is|was",
-    ], "Tell a new colleague two things you do each day and one rule your team follows. Ask the colleague about a routine."),
+    ],
+    "Tell a new colleague two things you do each day and one rule your team follows. Ask the colleague about a routine.",
+    [
+      "Mô tả thói quen hàng ngày hoặc sự thật không thay đổi.",
+      "Nói về lịch trình cố định (phim, xe buýt, lịch họp).",
+    ],
+    [
+      "Không dùng cho việc đang xảy ra ngay lúc này (dùng Present Continuous).",
+      "Không dùng với thời điểm đã kết thúc như yesterday (dùng Past Simple).",
+    ],
+    [
+      { wrong: "She work in an office.", right: "She works in an office.", reason: "Với he/she/it, động từ phải thêm -s/-es." },
+      { wrong: "I does not like coffee.", right: "I do not like coffee.", reason: "Với I, dùng do not + động từ nguyên mẫu, không thêm -s." },
+      { wrong: "Does he likes music?", right: "Does he like music?", reason: "Sau does, dùng động từ nguyên mẫu, không thêm -s." },
+    ],
+    [
+      { speaker: "Receptionist", text: "Good morning. Do you have an appointment?" },
+      { speaker: "Visitor", text: "Yes, I always check in at the front desk at nine." },
+      { speaker: "Receptionist", text: "Great. Please take a seat and wait for Mr. Minh." },
+    ],
+    "Nói hai thứ bạn làm mỗi ngày và một quy định nhóm của bạn làm. Hỏi đồng nghiệp về thói quen của họ."),
   lesson("present-continuous", "Present Continuous · Hiện tại tiếp diễn",
     ["+ S + am/is/are + V-ing.", "− S + am/is/are + not + V-ing.", "? Am/Is/Are + S + V-ing?"],
     ["Việc đang xảy ra|I am making lunch right now.", "Việc tạm thời quanh hiện tại|We are working from home this week.", "Lịch hẹn đã sắp xếp|We are meeting the client at two tomorrow."],
@@ -80,7 +111,28 @@ export const tenses = [
       "Ask what is happening|What ___ he doing right now?|is|does|are",
       "Two people are at work now|Mia and Linh ___ the same file.|are checking|is checking|checking",
       "Correct the verb for a change in progress|The number of calls ___ this week.|is rising|are rising|rise",
-    ], "Say what you are doing now and what your team is working on this week. Mention one meeting already arranged."),
+    ],
+    "Say what you are doing now and what your team is working on this week. Mention one meeting already arranged.",
+    [
+      "Mô tả việc đang xảy ra tại thời điểm nói.",
+      "Nói về việc tạm thời diễn ra quanh hiện tại.",
+      "Nói về lịch hẹn đã sắp xếp trong tương lai gần.",
+    ],
+    [
+      "Không dùng cho thói quen lâu dài (dùng Present Simple).",
+      "Không dùng với động từ không thể nhìn thấy được như know, believe, want (dùng Present Simple).",
+    ],
+    [
+      { wrong: "I am knowing the answer.", right: "I know the answer.", reason: "Know là động thể trạng, không dùng thì tiếp diễn." },
+      { wrong: "She are working now.", right: "She is working now.", reason: "Với she, dùng is + V-ing." },
+      { wrong: "They is waiting.", right: "They are waiting.", reason: "Với they, dùng are + V-ing." },
+    ],
+    [
+      { speaker: "Colleague A", text: "What are you doing right now?" },
+      { speaker: "Colleague B", text: "I am finishing the report. The client needs it by 5 p.m." },
+      { speaker: "Colleague A", text: "OK. We are meeting the client at two tomorrow, right?" },
+    ],
+    "Nói bạn đang làm gì và nhóm bạn đang làm dự án gì tuần này. Ném đến một cuộc hẹn đã sắp xếp."),
   lesson("present-perfect", "Present Perfect · Hiện tại hoàn thành",
     ["+ S + have/has + V3.", "− S + have/has + not + V3.", "? Have/Has + S + V3? Dùng since + mốc hoặc for + khoảng."],
     ["Kinh nghiệm đến hiện tại|Have you ever worked with this team?", "Kết quả liên quan hiện tại|I have finished the report, so you can read it now.", "Việc kéo dài đến hiện tại|She has worked here since June."],
@@ -95,7 +147,28 @@ export const tenses = [
       "Ask for the current status|___ the client seen your reply yet?|Has|Have|Did yesterday",
       "Correct the past participle|He has ___ a short guide.|written|wrote|write",
       "A finished event yesterday uses a different tense|I ___ the file yesterday.|sent|have sent|has sent",
-    ], "Give a team update. Say what you have finished, what you have not done yet, and how long you have worked on the task."),
+    ],
+    "Give a team update. Say what you have finished, what you have not done yet, and how long you have worked on the task.",
+    [
+      "Nói về kinh nghiệm hoặc việc đã làm đến thời điểm nói.",
+      "Nói về kết quả còn liên quan đến hiện tại.",
+      "Nói về việc bắt đầu trong quá khứ và vẫn tiếp tục đến nay.",
+    ],
+    [
+      "Không dùng với thời điểm quá khứ đã kết thúc như yesterday, last week (dùng Past Simple).",
+      "Không dùng for/since sai cách: since + mốc bắt đầu, for + khoảng thời gian.",
+    ],
+    [
+      { wrong: "I have seen that movie yesterday.", right: "I saw that movie yesterday.", reason: "Yesterday là thời điểm kết thúc, dùng Past Simple." },
+      { wrong: "She has worked here for 2020.", right: "She has worked here since 2020.", reason: "Dùng since với mốc thời gian, for với khoảng thời gian." },
+      { wrong: "I have been here for three hours ago.", right: "I have been here for three hours.", reason: "Không dùng ago với Present Perfect." },
+    ],
+    [
+      { speaker: "Manager", text: "Have you finished the report?" },
+      { speaker: "Staff", text: "Yes, I have just sent it to the client." },
+      { speaker: "Manager", text: "Great. How long have you worked on it?" },
+    ],
+    "Báo cáo nhóm: nói những gì bạn đã xong, chưa làm, và bao lâu bạn làm task đó."),
   lesson("past-simple", "Past Simple · Quá khứ đơn",
     ["+ S + V2/-ed. Với be: was/were.", "− S + did not + V. Với be: was/were + not.", "? Did + S + V? Với be: Was/Were + S?"],
     ["Việc đã xong ở thời điểm quá khứ|I called her yesterday.", "Chuỗi việc trong một câu chuyện|The form failed, so we opened the old one.", "Trạng thái quá khứ|The office was quiet on Friday."],
@@ -110,7 +183,27 @@ export const tenses = [
       "Locate a person yesterday|Where ___ Maya yesterday afternoon?|was|is|were",
       "A past state with plural subject|They ___ at home on Sunday.|were|was|are",
       "Correct the verb after did|What did your team ___ on Friday?|decide|decided|decides",
-    ], "Tell a colleague what went wrong yesterday, what you did next and how the situation ended."),
+    ],
+    "Tell a colleague what went wrong yesterday, what you did next and how the situation ended.",
+    [
+      "Nói về hành động đã kết thúc ở một thời điểm cụ thể trong quá khứ.",
+      "Nói về chuỗi sự kiện trong quá khứ.",
+    ],
+    [
+      "Không dùng với thời điểm chưa kết thúc như today, this week (dùng Present Perfect).",
+      "Không dùng V2 sau did (dùng động từ nguyên mẫu).",
+    ],
+    [
+      { wrong: "I have gone to Japan last summer.", right: "I went to Japan last summer.", reason: "Last summer là thời điểm kết thúc, dùng Past Simple." },
+      { wrong: "Did you saw the film?", right: "Did you see the film?", reason: "Sau did, dùng động từ nguyên mẫu." },
+      { wrong: "She was not at home yesterday.", right: "She was not at home yesterday.", reason: "Câu này đúng, nhưng các học viên thường viết sai thành 'did not was'." },
+    ],
+    [
+      { speaker: "Colleague A", text: "What happened yesterday?" },
+      { speaker: "Colleague B", text: "The server crashed, so I called the IT team and we fixed it." },
+      { speaker: "Colleague A", text: "Good. Is everything working now?" },
+    ],
+    "Kể với đồng nghiệp về chuyện hôm qua: gì đã sai, bạn làm gì, và tình huống kết thúc thế nào."),
   lesson("future-will", "Future Simple · Will",
     ["+ S + will + V nguyên mẫu.", "− S + will not (won’t) + V.", "? Will + S + V?"],
     ["Quyết định ngay khi nói|The phone is ringing. I will get it.", "Đề nghị hoặc lời hứa|I will help you with the report.", "Dự đoán dựa trên nhận định|I think the new flow will save time."],
@@ -125,7 +218,28 @@ export const tenses = [
       "Fix the negative form|It ___ take long, I think.|won’t|will not to|will doesn’t",
       "Respond now to a client question|No one has answered yet. I ___ reply.|will|have|was",
       "Predict a result next week|Do you think sales will ___ next week?|rise|rose|rises",
-    ], "A teammate has just found a problem. Offer one action, make one promise and predict the result."),
+    ],
+    "A teammate has just found a problem. Offer one action, make one promise and predict the result.",
+    [
+      "Quyết định ngay khi đang nói.",
+      "Lời hứa, đề nghị giúp đỡ.",
+      "Dự đoán dựa trên ý kiến cá nhân.",
+    ],
+    [
+      "Không dùng cho kế hoạch đã có từ trước (dùng be going to).",
+      "Không dùng với dấu hiệu hiện tại dễ thấy (dùng be going to).",
+    ],
+    [
+      { wrong: "I will call you tomorrow, OK?", right: "I will call you tomorrow. OK?", reason: "Will dùng cho dự đoán/hứa, không phải lời mời gián tiếp." },
+      { wrong: "She wills help us.", right: "She will help us.", reason: "Sau will, dùng động từ nguyên mẫu, không thêm -s." },
+      { wrong: "Will you to help me?", right: "Will you help me?", reason: "Không dùng to sau will." },
+    ],
+    [
+      { speaker: "Colleague A", text: "The printer is broken." },
+      { speaker: "Colleague B", text: "I will call the technician right now." },
+      { speaker: "Colleague A", text: "Thanks. I think the meeting will start soon." },
+    ],
+    "Một đồng nghiệp vừa phát hiện vấn đề. Đề xuất một hành động, hứa một hẹn và dự đoán kết quả."),
   lesson("going-to", "Be going to · Kế hoạch và dấu hiệu",
     ["+ S + am/is/are + going to + V.", "− S + am/is/are + not + going to + V.", "? Am/Is/Are + S + going to + V?"],
     ["Dự định đã có|I am going to cook dinner tonight.", "Kế hoạch đã quyết định ở chỗ làm|We are going to test the new form next week.", "Dự đoán từ dấu hiệu hiện tại|Look at those clouds. It is going to rain."],
@@ -140,7 +254,27 @@ export const tenses = [
       "Correct agreement|Both teams ___ going to join.|are|is|am",
       "Correct the verb after going to|He is going to ___ dinner.|make|making|makes",
       "Check the previously agreed plan|Is she going to ___ the client today?|see|sees|saw",
-    ], "Explain a plan you made yesterday, one thing you are not going to do, and one prediction from something you can see."),
+    ],
+    "Explain a plan you made yesterday, one thing you are not going to do, and one prediction from something you can see.",
+    [
+      "Nói về kế hoạch đã có từ trước lúc nói.",
+      "Dự đoán dựa trên dấu hiệu hiện tại có thể nhìn thấy.",
+    ],
+    [
+      "Không dùng cho quyết định ngay lúc nói (dùng will).",
+      "Không dùng when be sai cách: am/is/are + going to + V.",
+    ],
+    [
+      { wrong: "I am going to to call him.", right: "I am going to call him.", reason: "Chỉ dùng going to một lần, không cần to sau going to." },
+      { wrong: "She are going to leave.", right: "She is going to leave.", reason: "Với she, dùng is + going to." },
+      { wrong: "I going to start work.", right: "I am going to start work.", reason: "Phải chia be: am/is/are." },
+    ],
+    [
+      { speaker: "Colleague A", text: "What are you going to do this weekend?" },
+      { speaker: "Colleague B", text: "I am going to visit my grandparents. How about you?" },
+      { speaker: "Colleague A", text: "I am going to finish my report on Saturday." },
+    ],
+    "Giải thích kế hoạch bạn hôm qua, một thứ bạn không làm, và một dự đoán từ những gì bạn thấy."),
 ];
 
 export const b2Grammar = [
@@ -158,7 +292,29 @@ export const b2Grammar = [
       "Explain a simple system rule|If a user enters a wrong code, the app ___ a message.|shows|would have showed|had show",
       "Plan for a real delay|If the supplier is late tomorrow, we ___ the meeting.|will move|would have moved|had moved",
       "Correct a hypothetical result|If I knew the answer, I ___ tell you.|would|would have|had",
-    ], "Explain a real project risk and your backup plan. Then say what you would do with more time and what you would have changed last week."),
+    ],
+    "Explain a real project risk and your backup plan. Then say what you would do with more time and what you would have changed last week.",
+    [
+      "Zero: quy luật luôn đúng (If + hiện tại đơn, hiện tại đơn).",
+      "First: điều có thể xảy ra (If + hiện tại đơn, will + V).",
+      "Second: giả định hiện tại không thực tế (If + QKĐ, would + V).",
+      "Third: hối hận về quá khứ (If + had + V3, would have + V3).",
+    ],
+    [
+      "Không đặt will trong mệnh đề if (sai: If you will send...).",
+      "Không trộn thì giữa các loại câu điều kiện.",
+    ],
+    [
+      { wrong: "If he will come, I will tell him.", right: "If he comes, I will tell him.", reason: "Không dùng will trong mệnh đề if." },
+      { wrong: "If I was you, I would go.", right: "If I were you, I would go.", reason: "Giả định dùng were cho tất cả chủ ngữ." },
+      { wrong: "If we had known, we will come.", right: "If we had known, we would have come.", reason: "Third conditional dùng would have + V3." },
+    ],
+    [
+      { speaker: "Manager", text: "If the server goes down, what will we do?" },
+      { speaker: "Staff", text: "We will switch to the backup server." },
+      { speaker: "Manager", text: "And if we had known earlier, what would you have done?" },
+    ],
+    "Giải thích một rủi ro dự án thực tế và dự phòng. Nói bạn sẽ làm gì nếu có thêm thời gian và gì bạn sẽ thay đổi tuần trước."),
   lesson("passive", "Passive Voice · Nói về quy trình",
     ["S nhận hành động + be chia theo thì + V3.", "Hiện tại: am/is/are + V3. Quá khứ: was/were + V3.", "Tương lai: will be + V3. Hoàn thành: has/have been + V3.", "Dùng by + tác nhân khi người thực hiện quan trọng."],
     ["Quy trình định kỳ|Orders are checked before they are sent.", "Kết quả đã xảy ra|The report was sent yesterday.", "Cam kết ở tương lai|The form will be reviewed on Friday.", "Cập nhật kết quả hiện tại|The issue has been fixed."],
@@ -173,7 +329,27 @@ export const b2Grammar = [
       "Ask about a known past action|___ the file sent yesterday?|Was|Did|Has",
       "Name the person responsible|The note was written ___ the team lead.|by|with|at",
       "Correct the main verb in passive voice|The final copy will be ___.|saved|saving|save",
-    ], "Explain three steps a request goes through. Say what was done yesterday and what will be checked tomorrow."),
+    ],
+    "Explain three steps a request goes through. Say what was done yesterday and what will be checked tomorrow.",
+    [
+      "Dùng khi muốn nhấn vào người/vật nhận hành động, không quan trọng ai làm.",
+      "Mô tả quy trình, quy định hay kết quả hành động.",
+    ],
+    [
+      "Không dùng bị động khi người thực hiện là thông tin quan trọng và cần nêu rõ.",
+      "Không dùng bị động với động từ không thể bị động như happen, seem.",
+    ],
+    [
+      { wrong: "The report was wrote by John.", right: "The report was written by John.", reason: "Sau was/were, dùng V3 (past participle)." },
+      { wrong: "The email is send yesterday.", right: "The email was sent yesterday.", reason: "Quá khứ dùng was/were + V3." },
+      { wrong: "People are respected the manager.", right: "The manager is respected by people.", reason: "Bị động: S nhận hành động + be + V3." },
+    ],
+    [
+      { speaker: "Team Lead", text: "How are orders handled?" },
+      { speaker: "Staff", text: "Each order is checked before it is sent to the customer." },
+      { speaker: "Team Lead", text: "Was the issue fixed yesterday?" },
+    ],
+    "Giải thích ba bước một yêu cầu trải qua. Nói gì đã làm hôm qua và gì sẽ được kiểm tra ngày mai."),
   lesson("relatives", "Relative Clauses · Giải thích và nói vòng",
     ["Người: danh từ + who/that + mệnh đề.", "Vật: danh từ + which/that + mệnh đề.", "Nơi: danh từ chỉ nơi + where + S + V.", "Thông tin bổ sung giữa dấu phẩy: who/which, không dùng that."],
     ["Xác định người|This is the person who checks new orders.", "Mô tả vật khi quên từ|It is a tool that you use to open a bottle.", "Mô tả nơi|This is the room where we test new ideas.", "Bổ sung thông tin|Our old system, which we still use, saves a daily copy."],
@@ -188,7 +364,27 @@ export const b2Grammar = [
       "Identify a colleague|I need the person ___ wrote the note.|who|which|where",
       "Add detail about a file|The file, ___ is on my desk, contains the notes.|which|who|that",
       "Correct a clause that repeats its subject|The app that ___ orders is new.|tracks|it tracks|tracking",
-    ], "Describe a person, a place and a tool from work without naming them. Give your listener enough information to work out each answer."),
+    ],
+    "Describe a person, a place and a tool from work without naming them. Give your listener enough information to work out each answer.",
+    [
+      "Who/that dùng cho người; which/that dùng cho vật; where dùng cho nơi.",
+      "Mệnh đề không xác định dùng dấu phẩy, không dùng that.",
+    ],
+    [
+      "Không dùng that cho mệnh đề bổ sung (không xác định) giữa dấu phẩy.",
+      "Không lặp chủ ngữ trong mệnh đề quan hệ.",
+    ],
+    [
+      { wrong: "The person who he called me is my boss.", right: "The person who called me is my boss.", reason: "Không lặp chủ ngữ 'he' sau who khi who là chủ ngữ." },
+      { wrong: "This is the place which I work.", right: "This is the place where I work.", reason: "Dùng where cho nơi chốn." },
+      { wrong: "The book, that I read, was good.", right: "The book, which I read, was good.", reason: "Mệnh đề bổ sung dùng which, không dùng that." },
+    ],
+    [
+      { speaker: "Colleague A", text: "Who is that person?" },
+      { speaker: "Colleague B", text: "That's the person who checks new orders every morning." },
+      { speaker: "Colleague A", text: "And where is the meeting room?" },
+    ],
+    "Mô tả một người, một nơi và một công cụ từ công việc mà không gọi tên. Đưa đủ thông tin để người nghe đoán được."),
   lesson("connectors", "Connectors · Tương phản, mục đích và kết quả",
     ["Although / Even though + S + V, S + V.", "S + V, whereas + S + V để đối chiếu.", "S + V + so that + S + can/could/will + V.", "S + V. As a result, S + V."],
     ["Nhượng bộ|Although the screen is small, the form is easy to use.", "Nhượng bộ mạnh|Even though the call was long, we finished on time.", "Đối chiếu|Sales needs a weekly report, whereas support needs a daily one.", "Mục đích|I added a note so that new users can find the button.", "Hệ quả|The link expired. As a result, nobody could open the file."],
@@ -203,7 +399,29 @@ export const b2Grammar = [
       "Connect surprising facts|___ the price went up, people still bought it.|Although|So that|As a result",
       "Move from cause to outcome|The report was late. ___, the team had to wait.|As a result|Whereas|Even though",
       "Correct double conjunctions|Although the screen is small, ___ easy to read.|it is|but it is|so that it is",
-    ], "Compare two ways to solve a work problem. Give one contrast, two reasons for your choice, and a likely result."),
+    ],
+    "Compare two ways to solve a work problem. Give one contrast, two reasons for your choice, and a likely result.",
+    [
+      "Although/even though: nhượng bộ, điều trái với kết quả.",
+      "Whereas: đối chiếu hai ý khác nhau.",
+      "So that: mục đích (đi với can/could/will).",
+      "As a result: kết quả từ một nguyên nhân.",
+    ],
+    [
+      "Không dùng but sau Although trong cùng câu.",
+      "Không dùng so that cho kết quả ngẫu nhiên (dùng as a result).",
+    ],
+    [
+      { wrong: "Although it rained, but we went out.", right: "Although it rained, we went out.", reason: "Không dùng both although và but." },
+      { wrong: "I spoke slowly so that everyone followed.", right: "I spoke slowly so that everyone could follow.", reason: "So that đi với modal như could." },
+      { wrong: "He was late. Whereas he missed the bus.", right: "He was late. As a result, he missed the bus.", reason: "As a result dùng cho kết quả, whereas dùng cho đối chiếu." },
+    ],
+    [
+      { speaker: "Colleague A", text: "Why did you choose Plan A?" },
+      { speaker: "Colleague B", text: "Plan A costs more, whereas Plan B takes too long. As a result, we chose Plan A." },
+      { speaker: "Colleague A", text: "I see. Although it costs more, it saves time." },
+    ],
+    "So sánh hai cách giải quyết vấn đề công việc. Đưa một điểm đối chiếu, hai lý do và kết quả có thể xảy ra."),
   lesson("hedging", "Hedging & Reported Ideas · Nêu ý và thuật lại",
     ["It seems that + S + V để nhận định dè dặt.", "What I mean is (that) + S + V để giải thích lại.", "From my point of view, + S + V để nêu góc nhìn.", "S + said + (that) + mệnh đề hoặc told + người + (that) + mệnh đề.", "Điều chỉnh đại từ và thì theo thời điểm. Có thể giữ thì nếu sự việc vẫn đúng."],
     ["Nhận định lịch sự|It seems that some users need more time.", "Giải thích rõ ý|What I mean is that users can save their work and return later.", "Nêu góc nhìn cá nhân|From my point of view, the short form is easier to use.", "Thuật lại một lời nói|The client said that the old plan was too slow.", "Thuật lại cho người nghe cụ thể|Mina told me that she needed the file that day."],
@@ -218,7 +436,29 @@ export const b2Grammar = [
       "Clarify a technical point|What I mean ___ that the app keeps a copy.|is|are|does",
       "Correct word order after said|He said that ___ ready.|the file was|was the file|the file being",
       "Report a need someone expressed yesterday|She told me that she ___ more time.|needed|need|needing",
-    ], "Report two things a client said. Disagree gently about one point and explain what you mean in everyday words."),
+    ],
+    "Report two things a client said. Disagree gently about one point and explain what you mean in everyday words.",
+    [
+      "It seems/appears that: nhận định thận trọng.",
+      "What I mean is that: giải thích lại ý tưởng.",
+      "From my point of view: nêu ý kiến cá nhân.",
+      "Said/told: thuật lại lời người khác nói.",
+    ],
+    [
+      "Không dùng tell mà không có người nghe (sai: She told that...).",
+      "Không giữ thì sai khi thuật lại lời nói ở quá khứ.",
+    ],
+    [
+      { wrong: "She told that she was tired.", right: "She said that she was tired. / She told me that she was tired.", reason: "Tell cần có người nghe (told me)." },
+      { wrong: "He said me that he was busy.", right: "He told me that he was busy. / He said that he was busy.", reason: "Say không dùng với người nghe trực tiếp." },
+      { wrong: "It seem that he is right.", right: "It seems that he is right.", reason: "It là số ít, động từ phải chia seems." },
+    ],
+    [
+      { speaker: "Client", text: "The old plan was too slow." },
+      { speaker: "Staff", text: "It seems that some users need more time. What I mean is that we should simplify the steps." },
+      { speaker: "Client", text: "From my point of view, the short form is better." },
+    ],
+    "Thuật lại hai điều khách hàng nói. Bất đồng nhẹ về một điểm và giải thích ý bạn bằng lời thường dùng."),
 ];
 
 const extraQuestions: Record<string, string[]> = {

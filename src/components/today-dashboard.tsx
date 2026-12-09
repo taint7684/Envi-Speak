@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import { ArrowRight, Mic, Play, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 import { getDayPlan, type DayPlan } from "@/lib/curriculum";
 import { getLocalDb, getLocalSentences } from "@/lib/db";
 import { getActiveProfileId, getLearnerProfile } from "@/lib/profile";
@@ -80,48 +84,72 @@ export function TodayDashboard() {
     };
   }, []);
 
+  if (loadFailed) {
+    return (
+      <div className="page-stack today-page">
+        <section className="welcome-row">
+          <h1>Hôm nay</h1>
+        </section>
+        <Card className="today-empty-card">
+          <CardHeader>
+            <CardTitle>Bộ câu chưa sẵn sàng</CardTitle>
+            <CardDescription>Vui lòng đợi trong giây lát, hệ thống đang chuẩn bị bài hôm nay.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="outline" onClick={() => { window.location.reload(); }}>Thử lại</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="page-stack today-page">
+        <section className="welcome-row">
+          <h1>Hôm nay</h1>
+        </section>
+        <p role="status">Đang mở bài hôm nay…</p>
+      </div>
+    );
+  }
+
+  const progressPct = data.total > 0 ? Math.round((data.completedCount / data.total) * 100) : 0;
+
   return (
-    <div className="page-stack">
+    <div className="page-stack today-page">
       <section className="welcome-row">
         <h1>Hôm nay</h1>
+        <p className="lede">Một việc chính hôm nay: {data.speaking.label.toLowerCase()}. Bắt đầu ngay, không cần chuẩn bị nhiều.</p>
       </section>
-      {data && <p><Link href={data.speaking.href}>{data.speaking.label}</Link></p>}
 
-      <section className="hero-card">
-        <div className="hero-copy">
-          <h2>{data?.plan.topicTitle ?? "Cùng luyện nói"}</h2>
-          <p>Cứ nói theo cách của bạn.</p>
-          <Link className="button button-light today-start" href="/flashcards">
-            Bắt đầu
-            <ArrowRight size={22} aria-hidden="true" />
+      <div className="today-progress-card">
+        <div className="today-progress-header">
+          <span className="today-progress-label">Tiến bộ hôm nay</span>
+          <span className="today-progress-value">{data.completedCount} / {data.total} câu</span>
+        </div>
+        <Progress value={progressPct} aria-label="Tiến độ hôm nay" />
+        <p className="today-progress-hint">{Math.round(data.study.todaySeconds / 60)} phút nói hôm nay · mục tiêu {data.plan.dailyMinutes} phút</p>
+      </div>
+
+      <Card className="today-start-card">
+        <CardHeader>
+          <CardTitle>{data.plan.topicTitle ?? "Cùng luyện nói"}</CardTitle>
+          <CardDescription>{data.plan.chunk ?? "Cứ nói theo cách của bạn."}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link href={data.speaking.href} className="today-start-link">
+            <Button className="today-start-button" size="lg">
+              Bắt đầu
+              <ArrowRight size={22} aria-hidden="true" />
+            </Button>
           </Link>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <div className="hero-sparkle sparkle-one">✳</div>
-          <div className="hero-sparkle sparkle-two">✦</div>
-          <div className="hero-book">
-            <BookOpen size={58} strokeWidth={1.4} />
-          </div>
-        </div>
-      </section>
+        </CardContent>
+      </Card>
 
-      {data && <section className="home-grid">
-        <Link className="feature-card progress-feature" href="/progress">
-          <div className="feature-icon feature-icon-peach">
-            <Sparkles size={21} aria-hidden="true" />
-          </div>
-          <span className="card-overline">Tiến bộ</span>
-          <h3>{data.completedCount} / {data.total} câu đã luyện</h3>
-          <p>{Math.round(data.study.todaySeconds / 60)} phút nói hôm nay</p>
-          <span className="card-link">Xem tiến bộ <ArrowRight size={15} aria-hidden="true" /></span>
-        </Link>
-      </section>}
-
-      {loadFailed && (
-        <p role="status">Tiến độ sẽ hiện khi bộ câu sẵn sàng.</p>
-      )}
+      <div className="today-hint">
+        <Badge variant="secondary">Gợi ý: {data.speaking.label}</Badge>
+      </div>
     </div>
   );
 }

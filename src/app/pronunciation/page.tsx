@@ -4,6 +4,11 @@ import { useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Select } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { PracticeLayout } from "@/components/layout/practice-layout";
 
 const drills = [
   { title: "Âm cuối /t/ và /d/", pair: "coat · code", cue: "I left my coat by the door. / Enter the code at the door.",
@@ -47,19 +52,43 @@ export default function PronunciationPage() {
     window.speechSynthesis?.speak(utterance);
   }
 
-  return <div className="page-stack">
-    <section className="welcome-row"><h1>Phát âm</h1></section>
-    <div className="speaking-desktop">
-    <section className="sentence-card speaking-form">
-      <label>Bài luyện <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
-        {drills.map(({ title }, i) => <option value={i} key={title}>{title}</option>)}
-      </select></label>
-      <h2 lang="en">{drill.pair}</h2>
-      <p lang="en">{drill.tip}</p>
-      <button className="button button-outline" type="button" onClick={listen}>Nghe mẫu</button>
-      <p className="card-overline">Học liệu đang chờ duyệt</p>
-    </section>
-    <PracticeRecorder key={index} cue={drill.cue} onSave={save} silent />
-    </div>
-  </div>;
+  return (
+    <PracticeLayout
+      title="Phát âm"
+      subtitle="Luyện các cặp âm và trọng âm từ/câu. Mỗi bài là một việc chính."
+      currentStep={index + 1}
+      totalSteps={drills.length}
+      showBack={false}
+      left={
+        <div>
+          <Select label="Bài luyện" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+            {drills.map(({ title }, i) => <option value={i} key={title}>{title}</option>)}
+          </Select>
+          <Card className="pronunciation-card">
+            <CardHeader>
+              <CardTitle lang="en">{drill.pair}</CardTitle>
+              <CardDescription>{drill.tip}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="outline" onClick={listen}>Nghe mẫu</Button>
+              <Badge variant="secondary">Học liệu đang chờ duyệt</Badge>
+            </CardContent>
+          </Card>
+        </div>
+      }
+      right={
+        <div>
+          <PracticeRecorder key={index} cue={drill.cue} onSave={save} silent />
+        </div>
+      }
+      primaryAction={
+        <Button variant="default" onClick={listen}>Nghe mẫu</Button>
+      }
+      secondaryActions={
+        <div>
+          <Button variant="outline" onClick={() => setIndex((i) => (i + 1) % drills.length)}>Bài kế tiếp</Button>
+        </div>
+      }
+    />
+  );
 }

@@ -8,6 +8,11 @@ import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { appendEvent } from "@/lib/db";
 import { appendWordStatus } from "@/lib/word-status";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Select } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { PracticeLayout } from "@/components/layout/practice-layout";
 
 const levels = ["Tả", "Kể", "Ý kiến", "Giải thích"];
 const commonChunks = ["in the middle", "on the left", "on the right", "next to", "in front of", "in the background", "at first", "after that", "I think", "for example"];
@@ -75,63 +80,94 @@ export default function PictureTalkPage() {
     }
   }
 
-  return <div className="page-stack picture-study">
-    <section className="welcome-row"><h1>Picture Talk</h1></section>
-    <div className="picture-workspace">
-    <aside className="picture-reference speaking-form" aria-label="Ảnh đang luyện">
-    <label>Bộ ảnh <select value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
-      {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
-    </select></label>
-    <figure className="picture-talk-photo">
-      <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
-        width={set.image.width} height={set.image.height} loading="eager" />
-      <figcaption>
-        <a href={set.image.source} target="_blank" rel="noreferrer">
-          {set.image.credit} · Pexels
-        </a>
-      </figcaption>
-    </figure>
-    <button className="button button-outline" type="button" onClick={tryNewPicture}>Thử ảnh mới chưa từng xem</button>
-    </aside>
-    <div className="picture-controls page-stack">
-    <div className="sentence-actions">
-      {levels.map((label, i) => <button key={label} type="button" className="button button-outline"
-        aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>)}
-    </div>
-    <label>Trình độ gợi ý <select value={difficulty} onChange={(event) => setDifficulty(Number(event.target.value))}>
-      <option value={0}>A2</option><option value={1}>B1</option><option value={2}>B2</option>
-    </select></label>
-    <label><input type="checkbox" checked={drill} onChange={(event) => { setDrill(event.target.checked); setResults([]); }} /> Bài 4/3/2</label>
-    {drill && <>
-      <p lang="en">{["Look, pick three details, and tell your story.", "Tell the same story again. Keep the main idea.", "Tell it once more with fewer pauses."][round] ?? "Compare your three turns."}</p>
-      <label>Giai đoạn <select value={long ? "long" : "short"} onChange={(event) => { setLong(event.target.value === "long"); setResults([]); }}>
-        <option value="short">G1–G3</option><option value="long">G4–G5</option>
-      </select></label>
-      {round < 3 && <div className="sentence-actions">
-        <label>Số từ tự đếm <input type="number" min="0" value={words} onChange={(event) => setWords(event.target.value)} /></label>
-        <label>Số lần dừng trên 3 giây <input type="number" min="0" value={pauses} onChange={(event) => setPauses(event.target.value)} /></label>
-      </div>}
-    </>}
-    {(!drill || round < 3) && <PracticeRecorder key={`${set.id}:${level}:${drill}:${long}:${round}`}
-      cue={cue} onSave={record} pauseHints maxSeconds={drill ? durations[round] : undefined} />}
-    {drill && results.length > 0 && <section className="sentence-card">
-      <h2>Nhịp nói qua từng lượt</h2>
-      {results.map((result, i) => {
-        const wpm = result.seconds > 0 ? Math.round(60 * result.words / result.seconds) : 0;
-        return <div key={i}><p>Lượt {i + 1} · {wpm || "—"} WPM · {result.pauses} lần dừng</p>
-          <meter min={0} max={Math.max(200, wpm)} value={wpm} aria-label={`WPM lượt ${i + 1}`} /></div>;
-      })}
-    </section>}
-    <details className="speaking-hints"><summary>Bài mẫu và cụm từ</summary>
-      <p lang="en">{sample}</p>
-      <p lang="en">I can see ... / This looks like ... / Let me start with ...</p>
-      <ul lang="en">{[...set.details, ...commonChunks].map((chunk) =>
-        <li key={chunk}><label><input type="checkbox" /> {chunk}</label></li>)}</ul>
-    </details>
-    <details className="speaking-hints"><summary>Xem gợi ý tiếng Việt</summary>
-      <p>{["Chọn một chi tiết và nói nó ở đâu.", "Kể một việc trước và một việc sau cảnh này.", "Nêu ý kiến, lý do và một ví dụ.", "Giải thích một ý như khi chỉ cho người mới."][level]}</p>
-    </details>
-    </div>
-    </div>
-  </div>;
+  return (
+    <PracticeLayout
+      title="Picture Talk"
+      subtitle="Nêu ý kiến về ảnh theo 4 cấp độ: Tả, Kể, Ý kiến, Giải thích."
+      currentStep={level + 1}
+      totalSteps={levels.length}
+      showBack={false}
+      left={
+        <div>
+          <Select label="Bộ ảnh" value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
+            {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
+          </Select>
+          <Card className="picture-talk-card">
+            <CardHeader>
+              <CardTitle>{set.scene}</CardTitle>
+              <CardDescription>{set.image.credit} · Pexels</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
+                width={set.image.width} height={set.image.height} loading="eager" className="picture-talk-img" />
+              <a href={set.image.source} target="_blank" rel="noreferrer" className="picture-talk-credit">
+                {set.image.credit} · Pexels
+              </a>
+            </CardContent>
+          </Card>
+          <Button variant="outline" onClick={tryNewPicture}>Thử ảnh mới chưa từng xem</Button>
+        </div>
+      }
+      right={
+        <div>
+          <div className="sentence-actions" role="group" aria-label="Cấp độ">
+            {levels.map((label, i) => (
+              <Button key={label} type="button" variant="outline" aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</Button>
+            ))}
+          </div>
+          <Select label="Trình độ gợi ý" value={difficulty} onChange={(event) => setDifficulty(Number(event.target.value))}>
+            <option value={0}>A2</option><option value={1}>B1</option><option value={2}>B2</option>
+          </Select>
+          <label><input type="checkbox" checked={drill} onChange={(event) => { setDrill(event.target.checked); setResults([]); }} /> Bài 4/3/2</label>
+          {drill && (
+            <>
+              <p lang="en">{["Look, pick three details, and tell your story.", "Tell the same story again. Keep the main idea.", "Tell it once more with fewer pauses."][round] ?? "Compare your three turns."}</p>
+              <Select label="Giai đoạn" value={long ? "long" : "short"} onChange={(event) => { setLong(event.target.value === "long"); setResults([]); }}>
+                <option value="short">G1–G3</option><option value="long">G4–G5</option>
+              </Select>
+              {round < 3 && (
+                <div className="sentence-actions">
+                  <Select label="Số từ tự đếm" value={words} onChange={(event) => setWords(event.target.value)}>
+                    <option value="">0</option>
+                  </Select>
+                  <Select label="Số lần dừng trên 3 giây" value={pauses} onChange={(event) => setPauses(event.target.value)}>
+                    <option value="">0</option>
+                  </Select>
+                </div>
+              )}
+            </>
+          )}
+          {(!drill || round < 3) && (
+            <PracticeRecorder key={`${set.id}:${level}:${drill}:${long}:${round}`} cue={cue} onSave={record} pauseHints maxSeconds={drill ? durations[round] : undefined} />
+          )}
+          {drill && results.length > 0 && (
+            <Card className="picture-results-card">
+              <CardHeader>
+                <CardTitle>Nhịp nói qua từng lượt</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {results.map((result, i) => {
+                  const wpm = result.seconds > 0 ? Math.round(60 * result.words / result.seconds) : 0;
+                  return <div key={i}><p>Lượt {i + 1} · {wpm || "—"} WPM · {result.pauses} lần dừng</p>
+                    <meter min={0} max={Math.max(200, wpm)} value={wpm} aria-label={`WPM lượt ${i + 1}`} /></div>;
+                })}
+              </CardContent>
+            </Card>
+          )}
+          <details className="speaking-hints"><summary>Bài mẫu và cụm từ</summary>
+            <p lang="en">{sample}</p>
+            <p lang="en">I can see ... / This looks like ... / Let me start with ...</p>
+            <ul lang="en">{[...set.details, ...commonChunks].map((chunk) =>
+              <li key={chunk}><label><input type="checkbox" /> {chunk}</label></li>)}</ul>
+          </details>
+          <details className="speaking-hints"><summary>Xem gợi ý tiếng Việt</summary>
+            <p>{["Chọn một chi tiết và nói nó ở đâu.", "Kể một việc trước và một việc sau cảnh này.", "Nêu ý kiến, lý do và một ví dụ.", "Giải thích một ý như khi chỉ cho người mới."][level]}</p>
+          </details>
+        </div>
+      }
+      primaryAction={
+        <Badge variant="secondary">Cấp độ {levels[level]} · Trình độ {["A2", "B1", "B2"][difficulty]}</Badge>
+      }
+    />
+  );
 }

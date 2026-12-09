@@ -1,8 +1,8 @@
-﻿import { StudyDeck } from "@/components/study-deck";
+﻿import { VocabularyExercise } from "@/components/vocab-exercise";
+import { PracticeLayout } from "@/components/layout/practice-layout";
 
 export default function VocabularyPage() {
-  return <div className="page-stack flashcards-page">
-    <section className="welcome-row"><h1>Từ vựng</h1></section>
-    <StudyDeck mode="ngsl" />
-  </div>;
+  return (
+    <PracticeLayout title="Từ vựng" left={<VocabularyExercise />} right={null} />
+  );
 }

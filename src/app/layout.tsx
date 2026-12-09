@@ -25,6 +25,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" data-theme="light" suppressHydrationWarning>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        />
+      </head>
       <body>
         <Suspense fallback={<main aria-busy="true">Đang mở bài học…</main>}>
           <AppShell>{children}</AppShell>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
@@ -10,6 +11,7 @@ import type { ConversationMode } from "@/lib/ai-router";
 import { appendEvent } from "@/lib/db";
 import { InteractionEvidence } from "@/components/b2-evidence";
 import missions from "../../../data/missions.json";
+import { PracticeLayout } from "@/components/layout/practice-layout";
 
 const scenarios = {
   free: {
@@ -149,57 +151,61 @@ export default function ConversationPage() {
   }
 
   const total = learnerSeconds + partnerSeconds;
-  return <div className="page-stack">
-    <h1>Free Talk AI</h1>
-    {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
-    <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
-    <div className="sentence-actions">
-      {(["free", "coach", "mission"] as const).map((value, index) =>
-        <button key={value} aria-pressed={mode === value} type="button" className="button button-outline"
-          onClick={() => choose(value)}>{["Free Talk", "Coach", "Mission"][index]}</button>)}
-    </div>
-    {mode === "mission" && <>
-      <label>Nhiệm vụ <select value={missionIndex} onChange={(event) => {
-        const index = Number(event.target.value);
-        setMissionIndex(index);
-        choose("mission", index);
-      }}>
-        {missions.map(({ id, title }, index) => <option key={id} value={index}>{title}</option>)}
-      </select></label>
-      <p lang="en">{missions[missionIndex].goal}</p>
-    </>}
-    {mode === "free" && <label>Trình độ <select value={level} onChange={(event) => setLevel(event.target.value as typeof level)}>
-      <option value="basic">A2</option>
-      <option value="intermediate">B1</option>
-      <option value="advanced">B2</option>
-    </select></label>}
-    {mode === "free" && <details className="speaking-hints"><summary>Cụm từ giữ nhịp hội thoại</summary>
-      <ul lang="en">
-        <li>Could you say that again?</li>
-        <li>Do you mean that …?</li>
-        <li>What does that word mean?</li>
-        <li>It’s the thing you use to …</li>
-      </ul>
-    </details>}
-    {notice && <p role="status">{notice}</p>}
-    {!ended && <>
-      <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} />
-      <button type="button" className="button button-outline" onClick={() => speak(prompt)}>Nghe lượt này</button>
-      {!enabled && <div className="sentence-actions">
-        <button type="button" className="button button-outline" onClick={() => localBranch(0)}>Nói thêm chi tiết</button>
-        <button type="button" className="button button-outline" onClick={() => localBranch(1)}>Nêu phương án khác</button>
-      </div>}
-      {reply && mode === "coach" && <p data-clarity-mask="true" lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
-      <button type="button" className="button button-outline" onClick={() => {
-        active.current?.abort();
-        setEnded(true);
-      }}>Kết thúc hội thoại</button>
-    </>}
-    <p>Tỷ lệ thời gian nói ước tính: {total ? `${Math.round(100 * learnerSeconds / total)}%` : "—"}</p>
-    {ended && <ol lang="en">
-      <li>Recall one idea you expressed clearly.</li>
-      <li>Choose one answer to make more specific.</li>
-      <li>Reuse this phrase: Let me give you an example.</li>
-    </ol>}
-  </div>;
+  return (
+    <PracticeLayout title="Free Talk AI" left={
+      <>
+        <section className="welcome-row"><h1>Free Talk AI</h1></section>
+        {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
+        <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
+        <div className="sentence-actions">
+          {(["free", "coach", "mission"] as const).map((value, index) =>
+            <Button key={value} variant={mode === value ? "default" : "outline"} aria-pressed={mode === value}
+              onClick={() => choose(value)}>{["Free Talk", "Coach", "Mission"][index]}</Button>)}
+        </div>
+        {mode === "mission" && <>
+          <label>Nhiệm vụ <select value={missionIndex} onChange={(event) => {
+            const index = Number(event.target.value);
+            setMissionIndex(index);
+            choose("mission", index);
+          }}>
+            {missions.map(({ id, title }, index) => <option key={id} value={index}>{title}</option>)}
+          </select></label>
+          <p lang="en">{missions[missionIndex].goal}</p>
+        </>}
+        {mode === "free" && <label>Trình độ <select value={level} onChange={(event) => setLevel(event.target.value as typeof level)}>
+          <option value="basic">A2</option>
+          <option value="intermediate">B1</option>
+          <option value="advanced">B2</option>
+        </select></label>}
+        {mode === "free" && <details className="speaking-hints"><summary>Cụm từ giữ nhịp hội thoại</summary>
+          <ul lang="en">
+            <li>Could you say that again?</li>
+            <li>Do you mean that …?</li>
+            <li>What does that word mean?</li>
+            <li>It’s the thing you use to …</li>
+          </ul>
+        </details>}
+        {notice && <p role="status">{notice}</p>}
+        {!ended && <>
+          <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} />
+          <Button variant="outline" onClick={() => speak(prompt)}>Nghe lượt này</Button>
+          {!enabled && <div className="sentence-actions">
+            <Button variant="outline" onClick={() => localBranch(0)}>Nói thêm chi tiết</Button>
+            <Button variant="outline" onClick={() => localBranch(1)}>Nêu phương án khác</Button>
+          </div>}
+          {reply && mode === "coach" && <p data-clarity-mask="true" lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
+          <Button variant="outline" onClick={() => {
+            active.current?.abort();
+            setEnded(true);
+          }}>Kết thúc hội thoại</Button>
+        </>}
+        <p>Tỷ lệ thời gian nói ước tính: {total ? `${Math.round(100 * learnerSeconds / total)}%` : "—"}</p>
+        {ended && <ol lang="en">
+          <li>Recall one idea you expressed clearly.</li>
+          <li>Choose one answer to make more specific.</li>
+          <li>Reuse this phrase: Let me give you an example.</li>
+        </ol>}
+      </>
+    } right={null} />
+  );
 }

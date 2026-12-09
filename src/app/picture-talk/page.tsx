@@ -88,23 +88,25 @@ export default function PictureTalkPage() {
       totalSteps={levels.length}
       showBack={false}
       left={
-        <div>
+        <div className="picture-workspace">
           <Select label="Bộ ảnh" value={index} onChange={(event) => nextPicture(Number(event.target.value))}>
             {sets.map((item, i) => <option key={item.id} value={i}>{item.scene}</option>)}
           </Select>
-          <Card className="picture-talk-card">
-            <CardHeader>
-              <CardTitle>{set.scene}</CardTitle>
-              <CardDescription>{set.image.credit} · Pexels</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
-                width={set.image.width} height={set.image.height} loading="eager" className="picture-talk-img" />
-              <a href={set.image.source} target="_blank" rel="noreferrer" className="picture-talk-credit">
-                {set.image.credit} · Pexels
-              </a>
-            </CardContent>
-          </Card>
+          <div className="picture-reference">
+            <Card className="picture-talk-card">
+              <CardHeader>
+                <CardTitle>{set.scene}</CardTitle>
+                <CardDescription>{set.image.credit} · Pexels</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Image key={set.id} unoptimized src={set.image.url} alt={set.image.alt}
+                  width={set.image.width} height={set.image.height} loading="eager" className="picture-talk-img" />
+                <a href={set.image.source} target="_blank" rel="noreferrer" className="picture-talk-credit">
+                  {set.image.credit} · Pexels
+                </a>
+              </CardContent>
+            </Card>
+          </div>
           <Button variant="outline" onClick={tryNewPicture}>Thử ảnh mới chưa từng xem</Button>
         </div>
       }

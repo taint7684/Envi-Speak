@@ -55,9 +55,12 @@ test("Từ vựng riêng, ôn thẻ chưa biết và trắc nghiệm cập nhậ
   expect(vocabulary).toHaveLength(3000);
   const [first, second] = vocabulary;
 
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/flashcards");
   await expect(page.getByText(/1000 câu/)).toBeVisible();
-  await page.getByRole("navigation", { name: "Chọn bài luyện" }).getByRole("link", { name: "Từ vựng" }).click();
+  await page.getByRole("button", { name: "Thêm" }).click();
+  await page.getByRole("link", { name: "Từ vựng" }).waitFor({ state: "visible" });
+  await page.getByRole("link", { name: "Từ vựng" }).click();
   await expect(page).toHaveURL(/\/vocabulary$/);
   const front = page.getByRole("region", { name: "Mặt trước" });
   const back = page.getByRole("region", { name: "Mặt sau" });

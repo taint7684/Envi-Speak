@@ -15,7 +15,6 @@ export function ThemeToggle() {
     const load = () => void getLocalDb().preferences.get([profileId, "theme"]).then((entry) => {
       if (!active) return;
       if (entry?.value === "light" || entry?.value === "dark") document.documentElement.dataset.theme = entry.value;
-      else delete document.documentElement.dataset.theme;
     }).catch(() => {});
     load();
     window.addEventListener(cloudChanged, load);
@@ -23,9 +22,10 @@ export function ThemeToggle() {
   }, [ready, profileId]);
 
   function choose(theme: "light" | "dark") {
-    if (!ready) return;
     document.documentElement.dataset.theme = theme;
-    void saveAccountPreference(profileId, "theme", theme).catch(() => {});
+    if (ready) {
+      void saveAccountPreference(profileId, "theme", theme).catch(() => {});
+    }
   }
   return (
     <div className="theme-options">

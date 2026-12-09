@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft, Mic, Volume2, Edit3, CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 
 interface PracticeLayoutProps {
@@ -51,7 +50,6 @@ export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left,
 
       {currentStep !== undefined && totalSteps !== undefined && (
         <div className="practice-layout-stepper">
-          <Progress value={(currentStep / totalSteps) * 100} aria-label="Tiến độ bài học" />
           <div className="practice-layout-step-labels">
             <span className={`practice-layout-step-label ${currentStep >= 0 ? "is-current" : ""}`}>Bắt đầu</span>
             {Array.from({ length: totalSteps }, (_, i) => (

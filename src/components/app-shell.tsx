@@ -108,7 +108,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
   const { ready, user } = useSyncAccount();
   const router = useRouter();
   const pathname = usePathname();
-  const isPractice = PRACTICE_ROUTES.includes(pathname);
+  const isPractice = false as boolean; void PRACTICE_ROUTES;
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -147,7 +147,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
       ) : (
         <>
           <aside className="sidebar">
-            <Link className="brand" href="/" aria-label="EnVi Speak">
+            <Link className="brand brand-link" href="/" aria-label="EnVi Speak">
               <span className="brand-mark">e</span>
               <span className="brand-name">
                 EnVi <strong>Speak</strong>

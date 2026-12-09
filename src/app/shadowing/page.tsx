@@ -148,7 +148,7 @@ export default function ShadowingPage() {
       left={
         <div>
           <div className="shadowing-label">Bài mẫu</div>
-          <Select value={index} onChange={(event) => {
+          <Select label="Bài audio" value={index} onChange={(event) => {
             setIndex(Number(event.target.value));
             setVideoId(null); setNotice(""); setA(null); setB(null); setLoop(false); setSegments([]);
           }}>

@@ -187,8 +187,9 @@ Lưu trùng theo `kind + content` được hợp nhất. Ghi chú cũ `speaking-
 
 ### Ngữ pháp nói
 
-- 16 chủ điểm, 800 bài chủ điểm.
-- Mỗi tab có thêm 100 câu tổng hợp từ cơ bản đến thử thách, chia nhóm 10 câu. Dạng bài gồm trắc nghiệm, điền từ, sửa và viết lại, sắp xếp, nhận diện.
+- 16 chủ điểm. Mỗi lượt có 15 câu theo chủ điểm hoặc 30 câu tổng hợp. Tab Kiểm tra có 24 câu phủ đủ 16 chủ điểm.
+- Chấm ngay từng câu. Bộ kế tiếp không lặp câu mẫu của bộ liền trước. [Mẫu đề và hợp đồng dữ liệu](SPEAKING_GRAMMAR_SETS.md)
+- Ngữ pháp và Reading có thể đưa từ vào Danh sách chưa biết trong bộ NGSL của hồ sơ đang dùng.
 - Có 5 lớp xây câu.
 - Cần kết quả riêng cho từng câu và lưu `grammar_attempt`.
 - Câu đúng có nút Nghe và nút tùy chọn Nói to câu đúng.

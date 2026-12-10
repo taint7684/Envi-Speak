@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { ReadAloudPlayer } from "@/components/read-aloud-player";
+import { SaveUnknownWord } from "@/components/save-unknown-word";
 import { getActiveProfileId } from "@/lib/profile";
 import { getCompletedReadingIds } from "@/lib/reading";
 import { getReadingGrammarFocus } from "@/lib/reading-grammar";
@@ -37,17 +38,6 @@ function ReadingLesson({ passage, onComplete }: {
   ];
   const correct = questions.every(({ answer }, index) => answers[index] === answer);
 
-  const allWords = useMemo(() => {
-    const words = new Set<string>();
-    passage.paragraphs.forEach((p) => {
-      p.split(/\s+/).forEach((w) => {
-        const clean = w.replace(/[.,!?;:"'()\[\]]/g, "");
-        if (clean.length > 3) words.add(clean);
-      });
-    });
-    return [...words];
-  }, [passage]);
-
   async function saveSummary(turn: CapturedTurn) {
     const profileId = await getActiveProfileId();
     await saveRecording(profileId, passage.id, turn.blob, turn.onset, {
@@ -77,6 +67,7 @@ function ReadingLesson({ passage, onComplete }: {
         </header>
         <Card className="reading-passage-body">
           <ReadAloudPlayer text={passage.paragraphs.join(" ")} lang="en-US" />
+          <SaveUnknownWord key={passage.id} text={passage.paragraphs.join(" ")} />
           <section className="reading-grammar-focus" aria-label="Ngữ pháp vận dụng">
             <h3>{grammarFocus.title}</h3>
             <p lang="vi">{grammarFocus.hint}</p>

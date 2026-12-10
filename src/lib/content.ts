@@ -56,7 +56,7 @@ export function isCompleteSourceCatalog(rows: readonly Sentence[]) {
 
 export async function fetchSourceCatalog(): Promise<Sentence[]> {
   const first = await fetch("/data/batch1_from_pdf.json", { cache: "no-store" });
-  // Git deployments keep the private PDF batches out of the public checkout.
+  // Keep the supplementary bank available if the source assets cannot be served.
   if (first.status === 404) return [];
   const rows = (await Promise.all(sourceBatchSizes.map(async (expectedSize, index) => {
     const response = index === 0

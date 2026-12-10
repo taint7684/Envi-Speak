@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0721",
+    "en": "Can I borrow some money?",
+    "vi_hint": "Tôi có thể mượn một ít tiền không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 58,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0722",
+    "en": "Can I have the bill please?",
+    "vi_hint": "Làm ơn đưa phiếu tính tiền.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 60,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0723",
+    "en": "Can you call back later?",
+    "vi_hint": "Bạn có thể gọi lại sau được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 62,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0724",
+    "en": "Can you call me back later?",
+    "vi_hint": "Bạn có thể gọi lại cho tôi sau được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 64,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0725",
+    "en": "Can you carry this for me?",
+    "vi_hint": "Bạn có thể mang giúp tôi cái này được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 67,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0726",
+    "en": "Can you fix this?",
+    "vi_hint": "Bạn có thể sửa cái này không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 69,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0727",
+    "en": "Can you give me an example?",
+    "vi_hint": "Bạn có thể cho tôi một thí dụ được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 71,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0728",
+    "en": "Can you speak louder please?",
+    "vi_hint": "Bạn có thể nói lớn hơn được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 5,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0729",
+    "en": "Can you swim?",
+    "vi_hint": "Bạn biết bơi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 7,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0730",
+    "en": "Do you accept U.S. Dollars?",
+    "vi_hint": "Bạn có nhận đô Mỹ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 9,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0731",
+    "en": "Do you have a girlfriend?",
+    "vi_hint": "Bạn có bạn gái không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 11,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0732",
+    "en": "Do you have a problem?",
+    "vi_hint": "Bạn có vấn đề à?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 13,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0733",
+    "en": "Do you have an appointment?",
+    "vi_hint": "Bạn có hẹn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 15,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0734",
+    "en": "Do you hear that?",
+    "vi_hint": "Bạn có nghe cái đó không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 17,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0735",
+    "en": "Do you know how to get to the Marriott Hotel?",
+    "vi_hint": "Bạn có biết đường tới khách sạn Marriott không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 20,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0736",
+    "en": "Do you know what this means?",
+    "vi_hint": "Bạn có biết cái này nghĩa là gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 23,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0737",
+    "en": "Do you know where I can get a taxi?",
+    "vi_hint": "Bạn có biết tôi có thể gọi tắc xi ở đâu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 25,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0738",
+    "en": "Do you know where my glasses are?",
+    "vi_hint": "Bạn có biết cặp kính của tôi ở đâu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 27,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0739",
+    "en": "Do you like your co-workers?",
+    "vi_hint": "Bạn có thích bạn đồng nghiệp của bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 30,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0740",
+    "en": "Do you need anything else?",
+    "vi_hint": "Bạn còn cần gì nữa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 32,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0741",
+    "en": "Do you understand?",
+    "vi_hint": "Bạn có hiểu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 34,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0742",
+    "en": "Does he like the school?",
+    "vi_hint": "Anh ta có thích trường đó không/",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 36,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0743",
+    "en": "Give me the pen.",
+    "vi_hint": "Đưa tôi cây viết.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 38,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0744",
+    "en": "How do you know?",
+    "vi_hint": "Làm sao bạn biết?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 40,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0745",
+    "en": "How is she?",
+    "vi_hint": "Cô ta thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 42,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0746",
+    "en": "How long is it?",
+    "vi_hint": "Nó dài bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 44,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0747",
+    "en": "How many?",
+    "vi_hint": "Bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 46,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0748",
+    "en": "How much is it?",
+    "vi_hint": "Nó giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 48,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0749",
+    "en": "I have a lot of things to do.",
+    "vi_hint": "Tôi có nhiều việc phải làm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 50,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0750",
+    "en": "In 30 minutes.",
+    "vi_hint": "Trong vòng 30 phút.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 52,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0751",
+    "en": "Is anyone else coming?",
+    "vi_hint": "Còn ai khác tới không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 54,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0752",
+    "en": "Is everything ok?",
+    "vi_hint": "Mọi việc ổn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 56,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0753",
+    "en": "Is it cold outside?",
+    "vi_hint": "Bên ngoài trời lạnh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 58,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0754",
+    "en": "Is it far from here?",
+    "vi_hint": "Nó cách xa đây không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 60,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0755",
+    "en": "Is it hot?",
+    "vi_hint": "Nó nóng không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 62,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0756",
+    "en": "Is it raining?",
+    "vi_hint": "Trời đang mưa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 64,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0757",
+    "en": "Is there anything cheaper?",
+    "vi_hint": "Có thứ gì rẻ hơn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 66,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0758",
+    "en": "Is your son here?",
+    "vi_hint": "Con trai bạn có đây không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 68,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0759",
+    "en": "Should I wait?",
+    "vi_hint": "Tôi nên đợi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 70,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0760",
+    "en": "The big one or the small one?",
+    "vi_hint": "Cái lớn hay cái nhỏ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 72,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0761",
+    "en": "The cars are American.",
+    "vi_hint": "Những chiếc xe là xe Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 25,
+      "line": 74,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0762",
+    "en": "Were there any problems?",
+    "vi_hint": "Đã có vấn đề gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 5,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0763",
+    "en": "Were you at the library last night?",
+    "vi_hint": "Bạn có ở thư viện tối qua không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 7,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0764",
+    "en": "What are you doing?",
+    "vi_hint": "Bạn đang làm gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 9,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0765",
+    "en": "What are you thinking about?",
+    "vi_hint": "Bạn đang nghĩ gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 11,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0766",
+    "en": "What are you two talking about?",
+    "vi_hint": "Hai bạn đang nói chuyện gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 13,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0767",
+    "en": "What did you do last night?",
+    "vi_hint": "Tối qua bạn làm gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 15,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0768",
+    "en": "What did you do yesterday?",
+    "vi_hint": "Hôm qua bạn làm gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 17,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0769",
+    "en": "What did you think?",
+    "vi_hint": "Bạn đã nghĩ gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 19,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0770",
+    "en": "What do they study?",
+    "vi_hint": "Họ học gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 21,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0771",
+    "en": "What do you have?",
+    "vi_hint": "Bạn có gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 23,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0772",
+    "en": "What do you think?",
+    "vi_hint": "Bạn nghĩ gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 25,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0773",
+    "en": "What happened?",
+    "vi_hint": "Điều gì đã xảy ra?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 27,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0774",
+    "en": "What is it?",
+    "vi_hint": "Nó là cái gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 29,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0775",
+    "en": "What is that?",
+    "vi_hint": "Đó là cái gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 31,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0776",
+    "en": "What should I wear?",
+    "vi_hint": "Tôi nên mặc gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 33,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0777",
+    "en": "What's in it?",
+    "vi_hint": "Có gì trong nó?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 35,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0778",
+    "en": "What's the temperature?",
+    "vi_hint": "Nhiệt độ bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 37,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0779",
+    "en": "What's this?",
+    "vi_hint": "Cái gì đây?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 39,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0780",
+    "en": "What's up?",
+    "vi_hint": "Có chuyện gì vậy?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 41,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0781",
+    "en": "Where are you from?",
+    "vi_hint": "Bạn từ đâu tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 43,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0782",
+    "en": "Where can I rent a car?",
+    "vi_hint": "Tôi có thể thuê xe hơi ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 45,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0783",
+    "en": "Where did it happen?",
+    "vi_hint": "Nó đã xảy ra ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 47,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0784",
+    "en": "Where did you learn it?",
+    "vi_hint": "Bạn đã học nó ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 49,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0785",
+    "en": "Where is he from?",
+    "vi_hint": "Anh ta từ đâu tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 51,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0786",
+    "en": "Where is he?",
+    "vi_hint": "Anh ta ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 53,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0787",
+    "en": "Which is better, the spaghetti or chicken salad?",
+    "vi_hint": "Món nào ngon hơn, mì Ý hay rau gà?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 55,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0788",
+    "en": "Which one do you want?",
+    "vi_hint": "Bạn muốn cái nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 58,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0789",
+    "en": "Which one is cheaper?",
+    "vi_hint": "Cái nào rẻ hơn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 60,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0790",
+    "en": "Which one is the best?",
+    "vi_hint": "Cái nào tốt nhất?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 62,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0791",
+    "en": "Which school does he go to?",
+    "vi_hint": "Anh ta học trường nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 64,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0792",
+    "en": "Who are they?",
+    "vi_hint": "Họ là ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 66,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0793",
+    "en": "Who are you looking for?",
+    "vi_hint": "Bạn đang tìm ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 68,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0794",
+    "en": "Who is it?",
+    "vi_hint": "Ai đây? (hỏi ai đang gọi điện thoại)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 70,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0795",
+    "en": "Who taught you that?",
+    "vi_hint": "Ai dạy bạn cái đó?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 26,
+      "line": 72,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0796",
+    "en": "Who's calling?",
+    "vi_hint": "Ai đang gọi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 5,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0797",
+    "en": "Who's that man over there?",
+    "vi_hint": "Người đàn ông đằng kia là ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 7,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0798",
+    "en": "Why did you say that?",
+    "vi_hint": "Tại sao bạn đã nói điều đó?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 9,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0799",
+    "en": "Will you pass me the salt please?",
+    "vi_hint": "Làm ơn đưa giùm tôi lọ muối.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 11,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0800",
+    "en": "Will you put this in the car for me?",
+    "vi_hint": "Làm ơn đặt cái này vào trong xe giúp tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 13,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0801",
+    "en": "Would you ask him to call me back please?",
+    "vi_hint": "Làm ơn nói với anh ta gọi lại cho tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 15,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0802",
+    "en": "Yes.",
+    "vi_hint": "Vâng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 17,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0803",
+    "en": "You have a very nice car.",
+    "vi_hint": "Bạn có một chiếc xe rất đẹp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 19,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0804",
+    "en": "You look like my sister.",
+    "vi_hint": "Bạn trông giống em gái (chị) của tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 21,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0805",
+    "en": "6 dollars per hour.",
+    "vi_hint": "6 đô 1 giờ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 24,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0806",
+    "en": "Are you waiting for someone?",
+    "vi_hint": "Bạn đang chờ ai đó hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 26,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0807",
+    "en": "Are you working today?",
+    "vi_hint": "Hôm nay bạn có làm việc không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 28,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0808",
+    "en": "Bring me my shirt please.",
+    "vi_hint": "Làm ơn đưa giùm cái áo sơ mi của tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 30,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0809",
+    "en": "Do you like to watch TV?",
+    "vi_hint": "Bạn có thích xem tivi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 32,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0810",
+    "en": "Do you like your boss?",
+    "vi_hint": "Bạn có thích sếp của bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 34,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0811",
+    "en": "Have you finished studying?",
+    "vi_hint": "Bạn đã học xong chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 36,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0812",
+    "en": "He works at a computer company in New York.",
+    "vi_hint": "Anh ta làm việc tại một công ty máy tính ở New York.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 39,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0813",
+    "en": "He's an Engineer.",
+    "vi_hint": "Anh ta là kỹ sư.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 42,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0814",
+    "en": "He's very hard working.",
+    "vi_hint": "Anh ta rất chăm chỉ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 44,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0815",
+    "en": "How long have you worked here?",
+    "vi_hint": "Bạn đã làm việc ở đây bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 46,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0816",
+    "en": "How many hours a week do you work?",
+    "vi_hint": "Bạn làm việc mấy giờ một tuần?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 48,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0817",
+    "en": "How much money do you have?",
+    "vi_hint": "Bạn có bao nhiêu tiền?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 50,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0818",
+    "en": "How was the trip?",
+    "vi_hint": "Chuyến đi thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 52,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0819",
+    "en": "How's the weather?",
+    "vi_hint": "Thời tiết thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 54,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0820",
+    "en": "I forget.",
+    "vi_hint": "Tôi quên.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 56,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  }
+]

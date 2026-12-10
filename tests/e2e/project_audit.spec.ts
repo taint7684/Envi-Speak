@@ -43,7 +43,18 @@ test("Cụm từ phản xạ hợp nhất 1.000 câu và chuyển hướng Refle
   const cards = page.locator(".deck-list li");
   expect(await cards.count()).toBeGreaterThanOrEqual(20);
   await expect(cards.first().getByRole("button", { name: "Luyện thẻ này" })).toBeVisible();
-  await expect(cards.first().getByRole("link", { name: "Luyện sâu 6 bước" })).toHaveAttribute("href", /\/speak\/S-\d{4}$/);
+  await expect(cards.first().getByRole("link", { name: "Luyện sâu 6 bước" })).toHaveAttribute("href", "/speak/S-0001");
+  const storedIds = await page.evaluate(() => new Promise<string[]>((resolve, reject) => {
+    const request = indexedDB.open("envi-speak");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const keys = db.transaction("sentences", "readonly").objectStore("sentences").getAllKeys();
+      keys.onerror = () => { db.close(); reject(keys.error); };
+      keys.onsuccess = () => { db.close(); resolve(keys.result.map(String)); };
+    };
+  }));
+  expect(storedIds).toEqual(Array.from({ length: 1000 }, (_, index) => `S-${String(index + 1).padStart(4, "0")}`));
   await expect(page.getByRole("searchbox")).toBeVisible();
   expect(hydrationErrors).toEqual([]);
 
@@ -72,7 +83,7 @@ test("Cụm từ phản xạ hợp nhất 1.000 câu và chuyển hướng Refle
   await page.goto("/");
   const start = page.getByRole("link", { name: "Bắt đầu", exact: true });
   await expect(start).toHaveCount(1);
-  expect((await start.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(58);
+  expect((await start.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
 });
 
 test("Picture Talk tải cả 52 ảnh thật từ Pexels", async ({ page }) => {

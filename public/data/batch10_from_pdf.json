@@ -1,0 +1,434 @@
+[
+  {
+    "id": "S-0821",
+    "en": "I still have a lot of things to buy.",
+    "vi_hint": "Tôi còn nhiều thứ phải mua.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 58,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0822",
+    "en": "I'm good.",
+    "vi_hint": "Tôi khỏe.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 60,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0823",
+    "en": "I'm ready.",
+    "vi_hint": "Tôi sẵn sàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 62,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0824",
+    "en": "I've seen it.",
+    "vi_hint": "Tôi đã thấy nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 64,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0825",
+    "en": "What do you do for work?",
+    "vi_hint": "Bạn làm nghề gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 66,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0826",
+    "en": "What do your parents do for work?",
+    "vi_hint": "Bố mẹ bạn làm nghề gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 68,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0827",
+    "en": "What does he do for work?",
+    "vi_hint": "Anh ta làm nghề gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 27,
+      "line": 70,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0828",
+    "en": "What does your father do for work?",
+    "vi_hint": "Bố bạn làm nghề gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 5,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0829",
+    "en": "What time do you go to work everyday?",
+    "vi_hint": "Mỗi ngày bạn đi làm lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 7,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0830",
+    "en": "What's the matter?",
+    "vi_hint": "Có chuyện gì vậy?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 9,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0831",
+    "en": "When do you arrive in the U.S.?",
+    "vi_hint": "Khi nào bạn tới Mỹ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 11,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0832",
+    "en": "When do you get off work?",
+    "vi_hint": "Khi nào bạn xong việc?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 13,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0833",
+    "en": "Where did you put it?",
+    "vi_hint": "Bạn đã đặt nó ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 15,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0834",
+    "en": "Where do you want to go?",
+    "vi_hint": "Bạn muốn đi đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 17,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0835",
+    "en": "Where does it hurt?",
+    "vi_hint": "Đau ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 19,
+      "section": "XVI. VIỆC LÀM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0836",
+    "en": "Come here.",
+    "vi_hint": "Tới đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 22,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0837",
+    "en": "Do you think it'll rain today?",
+    "vi_hint": "Bạn có nghĩ ngày mai trời sẽ mưa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 24,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0838",
+    "en": "Do you think it's going to rain tomorrow?",
+    "vi_hint": "Bạn có nghĩ ngày mai trời sẽ mưa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 26,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0839",
+    "en": "Does it often snow in the winter in Massachusetts?",
+    "vi_hint": "Trời có thường mưa tuyết vào mùa đông ở Massachusetts không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 29,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0840",
+    "en": "How's business?",
+    "vi_hint": "Việc làm ăn thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 32,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0841",
+    "en": "Is it close?",
+    "vi_hint": "Nó gần không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 34,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0842",
+    "en": "Is it possible?",
+    "vi_hint": "Điều đó có thể không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 36,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0843",
+    "en": "Is it ready?",
+    "vi_hint": "Nó sẵn sàng không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 38,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0844",
+    "en": "It costs 20 dollars per hour.",
+    "vi_hint": "Giá 20 đô một giờ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 40,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0845",
+    "en": "It hurts here.",
+    "vi_hint": "Đau ở đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 42,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0846",
+    "en": "It will arrive shortly.",
+    "vi_hint": "Nó sẽ sớm tới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 44,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0847",
+    "en": "It's far from here.",
+    "vi_hint": "Nó cách xa đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 46,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0848",
+    "en": "It's going to be hot today.",
+    "vi_hint": "Hôm nay trời sẽ nóng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 48,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0849",
+    "en": "It's north of here.",
+    "vi_hint": "Nó ở phía bắc nơi này.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 50,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0850",
+    "en": "It's over there.",
+    "vi_hint": "Nó ở đằng kia.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 52,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0851",
+    "en": "It's raining.",
+    "vi_hint": "Trời đang mưa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 54,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0852",
+    "en": "It's too late.",
+    "vi_hint": "Muộn quá rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 56,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0853",
+    "en": "It's very important.",
+    "vi_hint": "Nó rất quan trọng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 58,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0854",
+    "en": "The roads are slippery.",
+    "vi_hint": "Đường trơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 60,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0855",
+    "en": "What will the weather be like tomorrow?",
+    "vi_hint": "Ngày mai thời tiết thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 62,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0856",
+    "en": "What's the room rate?",
+    "vi_hint": "Giá phòng bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 28,
+      "line": 64,
+      "section": "XVII. THỜI TIẾT"
+    },
+    "review_status": "draft"
+  }
+]

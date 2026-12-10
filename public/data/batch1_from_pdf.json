@@ -1,0 +1,670 @@
+[
+  {
+    "id": "S-0001",
+    "pack": "P-001",
+    "topic": 10,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Be careful driving.",
+    "slots": [],
+    "cue_en": "Your friend is about to drive home in heavy rain. Tell them to take care.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "be careful driving"
+    ],
+    "def_en": "",
+    "vi_hint": "Lái xe cẩn thận.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "travel_safety"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 6,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0002",
+    "pack": "P-001",
+    "topic": 9,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Be careful.",
+    "slots": [],
+    "cue_en": "Your friend is about to pick up a hot pan. Warn them.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "be careful"
+    ],
+    "def_en": "",
+    "vi_hint": "Hãy cẩn thận.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "safety"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 8,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0003",
+    "pack": "P-001",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Can you translate this for me?",
+    "slots": [
+      "this",
+      "the message",
+      "the note"
+    ],
+    "cue_en": "You get a message in a language you don't know. Ask a friend to translate the message for you.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "translate ... for me"
+    ],
+    "def_en": "",
+    "vi_hint": "Bạn có thể dịch cho tôi cái này được không?",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "ask_for_help"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 10,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0004",
+    "pack": "P-001",
+    "topic": 10,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Chicago is very different from Boston.",
+    "slots": [
+      "Boston",
+      "Seattle",
+      "New York"
+    ],
+    "cue_en": "Tell your friend that Chicago and Boston are very different. Start with Chicago.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "very different from"
+    ],
+    "def_en": "",
+    "vi_hint": "Chicago rất khác Boston.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "compare_places"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 12,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0005",
+    "pack": "P-001",
+    "topic": 9,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Don't worry.",
+    "slots": [],
+    "cue_en": "Your friend thinks you are upset about a small delay. Reassure them.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "don't worry"
+    ],
+    "def_en": "",
+    "vi_hint": "Đừng lo.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "reassurance"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 14,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0006",
+    "pack": "P-001",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Everyone knows it.",
+    "slots": [],
+    "cue_en": "Someone asks whether the news is still a secret. Say that everybody knows.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "everyone knows"
+    ],
+    "def_en": "",
+    "vi_hint": "Mọi người biết điều đó.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "shared_information"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 16,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0007",
+    "pack": "P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Everything is ready.",
+    "slots": [],
+    "cue_en": "Someone asks if they can start now. Tell them that all the preparations are done.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "everything is ready"
+    ],
+    "def_en": "",
+    "vi_hint": "Mọi thứ đã sẵn sàng.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "readiness"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 18,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0008",
+    "pack": "P-001",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Excellent.",
+    "slots": [],
+    "cue_en": "Your friend has done a great job. Give them a short, enthusiastic compliment.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "excellent"
+    ],
+    "def_en": "",
+    "vi_hint": "Xuất sắc.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "praise"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 20,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0009",
+    "pack": "P-001",
+    "topic": 1,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "From time to time.",
+    "slots": [],
+    "cue_en": "A friend asks how often you go for a walk. Say that you do it sometimes.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "from time to time"
+    ],
+    "def_en": "",
+    "vi_hint": "Thỉnh thoảng.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "frequency"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 22,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0010",
+    "pack": "P-001",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Good idea.",
+    "slots": [],
+    "cue_en": "Your friend suggests meeting after work. Show that you like the suggestion.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "good idea"
+    ],
+    "def_en": "",
+    "vi_hint": "Ý kiến hay.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "agreement"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 24,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0011",
+    "pack": "P-002",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "He likes it very much.",
+    "slots": [],
+    "cue_en": "A friend asks what your brother thinks of his gift. Say that he likes it a lot.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "likes it very much"
+    ],
+    "def_en": "",
+    "vi_hint": "Anh ta thích nó lắm.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "preferences"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 26,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0012",
+    "pack": "P-002",
+    "topic": 9,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Help!",
+    "slots": [],
+    "cue_en": "You need help right away. Call out in one word.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "help"
+    ],
+    "def_en": "",
+    "vi_hint": "Giúp tôi!",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "urgent_help"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 28,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0013",
+    "pack": "P-002",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "He's coming soon.",
+    "slots": [],
+    "cue_en": "A friend asks when Ben will get here. Tell them he'll be here soon.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "coming soon"
+    ],
+    "def_en": "",
+    "vi_hint": "Anh ta sắp tới.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "arrival"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 30,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0014",
+    "pack": "P-002",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "He's right.",
+    "slots": [],
+    "cue_en": "Your friend asks whether you agree with Ben's answer. Say that Ben is right.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "he's right"
+    ],
+    "def_en": "",
+    "vi_hint": "Anh ta đúng.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "agreement"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 32,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0015",
+    "pack": "P-002",
+    "topic": 8,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "He's very annoying.",
+    "slots": [],
+    "cue_en": "A friend asks how you feel about a man who keeps bothering you. Say that you find him very annoying.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "very annoying"
+    ],
+    "def_en": "",
+    "vi_hint": "Anh ta quấy rối quá.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "relationships"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 34,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0016",
+    "pack": "P-002",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "He's very famous.",
+    "slots": [],
+    "cue_en": "Your friend asks why so many people know this actor. Say that he is very famous.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "very famous"
+    ],
+    "def_en": "",
+    "vi_hint": "Anh ta rất nổi tiếng.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "describing_people"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 36,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0017",
+    "pack": "P-002",
+    "topic": 3,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "How are you?",
+    "slots": [],
+    "cue_en": "You run into a friend. Ask how they are.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "how are you"
+    ],
+    "def_en": "",
+    "vi_hint": "Bạn khỏe không?",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "greeting"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 38,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0018",
+    "pack": "P-002",
+    "topic": 4,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "How's work going?",
+    "slots": [],
+    "cue_en": "You see a friend after their first week at a new job. Ask how things are going at work.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "how's work going"
+    ],
+    "def_en": "",
+    "vi_hint": "Việc làm thế nào?",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "work_check_in"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 40,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0019",
+    "pack": "P-002",
+    "topic": 10,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "Hurry!",
+    "slots": [],
+    "cue_en": "You're about to miss the bus. Tell your friend to move faster in one word.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "hurry"
+    ],
+    "def_en": "",
+    "vi_hint": "Nhanh lên!",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "urgency"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 42,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  },
+  {
+    "id": "S-0020",
+    "pack": "P-002",
+    "topic": 6,
+    "round": 1,
+    "layer": "L1",
+    "cefr": "B1",
+    "en": "I ate already.",
+    "slots": [],
+    "cue_en": "A friend offers you dinner. Tell them that you have already eaten.",
+    "cue_image": "",
+    "variants": [],
+    "chunks": [
+      "ate already"
+    ],
+    "def_en": "",
+    "vi_hint": "Tôi đã ăn rồi.",
+    "register": "neutral",
+    "audio": {
+      "url": "",
+      "kind": "tts"
+    },
+    "review_status": "draft",
+    "tags": [
+      "meals"
+    ],
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 44,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    }
+  }
+]

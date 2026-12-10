@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0321",
+    "en": "I'd like to speak to Mr. Smith please.",
+    "vi_hint": "Tôi muốn nói chuyện với ông Smith, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 47,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0322",
+    "en": "I'll be right back.",
+    "vi_hint": "Tôi sẽ trở lại ngay.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 49,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0323",
+    "en": "I'll call back later.",
+    "vi_hint": "Tôi sẽ gọi lại sau.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 51,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0324",
+    "en": "I'll call you on Friday.",
+    "vi_hint": "Tôi sẽ gọi bạn vào thứ sáu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 53,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0325",
+    "en": "I'll teach you.",
+    "vi_hint": "Tôi sẽ dạy bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 55,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0326",
+    "en": "I'm ok.",
+    "vi_hint": "Tôi ổn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 57,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0327",
+    "en": "Is there an English speaking guide?",
+    "vi_hint": "Có hướng dẫn viên nói tiếng Anh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 59,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0328",
+    "en": "Male or female?",
+    "vi_hint": "Nam hay nữ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 61,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0329",
+    "en": "My cell phone doesn't have good reception.",
+    "vi_hint": "Điện thoại di động của tôi không nhận tín hiệu tốt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 64,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0330",
+    "en": "My cell phone doesn't work.",
+    "vi_hint": "Điện thoại di động của tôi bị hỏng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 66,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0331",
+    "en": "Please take off your shoes.",
+    "vi_hint": "Làm ơn cởi giày ra.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 68,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0332",
+    "en": "Sorry, I think I have the wrong number.",
+    "vi_hint": "Xin lỗi, tôi nghĩ tôi gọi nhầm số.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 70,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0333",
+    "en": "What is the area code?",
+    "vi_hint": "Mã vùng là bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 5,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0334",
+    "en": "What's the name of the company you work for?",
+    "vi_hint": "Tên của công ty bạn làm việc là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 7,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0335",
+    "en": "What's wrong?",
+    "vi_hint": "Có gì không ổn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 10,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0336",
+    "en": "What's your address?",
+    "vi_hint": "Địa chỉ của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 12,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0337",
+    "en": "Where can I find a hospital?",
+    "vi_hint": "Tôi có thể tìm được một bệnh viện ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 14,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0338",
+    "en": "Where's the closest restaurant?",
+    "vi_hint": "Nhà hàng gần nhất ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 16,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0339",
+    "en": "Where's the pharmacy?",
+    "vi_hint": "Hiệu thuốc ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 18,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0340",
+    "en": "Who are you?",
+    "vi_hint": "Bạn là ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 20,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0341",
+    "en": "Who is that?",
+    "vi_hint": "Đó là ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 22,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0342",
+    "en": "Who would you like to speak to?",
+    "vi_hint": "Bạn muốn nói chuyện với ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 24,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0343",
+    "en": "Will you take me home?",
+    "vi_hint": "Làm ơn đưa tôi về nhà.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 26,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0344",
+    "en": "Would you like water or milk?",
+    "vi_hint": "Bạn muốn uống nước hay sữa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 28,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0345",
+    "en": "11 days ago.",
+    "vi_hint": "Cách đây 11 ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 31,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0346",
+    "en": "2 hours.",
+    "vi_hint": "2 tiếng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 33,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0347",
+    "en": "A long time ago.",
+    "vi_hint": "Cách nay đã lâu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 35,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0348",
+    "en": "All day.",
+    "vi_hint": "Suốt ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 37,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0349",
+    "en": "Are they coming this evening?",
+    "vi_hint": "Tối nay họ có tới không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 39,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0350",
+    "en": "Are you comfortable?",
+    "vi_hint": "Bạn có thoải mái không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 41,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0351",
+    "en": "Are your children with you?",
+    "vi_hint": "Con của bạn có đi với bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 43,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0352",
+    "en": "As soon as possible.",
+    "vi_hint": "Càng sớm càng tốt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 45,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0353",
+    "en": "At 3 o'clock in the afternoon.",
+    "vi_hint": "Lúc 3 giờ chiều.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 47,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0354",
+    "en": "At 5th street.",
+    "vi_hint": "Tại đường số 5.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 49,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0355",
+    "en": "At 7 o'clock at night.",
+    "vi_hint": "Lúc 7 giờ tối.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 51,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0356",
+    "en": "At 7 o'clock in the morning.",
+    "vi_hint": "Lúc 7 giờ sáng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 53,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0357",
+    "en": "At what time did it happen?",
+    "vi_hint": "Việc đó xảy ra lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 55,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0358",
+    "en": "Can I help you?",
+    "vi_hint": "Tôi có thể giúp gì bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 57,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0359",
+    "en": "Do you have a swimming pool?",
+    "vi_hint": "Bạn có hồ bơi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 59,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0360",
+    "en": "Do you have this in size 11?",
+    "vi_hint": "Bạn có món này cỡ 11 không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 61,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0361",
+    "en": "Do you think you'll be back by 11:30?",
+    "vi_hint": "Bạn có nghĩ là bạn sẽ trở lại lúc 11:30 không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 64,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0362",
+    "en": "Every week.",
+    "vi_hint": "Hàng tuần.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 66,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0363",
+    "en": "Everyday I get up at 6AM.",
+    "vi_hint": "Hàng ngày tôi dạy lúc 6 giờ sáng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 68,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0364",
+    "en": "Expiration date.",
+    "vi_hint": "Ngày hết hạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 13,
+      "line": 70,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0365",
+    "en": "Have you been waiting long?",
+    "vi_hint": "Bạn đợi đã lâu chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 5,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0366",
+    "en": "He'll be back in 20 minutes.",
+    "vi_hint": "Anh ta sẽ trở lại trong vòng 20 phút nữa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 7,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0367",
+    "en": "His family is coming tomorrow.",
+    "vi_hint": "Gia đình anh ta sẽ tới vào ngày mai.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 9,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0368",
+    "en": "How about Saturday?",
+    "vi_hint": "Còn thứ bảy thì sao?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 11,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0369",
+    "en": "How long are you going to stay in California?",
+    "vi_hint": "Bạn sẽ ở California bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 13,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0370",
+    "en": "How long are you going to stay?",
+    "vi_hint": "Bạn sẽ ở bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 16,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0371",
+    "en": "How long will it take?",
+    "vi_hint": "Sẽ mất bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 18,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0372",
+    "en": "How much altogether?",
+    "vi_hint": "Tất cả bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 20,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0373",
+    "en": "How much will it cost?",
+    "vi_hint": "Sẽ tốn bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 22,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0374",
+    "en": "I don't have enough money.",
+    "vi_hint": "Tôi không có đủ tiền.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 24,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0375",
+    "en": "I'm getting ready to go out.",
+    "vi_hint": "Tôi chuẩn bị đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 26,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0376",
+    "en": "I'm just looking.",
+    "vi_hint": "Tôi chỉ xem thôi. (mua sắm)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 28,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0377",
+    "en": "I'm worried too.",
+    "vi_hint": "Tôi cũng lo.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 30,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0378",
+    "en": "It rained very hard today.",
+    "vi_hint": "Hôm nay trời mưa rất lớn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 32,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0379",
+    "en": "It'll be cold this evening.",
+    "vi_hint": "Tối nay trời sẽ lạnh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 34,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0380",
+    "en": "It's 17 dollars.",
+    "vi_hint": "Giá 17 đồng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 36,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0381",
+    "en": "It's 6AM.",
+    "vi_hint": "Bây giờ là 6 giờ sáng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 38,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0382",
+    "en": "It's 8:45.",
+    "vi_hint": "Bây giờ là 8:45.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 40,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0383",
+    "en": "It's a quarter to 7.",
+    "vi_hint": "Bây giờ là 7 giờ thiếu 15.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 42,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0384",
+    "en": "It's going to snow today.",
+    "vi_hint": "Hôm nay trời sẽ mưa tuyết.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 44,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0385",
+    "en": "It's here.",
+    "vi_hint": "Nó đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 46,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0386",
+    "en": "It's there.",
+    "vi_hint": "Nó ở đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 48,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0387",
+    "en": "I've already seen it.",
+    "vi_hint": "Tôi đã xem nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 50,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0388",
+    "en": "John is going on vacation tomorrow.",
+    "vi_hint": "Ngày mai John sẽ đi nghỉ mát.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 52,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0389",
+    "en": "My birthday is August 27th.",
+    "vi_hint": "Sinh nhật của tôi là 27 tháng 8.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 54,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0390",
+    "en": "Now or later?",
+    "vi_hint": "Bây giờ hoặc sau?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 56,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0391",
+    "en": "October 22nd.",
+    "vi_hint": "22 tháng mười.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 58,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0392",
+    "en": "She wants to know when you're coming.",
+    "vi_hint": "Cô ta muốn biết khi nào bạn tới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 60,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0393",
+    "en": "Sometimes I go to sleep at 11PM, sometimes at 11:30PM.",
+    "vi_hint": "Thỉnh thoảng tôi đi ngủ lúc 11 giờ tối, thỉnh thoảng 11:30.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 63,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0394",
+    "en": "The whole day.",
+    "vi_hint": "Cả ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 66,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0395",
+    "en": "There's plenty of time.",
+    "vi_hint": "Có nhiều thời gian.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 68,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0396",
+    "en": "We're late.",
+    "vi_hint": "Chúng ta trễ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 70,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0397",
+    "en": "What day are they coming over?",
+    "vi_hint": "Ngày nào họ sẽ tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 72,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0398",
+    "en": "What day of the week is it?",
+    "vi_hint": "Hôm nay là thứ mấy?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 14,
+      "line": 74,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0399",
+    "en": "What is today's date?",
+    "vi_hint": "Hôm nay ngày mấy?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 5,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0400",
+    "en": "What time are they arriving?",
+    "vi_hint": "Mấy giờ họ sẽ tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 7,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0401",
+    "en": "What time did you get up?",
+    "vi_hint": "Bạn đã thức dậy lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 9,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0402",
+    "en": "What time did you go to sleep?",
+    "vi_hint": "Bạn đã đi ngủ lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 11,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0403",
+    "en": "What time did you wake up?",
+    "vi_hint": "Bạn tỉnh giấc lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 13,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0404",
+    "en": "What time do you think you'll arrive?",
+    "vi_hint": "Bạn nghĩ bạn sẽ tới lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 15,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0405",
+    "en": "What time does it start?",
+    "vi_hint": "Mấy giờ nó bắt đầu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 17,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0406",
+    "en": "What time is it?",
+    "vi_hint": "Bây giờ là mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 19,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0407",
+    "en": "What's your religion?",
+    "vi_hint": "Bạn theo tôn giáo nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 21,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0408",
+    "en": "When are they coming?",
+    "vi_hint": "Khi nào họ tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 23,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0409",
+    "en": "When are you coming back?",
+    "vi_hint": "Khi nào bạn trở lại?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 25,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0410",
+    "en": "When are you going to pick up your friend?",
+    "vi_hint": "Khi nào bạn đón người bạn của bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 27,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0411",
+    "en": "When are you leaving?",
+    "vi_hint": "Khi nào bạn ra đi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 29,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0412",
+    "en": "When are you moving?",
+    "vi_hint": "Khi nào bạn chuyển đi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 31,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0413",
+    "en": "When I went to the store, they didn't have any apples.",
+    "vi_hint": "Khi tôi tới cửa hàng, họ không có táo.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 33,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0414",
+    "en": "When is the next bus to Philidalphia?",
+    "vi_hint": "Chuyến xe buýt kế tiếp đi Philadelphia khi nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 37,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0415",
+    "en": "When is your birthday?",
+    "vi_hint": "Sinh nhật bạn khi nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 39,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0416",
+    "en": "When was the last time you talked to your mother?",
+    "vi_hint": "Bạn nói chuyện với mẹ bạn lần cuối khi nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 41,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0417",
+    "en": "When will he be back?",
+    "vi_hint": "Khi nào anh ta sẽ trở lại?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 44,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0418",
+    "en": "When will it be ready?",
+    "vi_hint": "Khi nào nó sẽ sẵn sàng?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 46,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0419",
+    "en": "Where are you going to go?",
+    "vi_hint": "Bạn sẽ đi đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 48,
+      "section": "VII. THỜI GIAN & NGÀY THÁNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0420",
+    "en": "Are you busy?",
+    "vi_hint": "Bạn có bận không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 51,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  }
+]

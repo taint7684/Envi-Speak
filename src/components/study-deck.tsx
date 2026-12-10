@@ -9,6 +9,7 @@ import { appendReviewEvent, getLocalDb, getLocalSentences, getLocalVocabulary } 
 import { getActiveProfileId } from "@/lib/profile";
 import type { Rating } from "@/lib/replay";
 import { getReviewProgress } from "@/lib/reviews";
+import { isSourceSentence } from "@/lib/content";
 import { appendWordStatus } from "@/lib/word-status";
 import { PhraseMilestoneTest } from "@/components/phrase-milestone-test";
 import {
@@ -281,14 +282,17 @@ function makeQueue(
   if (scope === "known") return all.filter(({ id }) => progress.reviews.some(({ sentenceId, latestRating }) =>
     sentenceId === id && latestRating >= 3));
   if (scope === "unknown") return all.filter(({ id }) => unknown.has(id));
-  const due = all.filter(({ id }) => (progress.cards.get(id)?.due.getTime() ?? Infinity) <= now)
+  // Previously studied supplementary cards should not jump ahead of the PDF course.
+  const pdfFirst = enforceDailyTarget && all.some((card) => isSourceSentence(card) && !progress.cards.has(card.id));
+  const eligible = pdfFirst ? all.filter(isSourceSentence) : all;
+  const due = eligible.filter(({ id }) => (progress.cards.get(id)?.due.getTime() ?? Infinity) <= now)
     .sort((a, b) => progress.cards.get(a.id)!.due.getTime() - progress.cards.get(b.id)!.due.getTime());
   const phraseIds = new Set(all.map(({ id }) => id));
   const newToday = getNewPhrasesLearnedToday(
     progress.reviews.filter(({ sentenceId }) => phraseIds.has(sentenceId)),
   );
   const remainingNew = enforceDailyTarget ? Math.max(0, newLimit - newToday) : newLimit;
-  return [...due, ...all.filter(({ id }) => !progress.cards.has(id)).slice(0, remainingNew)];
+  return [...due, ...eligible.filter(({ id }) => !progress.cards.has(id)).slice(0, remainingNew)];
 }
 
 function quizOptions(card: Flashcard, all: Flashcard[]) {

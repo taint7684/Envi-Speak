@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0221",
+    "en": "How much are these earrings?",
+    "vi_hint": "Đôi bông tai này giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 46,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0222",
+    "en": "How much do I owe you?",
+    "vi_hint": "Tôi nợ bạn bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 48,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0223",
+    "en": "How much does it cost per day?",
+    "vi_hint": "Giá bao nhiêu một ngày?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 50,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0224",
+    "en": "How much does this cost?",
+    "vi_hint": "Nó giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 52,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0225",
+    "en": "How much is it to go to Miami?",
+    "vi_hint": "Tới Miami giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 54,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0226",
+    "en": "How much money do you make?",
+    "vi_hint": "Bạn kiếm bao nhiêu tiền?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 56,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0227",
+    "en": "I don't have a girlfriend.",
+    "vi_hint": "Tôi không có bạn gái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 58,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0228",
+    "en": "I don't have any money.",
+    "vi_hint": "Tôi không có tiền.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 60,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0229",
+    "en": "I have a reservation.",
+    "vi_hint": "Tôi đã đặt trước.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 62,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0230",
+    "en": "I need to practice my English.",
+    "vi_hint": "Tôi cần thực hành tiếng Anh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 64,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0231",
+    "en": "I'd like to eat at 5th street restaurant.",
+    "vi_hint": "Tôi muốn ăn ở nhà hàng trên đường số 5.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 66,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0232",
+    "en": "I'll have the same thing.",
+    "vi_hint": "Tôi sẽ có cùng món như vậy.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 68,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0233",
+    "en": "I'll pay for dinner.",
+    "vi_hint": "Tôi sẽ trả tiền cho bữa tối.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 70,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0234",
+    "en": "I'll pay for the tickets.",
+    "vi_hint": "Tôi sẽ trả tiền vé.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 5,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0235",
+    "en": "I'm 26 years old.",
+    "vi_hint": "Tôi 26 tuổi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 7,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0236",
+    "en": "Is that ok?",
+    "vi_hint": "Như vậy được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 9,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0237",
+    "en": "Is there any mail for me?",
+    "vi_hint": "Có thư cho tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 11,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0238",
+    "en": "Isn't it?",
+    "vi_hint": "Phải không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 13,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0239",
+    "en": "It's 11:30pm.",
+    "vi_hint": "Bây giờ là 11:30 tối.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 15,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0240",
+    "en": "It's is a quarter past nine.",
+    "vi_hint": "Bây giờ là 9 giờ 15.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 17,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0241",
+    "en": "Please come in.",
+    "vi_hint": "Làm ơn vào đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 19,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0242",
+    "en": "Sorry, we don't accept credit cards.",
+    "vi_hint": "Xin lỗi, chúng tôi không nhận thẻ tín dụng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 21,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0243",
+    "en": "Sorry, we only accept Cash.",
+    "vi_hint": "Xin lỗi, chúng tôi chỉ nhận tiền mặt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 23,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0244",
+    "en": "That restaurant is not expensive.",
+    "vi_hint": "Nhà hàng đó không đắt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 25,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0245",
+    "en": "That's too expensive.",
+    "vi_hint": "Như vậy đắt quá.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 27,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0246",
+    "en": "There are many people here.",
+    "vi_hint": "Ở đây có nhiều người.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 29,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0247",
+    "en": "They charge 26 dollars per day.",
+    "vi_hint": "Họ tính 26 đô một ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 31,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0248",
+    "en": "What's the exchange rate for dollars?",
+    "vi_hint": "Hối suất đô la là bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 33,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0249",
+    "en": "What's the phone number?",
+    "vi_hint": "Số điện thoại là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 35,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0250",
+    "en": "Where can I buy tickets?",
+    "vi_hint": "Tôi có thể mua vé ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 37,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0251",
+    "en": "Where would you like to meet?",
+    "vi_hint": "Bạn muốn gặp nhau ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 39,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0252",
+    "en": "Which one is better?",
+    "vi_hint": "Cái nào tốt hơn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 41,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0253",
+    "en": "Across from the post office.",
+    "vi_hint": "Đối diện bưu điện.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 44,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0254",
+    "en": "At 3 o'clock.",
+    "vi_hint": "Lúc 3 giờ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 46,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0255",
+    "en": "Be quiet.",
+    "vi_hint": "Hãy yên lặng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 48,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0256",
+    "en": "Can you recommend a good restaurant?",
+    "vi_hint": "Bạn có thể đề nghị một nhà hàng ngon không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 51,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0257",
+    "en": "He studies at Boston University.",
+    "vi_hint": "Anh ta học ở đại học Boston.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 53,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0258",
+    "en": "Here it is.",
+    "vi_hint": "Nó đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 55,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0259",
+    "en": "Here you are.",
+    "vi_hint": "Đây nè.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 57,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0260",
+    "en": "He's in the kitchen.",
+    "vi_hint": "Anh ta ở trong bếp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 59,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0261",
+    "en": "How far is it to Chicago?",
+    "vi_hint": "Tới Chicago bao xa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 61,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0262",
+    "en": "How far is it?",
+    "vi_hint": "Nó bao xa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 63,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0263",
+    "en": "How many miles is it to Pennsylvania?",
+    "vi_hint": "Tới Pennsylvania bao nhiêu dặm?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 65,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0264",
+    "en": "I like to watch TV.",
+    "vi_hint": "Tôi thích xem tivi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 67,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0265",
+    "en": "I was going to the library.",
+    "vi_hint": "Tôi sắp đi tới thư viện.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 10,
+      "line": 69,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0266",
+    "en": "I was in the library.",
+    "vi_hint": "Tôi ở trong thư viện.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 5,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0267",
+    "en": "I'd like a single room.",
+    "vi_hint": "Tôi muốn một phòng đơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 7,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0268",
+    "en": "It's delicious!",
+    "vi_hint": "Món này ngon!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 9,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0269",
+    "en": "It's half past 11.",
+    "vi_hint": "Bây giờ là 11 giờ rưỡi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 11,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0270",
+    "en": "It's less than 5 dollars.",
+    "vi_hint": "Nó ít hơn 5 đô.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 13,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0271",
+    "en": "It's more than 5 dollars.",
+    "vi_hint": "Nó hơn 5 đô.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 15,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0272",
+    "en": "It's near the Supermarket.",
+    "vi_hint": "Nó gần siêu thị.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 17,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0273",
+    "en": "it's not suppose to rain today.",
+    "vi_hint": "Hôm nay có lẽ không mưa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 19,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0274",
+    "en": "It's ok.",
+    "vi_hint": "Được rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 21,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0275",
+    "en": "It's on 7th street.",
+    "vi_hint": "Nó trên đường số 7.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 23,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0276",
+    "en": "It's really hot.",
+    "vi_hint": "Thực là nóng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 25,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0277",
+    "en": "It's suppose to rain tomorrow.",
+    "vi_hint": "Trời có thể mưa ngày mai.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 27,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0278",
+    "en": "Let's go.",
+    "vi_hint": "Chúng ta đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 29,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0279",
+    "en": "Maybe.",
+    "vi_hint": "Có lẽ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 31,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0280",
+    "en": "More than 200 miles.",
+    "vi_hint": "Hơn 200 dặm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 33,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0281",
+    "en": "My house is close to the bank.",
+    "vi_hint": "Nhà tôi gần ngân hàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 35,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0282",
+    "en": "Near the bank.",
+    "vi_hint": "Gần ngân hàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 37,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0283",
+    "en": "On the left.",
+    "vi_hint": "Bên trái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 39,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0284",
+    "en": "On the right.",
+    "vi_hint": "Bên phải.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 41,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0285",
+    "en": "On the second floor.",
+    "vi_hint": "Trên tầng hai.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 43,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0286",
+    "en": "Outside the hotel.",
+    "vi_hint": "Bên ngoài khách sạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 45,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0287",
+    "en": "Over here.",
+    "vi_hint": "Ở đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 47,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0288",
+    "en": "Over there.",
+    "vi_hint": "Ở đằng kia.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 49,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0289",
+    "en": "The book is behind the table.",
+    "vi_hint": "Quyển sách ở sau cái bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 51,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0290",
+    "en": "The book is in front of the table.",
+    "vi_hint": "Quyển sách ở trước cái bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 53,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0291",
+    "en": "The book is near the table.",
+    "vi_hint": "Quyển sách ở gần cái bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 55,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0292",
+    "en": "The book is next to the table.",
+    "vi_hint": "Quyển sách ở cạnh cái bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 57,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0293",
+    "en": "The book is on top of the table.",
+    "vi_hint": "Quyển sách ở trên mặt bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 59,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0294",
+    "en": "There are some books on the table.",
+    "vi_hint": "Có vài quyển sách trên bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 61,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0295",
+    "en": "There's a book under the table.",
+    "vi_hint": "Có một quyển sách dưới bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 63,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0296",
+    "en": "We're from California.",
+    "vi_hint": "Chúng tôi từ California.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 65,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0297",
+    "en": "What's the address?",
+    "vi_hint": "Địa chỉ là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 67,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0298",
+    "en": "Where are you going?",
+    "vi_hint": "Bạn sẽ đi đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 69,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0299",
+    "en": "Where is it?",
+    "vi_hint": "Nó ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 71,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0300",
+    "en": "Where would you like to go?",
+    "vi_hint": "Bạn muốn đi đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 11,
+      "line": 73,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0301",
+    "en": "Who won?",
+    "vi_hint": "Ai đã thắng?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 5,
+      "section": "V. ĐỊA ĐIỂM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0302",
+    "en": "Can I see your passport please?",
+    "vi_hint": "Làm ơn cho xem thông hành của bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 8,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0303",
+    "en": "Can I take a message?",
+    "vi_hint": "Tôi có thể nhận một lời nhắn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 10,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0304",
+    "en": "Can I try it on?",
+    "vi_hint": "Tôi có thể mặc thử không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 12,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0305",
+    "en": "Can we sit over there?",
+    "vi_hint": "Chúng tôi có thể ngồi ở đằng kia không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 14,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0306",
+    "en": "Did you come with your family?",
+    "vi_hint": "Bạn tới với gia đình hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 16,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0307",
+    "en": "Do you think it's possible?",
+    "vi_hint": "Bạn có nghĩ điều đó có thể xảy ra không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 18,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0308",
+    "en": "Here's my number.",
+    "vi_hint": "Đây là số của tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 20,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0309",
+    "en": "He's not in right now.",
+    "vi_hint": "Ngay lúc này anh ta không có đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 22,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0310",
+    "en": "Hi, is Mrs. Smith there, please?",
+    "vi_hint": "Chào, có phải bà Smith ở đằng kia không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 24,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0311",
+    "en": "I have three children, two girls and one boy.",
+    "vi_hint": "Tôi có ba người con, hai gái một trai.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 26,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0312",
+    "en": "I need some tissues.",
+    "vi_hint": "Tôi cần một ít khăn giấy.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 28,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0313",
+    "en": "I want to give you a gift.",
+    "vi_hint": "Tôi muốn tặng bạn một món quà.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 30,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0314",
+    "en": "I'd like some water too, please.",
+    "vi_hint": "Tôi cũng muốn một ít nước, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 32,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0315",
+    "en": "I'd like to buy a bottle of water, please.",
+    "vi_hint": "Tôi muốn mua một chai nước, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 34,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0316",
+    "en": "I'd like to buy something.",
+    "vi_hint": "Tôi muốn mua một món đồ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 36,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0317",
+    "en": "I'd like to go to the store.",
+    "vi_hint": "Tôi muốn đến cửa hàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 38,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0318",
+    "en": "I'd like to rent a car.",
+    "vi_hint": "Tôi muốn thuê xe hơi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 40,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0319",
+    "en": "I'd like to send a fax.",
+    "vi_hint": "Tôi muốn gửi phắc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 42,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0320",
+    "en": "I'd like to send this to America.",
+    "vi_hint": "Tôi muốn gửi cái này đi Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 12,
+      "line": 44,
+      "section": "VI. ĐIỆN THOẠI – INTERNET – THƯ"
+    },
+    "review_status": "draft"
+  }
+]

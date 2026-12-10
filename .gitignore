@@ -9,8 +9,9 @@ node_modules/
 *.log
 /data/batch*_from_pdf.json
 /public/data/batch*.json
+!/public/data/batch[1-9]_from_pdf.json
+!/public/data/batch10_from_pdf.json
 /docs/screenshots/reflex_fixed.png
 /docs/screenshots/picture_talk_fixed.png
 /test-results/
 /playwright-report/
-/docs/references/1000 Cụm từ thông dụng.pdf

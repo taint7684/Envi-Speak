@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0021",
+    "en": "I can't hear you.",
+    "vi_hint": "Tôi không thể nghe bạn nói.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 46,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0022",
+    "en": "I don't know how to use it.",
+    "vi_hint": "Tôi không biết cách dùng nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 48,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0023",
+    "en": "I don't like him.",
+    "vi_hint": "Tôi không thích anh ta.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 50,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0024",
+    "en": "I don't like it.",
+    "vi_hint": "Tôi không thích nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 52,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0025",
+    "en": "I don't speak very well.",
+    "vi_hint": "Tôi không nói giỏi lắm",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 54,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0026",
+    "en": "I don't understand.",
+    "vi_hint": "Tôi không hiểu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 56,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0027",
+    "en": "I don't want it.",
+    "vi_hint": "Tôi không muốn nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 58,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0028",
+    "en": "I don't want that.",
+    "vi_hint": "Tôi không muốn cái đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 60,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0029",
+    "en": "I don't want to bother you.",
+    "vi_hint": "Tôi không muốn làm phiền bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 62,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0030",
+    "en": "I feel good.",
+    "vi_hint": "Tôi cảm thấy khỏe.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 64,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0031",
+    "en": "I get off of work at 6.",
+    "vi_hint": "Tôi xong việc lúc 6 giờ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 66,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0032",
+    "en": "I have a headache.",
+    "vi_hint": "Tôi bị nhức đầu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 3,
+      "line": 68,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0033",
+    "en": "I hope you and your wife have a nice trip.",
+    "vi_hint": "Tôi hy vọng bạn và vợ bạn có một chuyến đi thú vị.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 6,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0034",
+    "en": "I know.",
+    "vi_hint": "Tôi biết.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 8,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0035",
+    "en": "I like her.",
+    "vi_hint": "Tôi thích cô ta.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 10,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0036",
+    "en": "I lost my watch.",
+    "vi_hint": "Tôi bị mất đồng hồ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 12,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0037",
+    "en": "I love you.",
+    "vi_hint": "Tôi yêu bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 14,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0038",
+    "en": "I need to change clothes.",
+    "vi_hint": "Tôi cần thay quần áo.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 16,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0039",
+    "en": "I need to go home.",
+    "vi_hint": "Tôi cần về nhà.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 18,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0040",
+    "en": "I only want a snack.",
+    "vi_hint": "Tôi chỉ cần món ăn nhẹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 20,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0041",
+    "en": "I think it tastes good.",
+    "vi_hint": "Tôi nghĩ nó ngon.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 22,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0042",
+    "en": "I think it's very good.",
+    "vi_hint": "Tôi nghĩ nó rất tốt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 24,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0043",
+    "en": "I thought the clothes were cheaper.",
+    "vi_hint": "Tôi nghĩ quần áo rẻ hơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 26,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0044",
+    "en": "I was about to leave the restaurant when my friends arrived.",
+    "vi_hint": "Tôi sắp rời nhà hàng khi những người bạn của tôi tới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 29,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0045",
+    "en": "I'd like to go for a walk.",
+    "vi_hint": "Tôi muốn đi dạo.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 32,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0046",
+    "en": "If you need my help, please let me know.",
+    "vi_hint": "Nếu bạn cần tôi giúp đỡ, làm ơn cho tôi biết.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 34,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0047",
+    "en": "I'll call you when I leave.",
+    "vi_hint": "Tôi sẽ gọi bạn khi tôi ra đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 36,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0048",
+    "en": "I'll come back later.",
+    "vi_hint": "Tôi sẽ trở lại sau.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 38,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0049",
+    "en": "I'll pay.",
+    "vi_hint": "Tôi sẽ trả.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 40,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0050",
+    "en": "I'll take it.",
+    "vi_hint": "Tôi sẽ mua nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 42,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0051",
+    "en": "I'll take you to the bus stop.",
+    "vi_hint": "Tôi sẽ đưa bạn tới trạm xe buýt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 44,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0052",
+    "en": "I'm an American.",
+    "vi_hint": "Tôi là một người Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 46,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0053",
+    "en": "I'm cleaning my room.",
+    "vi_hint": "Tôi đang lau chùi phòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 48,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0054",
+    "en": "I'm cold.",
+    "vi_hint": "Tôi lạnh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 50,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0055",
+    "en": "I'm coming to pick you up.",
+    "vi_hint": "Tôi đang tới đón bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 52,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0056",
+    "en": "I'm going to leave.",
+    "vi_hint": "Tôi sắp đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 54,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0057",
+    "en": "I'm good, and you?",
+    "vi_hint": "Tôi khỏe, còn bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 56,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0058",
+    "en": "I'm happy.",
+    "vi_hint": "Tôi vui.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 58,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0059",
+    "en": "I'm hungry.",
+    "vi_hint": "Tôi đói.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 60,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0060",
+    "en": "I'm married.",
+    "vi_hint": "Tôi có gia đình.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 62,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0061",
+    "en": "I'm not busy.",
+    "vi_hint": "Tôi không bận.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 64,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0062",
+    "en": "I'm not married.",
+    "vi_hint": "Tôi không có gia đình.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 66,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0063",
+    "en": "I'm not ready yet.",
+    "vi_hint": "Tôi chưa sẵn sàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 68,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0064",
+    "en": "I'm not sure.",
+    "vi_hint": "Tôi không chắc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 70,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0065",
+    "en": "I'm sorry, we're sold out.",
+    "vi_hint": "Tôi rất tiếc, chúng tôi hết hàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 72,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0066",
+    "en": "I'm thirsty.",
+    "vi_hint": "Tôi khát.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 74,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0067",
+    "en": "I'm very busy. I don't have time now.",
+    "vi_hint": "Tôi rất bận. Bây giờ tôi không có thời gian.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 4,
+      "line": 76,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0068",
+    "en": "Is Mr. Smith an American?",
+    "vi_hint": "Ông Smith có phải là người Mỹ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 5,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0069",
+    "en": "Is that enough?",
+    "vi_hint": "Như vậy đủ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 7,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0070",
+    "en": "It's longer than 2 miles.",
+    "vi_hint": "Nó dài hơn 2 dặm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 9,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0071",
+    "en": "I've been here for two days.",
+    "vi_hint": "Tôi đã ở đây 2 ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 11,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0072",
+    "en": "I've heard Texas is a beautiful place.",
+    "vi_hint": "Tôi đã nghe Texas là một nơi đẹp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 13,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0073",
+    "en": "I've never seen that before.",
+    "vi_hint": "Tôi chưa bao giờ thấy cái đó trước đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 15,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0074",
+    "en": "Just a little.",
+    "vi_hint": "Một ít thôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 17,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0075",
+    "en": "Just a moment.",
+    "vi_hint": "Chờ một chút.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 19,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0076",
+    "en": "Let me check.",
+    "vi_hint": "Để tôi kiểm tra.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 21,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0077",
+    "en": "Let me think about it.",
+    "vi_hint": "Để tôi suy nghĩ về việc đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 23,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0078",
+    "en": "Let's go have a look.",
+    "vi_hint": "Chúng ta hãy đi xem.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 25,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0079",
+    "en": "Let's practice English.",
+    "vi_hint": "Chúng ta hãy thực hành tiếng Anh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 27,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0080",
+    "en": "May I speak to Mrs. Smith please?",
+    "vi_hint": "Tôi có thể nói với bà Smith không, xin vui lòng?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 30,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0081",
+    "en": "More than that.",
+    "vi_hint": "Hơn thế.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 32,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0082",
+    "en": "Never mind.",
+    "vi_hint": "Đừng bận tâm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 34,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0083",
+    "en": "Next time.",
+    "vi_hint": "Kỳ tới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 36,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0084",
+    "en": "No, thank you.",
+    "vi_hint": "Không, cám ơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 38,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0085",
+    "en": "No.",
+    "vi_hint": "Không.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 40,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0086",
+    "en": "Nonsense.",
+    "vi_hint": "Vô lý.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 42,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0087",
+    "en": "Not recently.",
+    "vi_hint": "Không phải lúc gần đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 44,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0088",
+    "en": "Not yet.",
+    "vi_hint": "Chưa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 46,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0089",
+    "en": "Nothing else.",
+    "vi_hint": "Không còn gì khác.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 48,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0090",
+    "en": "Of course.",
+    "vi_hint": "Dĩ nhiên.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 50,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0091",
+    "en": "Okay.",
+    "vi_hint": "Được.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 52,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0092",
+    "en": "Please fill out this form.",
+    "vi_hint": "Làm ơn điền vào đơn này.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 54,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0093",
+    "en": "Please take me to this address.",
+    "vi_hint": "Làm ơn đưa tôi tới địa chỉ này.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 56,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0094",
+    "en": "Please write it down.",
+    "vi_hint": "Làm ơn viết ra giấy.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 58,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0095",
+    "en": "Really?",
+    "vi_hint": "Thực sao?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 60,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0096",
+    "en": "Right here.",
+    "vi_hint": "Ngay đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 62,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0097",
+    "en": "Right there.",
+    "vi_hint": "Ngay đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 64,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0098",
+    "en": "See you later.",
+    "vi_hint": "Gặp bạn sau.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 66,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0099",
+    "en": "See you tomorrow.",
+    "vi_hint": "Gặp bạn ngày mai.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 68,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0100",
+    "en": "See you tonight.",
+    "vi_hint": "Gặp bạn tối nay.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 70,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0101",
+    "en": "She's pretty.",
+    "vi_hint": "Cô ta đẹp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 72,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0102",
+    "en": "Sorry to bother you.",
+    "vi_hint": "Xin lỗi làm phiền bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 5,
+      "line": 74,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0103",
+    "en": "Stop!",
+    "vi_hint": "Dừng lại!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 5,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0104",
+    "en": "Take a chance.",
+    "vi_hint": "Thử vận may.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 7,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0105",
+    "en": "Take it outside.",
+    "vi_hint": "Mang nó ra ngoài.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 9,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0106",
+    "en": "Tell me.",
+    "vi_hint": "Nói với tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 11,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0107",
+    "en": "Thank you miss.",
+    "vi_hint": "Cám ơn cô.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 13,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0108",
+    "en": "Thank you sir.",
+    "vi_hint": "Cám ơn ông.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 15,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0109",
+    "en": "Thank you very much.",
+    "vi_hint": "Cám ơn rất nhiều.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 17,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0110",
+    "en": "Thank you.",
+    "vi_hint": "Cám ơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 19,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0111",
+    "en": "Thanks for everything.",
+    "vi_hint": "Cám ơn về mọi việc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 21,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0112",
+    "en": "Thanks for your help.",
+    "vi_hint": "Cám ơn về sự giúp đỡ của bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 23,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0113",
+    "en": "That looks great.",
+    "vi_hint": "Cái đó trông tuyệt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 25,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0114",
+    "en": "That smells bad.",
+    "vi_hint": "Cái đó ngửi hôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 27,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0115",
+    "en": "That's alright.",
+    "vi_hint": "Được thôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 29,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0116",
+    "en": "That's enough.",
+    "vi_hint": "Như vậy đủ rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 31,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0117",
+    "en": "That's fine.",
+    "vi_hint": "Như vậy tốt rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 33,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0118",
+    "en": "That's it.",
+    "vi_hint": "Như vậy đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 35,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0119",
+    "en": "That's not fair.",
+    "vi_hint": "Như vậy không công bằng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 37,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0120",
+    "en": "That's not right.",
+    "vi_hint": "Như vậy không đúng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 39,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  }
+]

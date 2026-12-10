@@ -115,7 +115,7 @@ async function loadSentenceCatalog(): Promise<Sentence[]> {
   const cachedSource = saved.filter(isSourceSentence);
   const hasSource = isCompleteSourceCatalog(cachedSource);
   const source = hasSource ? cachedSource : await fetchSourceCatalog().catch(() => {
-    // The public bank remains usable when a private source is unavailable.
+    // Keep the supplementary bank available if the source download fails.
     return [];
   });
   const catalog = [...source, ...generatedSentences];

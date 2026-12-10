@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0121",
+    "en": "That's right.",
+    "vi_hint": "Đúng rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 41,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0122",
+    "en": "That's too bad.",
+    "vi_hint": "Như vậy quá tệ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 43,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0123",
+    "en": "That's too many.",
+    "vi_hint": "Như vậy nhiều quá.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 45,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0124",
+    "en": "That's too much.",
+    "vi_hint": "Như vậy nhiều quá.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 47,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0125",
+    "en": "The book is under the table.",
+    "vi_hint": "Quyển sách ở dưới cái bàn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 49,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0126",
+    "en": "They'll be right back.",
+    "vi_hint": "Họ sẽ trở lại ngay.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 51,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0127",
+    "en": "They're the same.",
+    "vi_hint": "Chúng giống nhau.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 53,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0128",
+    "en": "They're very busy.",
+    "vi_hint": "Họ rất bận.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 55,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0129",
+    "en": "This doesn't work.",
+    "vi_hint": "Cái này không hoạt động.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 57,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0130",
+    "en": "This is very difficult.",
+    "vi_hint": "Cái này rất khó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 59,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0131",
+    "en": "This is very important.",
+    "vi_hint": "Điều này rất quan trọng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 61,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0132",
+    "en": "Try it.",
+    "vi_hint": "Thử nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 63,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0133",
+    "en": "Very good, thanks.",
+    "vi_hint": "Rất tốt, cám ơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 65,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0134",
+    "en": "We like it very much.",
+    "vi_hint": "Chúng tôi thích nó lắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 67,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0135",
+    "en": "Would you take a message please?",
+    "vi_hint": "Bạn nhận giùm một tin nhắn được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 69,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0136",
+    "en": "Yes, really.",
+    "vi_hint": "Vâng, thực sự.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 71,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0137",
+    "en": "Your things are all here.",
+    "vi_hint": "Tất cả đồ của bạn ở đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 6,
+      "line": 73,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0138",
+    "en": "You're beautiful.",
+    "vi_hint": "Bạn đẹp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 5,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0139",
+    "en": "You're very nice.",
+    "vi_hint": "Bạn rất dễ thương.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 7,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0140",
+    "en": "You're very smart.",
+    "vi_hint": "Bạn rất thông minh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 9,
+      "section": "I. NHỮNG THÀNH NGỮ THÔNG DỤNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0141",
+    "en": "Certainly!",
+    "vi_hint": "Dĩ nhiên!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 12,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0142",
+    "en": "Good afternoon.",
+    "vi_hint": "Chào (buổi chiều)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 14,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0143",
+    "en": "Good evening sir.",
+    "vi_hint": "Chào ông (buổi tối)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 16,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0144",
+    "en": "Good Luck.",
+    "vi_hint": "Chúc may mắn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 18,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0145",
+    "en": "Good morning.",
+    "vi_hint": "Chào (buổi sáng)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 20,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0146",
+    "en": "Great.",
+    "vi_hint": "Tuyệt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 22,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0147",
+    "en": "Happy Birthday.",
+    "vi_hint": "Chúc mừng sinh nhật.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 24,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0148",
+    "en": "Have a good trip.",
+    "vi_hint": "Chúc một chuyến đi tốt đẹp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 26,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0149",
+    "en": "Hello.",
+    "vi_hint": "Chào.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 28,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0150",
+    "en": "Nice to meet you",
+    "vi_hint": "Rất vui được gặp bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 30,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0151",
+    "en": "Please call me.",
+    "vi_hint": "Làm ơn gọi cho tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 32,
+      "section": "II. CHÀO HỎI"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0152",
+    "en": "A one way ticket.",
+    "vi_hint": "Vé một chiều.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 35,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0153",
+    "en": "A round trip ticket.",
+    "vi_hint": "Vé khứ hồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 37,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0154",
+    "en": "About 300 kilometers.",
+    "vi_hint": "Khoảng 300 cây số.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 39,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0155",
+    "en": "Are you going to help her?",
+    "vi_hint": "Bạn sẽ giúp cô ta không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 41,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0156",
+    "en": "At what time?",
+    "vi_hint": "Lúc mấy giờ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 43,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0157",
+    "en": "Can I make an appointment for next Wednesday?",
+    "vi_hint": "Tôi có thể xin hẹn vào thứ tư tới không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 45,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0158",
+    "en": "Can you repeat that please?",
+    "vi_hint": "Bạn có thể lập lại điều đó được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 48,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0159",
+    "en": "Do you have enough money?",
+    "vi_hint": "Bạn có đủ tiền không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 50,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0160",
+    "en": "Do you know how to cook?",
+    "vi_hint": "Bạn có biết nấu ăn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 52,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0161",
+    "en": "Do you know what this says?",
+    "vi_hint": "Bạn có biết cái này nói gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 54,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0162",
+    "en": "Do you want me to come and pick you up?",
+    "vi_hint": "Bạn có muốn tôi tới đón bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 56,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0163",
+    "en": "Does this road go to New York?",
+    "vi_hint": "Con đường này có tới New York không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 58,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0164",
+    "en": "Follow me.",
+    "vi_hint": "Theo tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 60,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0165",
+    "en": "From here to there.",
+    "vi_hint": "Từ đây đến đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 7,
+      "line": 62,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0166",
+    "en": "Go straight ahead.",
+    "vi_hint": "Đi thẳng trước mặt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 5,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0167",
+    "en": "Have you arrived?",
+    "vi_hint": "Bạn tới chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 7,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0168",
+    "en": "Have you been to Boston?",
+    "vi_hint": "Bạn từng tới Boston chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 9,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0169",
+    "en": "How do I get there?",
+    "vi_hint": "Làm sao tôi tới đó?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 11,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0170",
+    "en": "How do I get to Daniel Street?",
+    "vi_hint": "Làm sao tôi tới đường Daniel?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 13,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0171",
+    "en": "How do I get to the American Embassy?",
+    "vi_hint": "Làm sao tôi tới tòa đại sứ Mỹ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 15,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0172",
+    "en": "How long does it take by car?",
+    "vi_hint": "Đi bằng xe mất bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 17,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0173",
+    "en": "How long does it take to get to Georgia?",
+    "vi_hint": "Tới Georgia mất bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 19,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0174",
+    "en": "How long is the flight?",
+    "vi_hint": "Chuyến bay bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 21,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0175",
+    "en": "How was the movie?",
+    "vi_hint": "Bộ phim thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 23,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0176",
+    "en": "I have a question I want to ask you./ I want to ask you a question.",
+    "vi_hint": "Tôi có câu hỏi muốn hỏi bạn/ Tôi muốn hỏi bạn một câu hỏi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 26,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0177",
+    "en": "I wish I had one.",
+    "vi_hint": "Tôi ước gì có một cái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 29,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0178",
+    "en": "I'd like to make a phone call.",
+    "vi_hint": "Tôi muốn gọi điện thoại.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 31,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0179",
+    "en": "I'd like to make a reservation.",
+    "vi_hint": "Tôi muốn đặt trước.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 33,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0180",
+    "en": "I'll take that one also.",
+    "vi_hint": "Tôi cũng sẽ mua cái đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 35,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0181",
+    "en": "I'm coming right now.",
+    "vi_hint": "Tôi tới ngay.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 37,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0182",
+    "en": "I'm going home in four days.",
+    "vi_hint": "Tôi sẽ đi về nhà trong vòng 4 ngày.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 39,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0183",
+    "en": "I'm leaving Tomorrow.",
+    "vi_hint": "Ngày mai tôi sẽ đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 41,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0184",
+    "en": "I'm looking for the post office.",
+    "vi_hint": "Tôi đang tìm bưu điện.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 43,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0185",
+    "en": "Is this pen yours?",
+    "vi_hint": "Cái bút này có phải của bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 45,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0186",
+    "en": "One ticket to New York please.",
+    "vi_hint": "Một vé đi New York, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 47,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0187",
+    "en": "One way or round trip?",
+    "vi_hint": "Một chiều hay khứ hồi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 49,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0188",
+    "en": "Please speak slower.",
+    "vi_hint": "Làm ơn nói chậm hơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 51,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0189",
+    "en": "Please take me to the airport.",
+    "vi_hint": "Làm ơn đưa tôi tới phi trường.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 53,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0190",
+    "en": "That way.",
+    "vi_hint": "Lối đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 55,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0191",
+    "en": "The plane departs at 5:30P.",
+    "vi_hint": "Máy bay cất cánh lúc 5:30 chiều.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 57,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0192",
+    "en": "They arrived yesterday.",
+    "vi_hint": "Họ tới ngày hôm qua.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 59,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0193",
+    "en": "Turn around.",
+    "vi_hint": "Quay lại.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 61,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0194",
+    "en": "Turn left.",
+    "vi_hint": "Rẽ trái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 63,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0195",
+    "en": "Turn right.",
+    "vi_hint": "Rẽ phải.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 65,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0196",
+    "en": "What time are you going to the bus station?",
+    "vi_hint": "Mấy giờ bạn sẽ ra trạm xe buýt?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 67,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0197",
+    "en": "When did this happen?",
+    "vi_hint": "Việc này xảy ra khi nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 69,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0198",
+    "en": "When did you arrive in Boston?",
+    "vi_hint": "Bạn đã tới Boston khi nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 71,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0199",
+    "en": "When do we arrive?",
+    "vi_hint": "Khi nào chúng ta tới nơi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 73,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0200",
+    "en": "When do we leave?",
+    "vi_hint": "Khi nào chúng ta ra đi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 8,
+      "line": 75,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0201",
+    "en": "When does he arrive?",
+    "vi_hint": "Khi nào anh ta tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 5,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0202",
+    "en": "When does it arrive?",
+    "vi_hint": "Khi nào nó tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 7,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0203",
+    "en": "When does the bank open?",
+    "vi_hint": "Khi nào ngân hàng mở cửa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 9,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0204",
+    "en": "When does the bus leave?",
+    "vi_hint": "Khi nào xe buýt khởi hành?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 11,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0205",
+    "en": "Where can I mail this?",
+    "vi_hint": "Tôi có thể gửi bưu điện cái này ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 13,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0206",
+    "en": "Where is she from?",
+    "vi_hint": "Cô ta từ đâu tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 15,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0207",
+    "en": "Where is the bathroom?",
+    "vi_hint": "Phòng tắm ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 17,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0208",
+    "en": "Why not?",
+    "vi_hint": "Tại sao không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 19,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0209",
+    "en": "Will you remind me?",
+    "vi_hint": "Làm ơn nhắc tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 21,
+      "section": "III. DU LỊCH – PHƯƠNG HƯỚNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0210",
+    "en": "11 dollars.",
+    "vi_hint": "11 đô.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 24,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0211",
+    "en": "52 cents.",
+    "vi_hint": "52 xu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 26,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0212",
+    "en": "A few.",
+    "vi_hint": "Một vài.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 28,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0213",
+    "en": "A little.",
+    "vi_hint": "Một ít.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 30,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0214",
+    "en": "Call the police.",
+    "vi_hint": "Gọi cảnh sát.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 32,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0215",
+    "en": "Did your wife like California?",
+    "vi_hint": "Vợ của bạn có thích California không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 34,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0216",
+    "en": "Do you have any coffee?",
+    "vi_hint": "Bạn có cà phê không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 36,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0217",
+    "en": "Do you have anything cheaper?",
+    "vi_hint": "Bạn có thứ gì rẻ hơn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 38,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0218",
+    "en": "Do you take credit cards?",
+    "vi_hint": "Bạn có nhận thẻ tín dụng không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 40,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0219",
+    "en": "How are you paying?",
+    "vi_hint": "Bạn trả bằng gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 42,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0220",
+    "en": "How many people are there in New York?",
+    "vi_hint": "Ở New York có bao nhiêu người?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 9,
+      "line": 44,
+      "section": "IV. CON SỐ- TIỀN BẠC"
+    },
+    "review_status": "draft"
+  }
+]

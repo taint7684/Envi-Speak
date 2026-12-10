@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0621",
+    "en": "I'd like the number for the Hilton Hotel please.",
+    "vi_hint": "Tôi muốn số điện thoại của khách sạn Hilton, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 55,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0622",
+    "en": "I'd like to buy a phone card please.",
+    "vi_hint": "Tôi muốn mua một tấm thẻ điện thoại, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 59,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0623",
+    "en": "I'd like to go home.",
+    "vi_hint": "Tôi muốn về nhà.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 61,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0624",
+    "en": "I'd like to go shopping.",
+    "vi_hint": "Tôi muốn đi mua sắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 63,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0625",
+    "en": "If you like it I can buy more.",
+    "vi_hint": "Nếu bạn thích nó tôi có thể mua thêm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 65,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0626",
+    "en": "I'm a beginner.",
+    "vi_hint": "Tôi mới bắt đầu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 67,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0627",
+    "en": "I'm full.",
+    "vi_hint": "Tôi no rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 69,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0628",
+    "en": "I'm just kidding.",
+    "vi_hint": "Tôi chỉ đùa thôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 71,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0629",
+    "en": "I'm single.",
+    "vi_hint": "Tôi độc thân.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 5,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0630",
+    "en": "It's not too far.",
+    "vi_hint": "Nó không xa lắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 7,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0631",
+    "en": "Sorry, we don't have any.",
+    "vi_hint": "Xin lỗi, chúng tôi không có cái nào.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 9,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0632",
+    "en": "The books are expensive.",
+    "vi_hint": "Những quyển sách đắt tiền.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 11,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0633",
+    "en": "Try it on.",
+    "vi_hint": "Mặc thử nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 13,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0634",
+    "en": "What do you want to buy?",
+    "vi_hint": "Bạn muốn mua gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 15,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0635",
+    "en": "What size?",
+    "vi_hint": "Cỡ mấy?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 17,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0636",
+    "en": "What time does the store open?",
+    "vi_hint": "Mấy giờ cửa hàng mở cửa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 19,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0637",
+    "en": "When does the plane arrive?",
+    "vi_hint": "Khi nào máy bay tới?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 21,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0638",
+    "en": "Where are you?",
+    "vi_hint": "Bạn ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 23,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0639",
+    "en": "Would you like something to eat?",
+    "vi_hint": "Bạn muốn ăn thứ gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 25,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0640",
+    "en": "Am I pronouncing it correctly?",
+    "vi_hint": "Tôi phát âm nó đúng không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 28,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0641",
+    "en": "Can you do me a favor?",
+    "vi_hint": "Bạn có thể giúp tôi một việc được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 30,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0642",
+    "en": "Can you help me?",
+    "vi_hint": "Bạn có thể giúp tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 32,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0643",
+    "en": "Can you please say that again?",
+    "vi_hint": "Bạn có thể nói lại điều đó được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 34,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0644",
+    "en": "Can you show me?",
+    "vi_hint": "Bạn có thể chỉ cho tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 36,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0645",
+    "en": "Can you throw that away for me?",
+    "vi_hint": "Bạn có thể quẳng cái đó đi giúp tôi được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 39,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0646",
+    "en": "Do you believe that?",
+    "vi_hint": "Bạn có tin điều đó không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 41,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0647",
+    "en": "Do you have a pencil?",
+    "vi_hint": "Bạn có bút chì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 43,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0648",
+    "en": "Do you smoke?",
+    "vi_hint": "Bạn có hút thuốc không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 45,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0649",
+    "en": "Do you speak English?",
+    "vi_hint": "Bạn có nói tiếng Anh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 47,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0650",
+    "en": "Does anyone here speak English?",
+    "vi_hint": "Có ai ở đây nói tiếng Anh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 49,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0651",
+    "en": "Don't do that.",
+    "vi_hint": "Đừng làm điều đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 51,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0652",
+    "en": "Excuse me, what did you say?",
+    "vi_hint": "Xin lỗi, bạn nói gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 53,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0653",
+    "en": "Forget it.",
+    "vi_hint": "Quên đi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 55,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0654",
+    "en": "How do you pronounce that?",
+    "vi_hint": "Bạn phát âm chữ đó như thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 57,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0655",
+    "en": "How do you say it in English?",
+    "vi_hint": "Bạn nói điều đó bằng tiếng Anh như thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 59,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0656",
+    "en": "How do you spell it?",
+    "vi_hint": "Bạn đánh vần nó như thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 61,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0657",
+    "en": "How do you spell the word Seattle?",
+    "vi_hint": "Bạn đánh vần chữ Seattle như thế nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 63,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0658",
+    "en": "I can swim.",
+    "vi_hint": "Tôi có thể bơi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 65,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0659",
+    "en": "I can't hear you clearly.",
+    "vi_hint": "Tôi nghe bạn không rõ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 67,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0660",
+    "en": "I don't mind.",
+    "vi_hint": "Tôi không quan tâm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 69,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0661",
+    "en": "I don't speak English very well.",
+    "vi_hint": "Tôi không nói tiếng Anh giỏi lắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 22,
+      "line": 71,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0662",
+    "en": "I don't think so.",
+    "vi_hint": "Tôi không nghĩ vậy.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 5,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0663",
+    "en": "I don't understand what your saying.",
+    "vi_hint": "Tôi không hiểu bạn nói gì.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 7,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0664",
+    "en": "I think you have too many clothes.",
+    "vi_hint": "Tôi nghĩ bạn có nhiều quần áo quá.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 9,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0665",
+    "en": "I trust you.",
+    "vi_hint": "Tôi tin bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 11,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0666",
+    "en": "I understand now.",
+    "vi_hint": "Bây giờ tôi hiểu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 13,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0667",
+    "en": "Is there air conditioning in the room?",
+    "vi_hint": "Trong phòng có điều hòa không khí không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 15,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0668",
+    "en": "Let's meet in front of the hotel.",
+    "vi_hint": "Chúng ta hãy gặp nhau trước khách sạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 17,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0669",
+    "en": "Please sit down.",
+    "vi_hint": "Xin mời ngồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 19,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0670",
+    "en": "Please speak English.",
+    "vi_hint": "Làm ơn nói tiếng Anh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 21,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0671",
+    "en": "Please speak more slowly.",
+    "vi_hint": "Làm ơn nói chậm hơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 23,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0672",
+    "en": "Sorry, I didn't hear clearly.",
+    "vi_hint": "Xin lỗi, tôi nghe không rõ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 25,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0673",
+    "en": "That means friend.",
+    "vi_hint": "Chữ đó có nghĩa bạn bè.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 27,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0674",
+    "en": "That's wrong.",
+    "vi_hint": "Sai rồi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 29,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0675",
+    "en": "Try to say it.",
+    "vi_hint": "Gắng nói cái đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 31,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0676",
+    "en": "What does this mean?",
+    "vi_hint": "Cái này có nghĩa gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 33,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0677",
+    "en": "What does this say?",
+    "vi_hint": "Cái này nói gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 35,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0678",
+    "en": "What does this word mean?",
+    "vi_hint": "Chữ này nghĩa là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 37,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0679",
+    "en": "What's the exchange rate?",
+    "vi_hint": "Hối suất bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 39,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0680",
+    "en": "Whose book is that?",
+    "vi_hint": "Đó là quyển sách của ai?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 41,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0681",
+    "en": "Why are you laughing?",
+    "vi_hint": "Tại sao bạn cười?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 43,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0682",
+    "en": "Why aren't you going?",
+    "vi_hint": "Tại sao bạn không đi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 45,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0683",
+    "en": "Why did you do that?",
+    "vi_hint": "Tại sao bạn đã làm điều đó?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 47,
+      "section": "XIII. KHÓ KHĂN GIAO TIẾP"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0684",
+    "en": "Are you allergic to anything?",
+    "vi_hint": "Bạn có dị ứng với thứ gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 50,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0685",
+    "en": "Are you ready?",
+    "vi_hint": "Bạn sẵn sàng chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 52,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0686",
+    "en": "Call me.",
+    "vi_hint": "Gọi điện cho tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 54,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0687",
+    "en": "Did you send me flowers?",
+    "vi_hint": "Bạn đã gửi hoa cho tôi hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 56,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0688",
+    "en": "Do you sell batteries?",
+    "vi_hint": "Bạn có bán pin không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 58,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0689",
+    "en": "I don't care.",
+    "vi_hint": "Tôi không cần.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 60,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0690",
+    "en": "I give up.",
+    "vi_hint": "Tôi bỏ cuộc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 62,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0691",
+    "en": "I got in an accident.",
+    "vi_hint": "Tôi gặp tai nạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 64,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0692",
+    "en": "I have a cold.",
+    "vi_hint": "Tôi bị cảm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 66,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0693",
+    "en": "I have one in my car.",
+    "vi_hint": "Tôi có một cái trong xe.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 68,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0694",
+    "en": "I made this cake.",
+    "vi_hint": "Tôi làm cái bánh này.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 23,
+      "line": 70,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0695",
+    "en": "I still have a lot to do.",
+    "vi_hint": "Tôi còn nhiều thứ phải làm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 5,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0696",
+    "en": "I still haven't decided.",
+    "vi_hint": "Tôi vẫn chưa quyết định.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 7,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0697",
+    "en": "I'm a teacher.",
+    "vi_hint": "Tôi là giáo viên.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 9,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0698",
+    "en": "I'm self-employed.",
+    "vi_hint": "Tôi tự làm chủ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 11,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0699",
+    "en": "It depends on the weather.",
+    "vi_hint": "Tùy vào thời tiết.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 13,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0700",
+    "en": "It's very cold today.",
+    "vi_hint": "Hôm nay trời rất lạnh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 15,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0701",
+    "en": "My luggage is missing.",
+    "vi_hint": "Hành lý của tôi bị thất lạc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 17,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0702",
+    "en": "My stomach hurts.",
+    "vi_hint": "Tôi đau bụng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 19,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0703",
+    "en": "My throat is sore.",
+    "vi_hint": "Tôi đau họng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 21,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0704",
+    "en": "My watch has been stolen.",
+    "vi_hint": "Đồng hồ tôi đã bị đánh cắp.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 23,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0705",
+    "en": "Take this medicine.",
+    "vi_hint": "Dùng thuốc này.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 25,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0706",
+    "en": "The accident happened at the intersection.",
+    "vi_hint": "Tai nạn xảy ra tại giao lộ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 27,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0707",
+    "en": "There has been a car accident.",
+    "vi_hint": "Đã có một tai nạn xe hơi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 29,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0708",
+    "en": "Where can I exchange U.S. dollars?",
+    "vi_hint": "Tôi có thể đổi đô la Mỹ ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 31,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0709",
+    "en": "Where do you work?",
+    "vi_hint": "Bạn làm việc ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 33,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0710",
+    "en": "Where's the nearest hospital?",
+    "vi_hint": "Bệnh viện gần nhất ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 35,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0711",
+    "en": "Where's the post office?",
+    "vi_hint": "Bưu điện ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 37,
+      "section": "XIV. TRƯỜNG HỢP KHẨN CẤP & SỨC KHỎE"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0712",
+    "en": "And you?",
+    "vi_hint": "Còn bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 40,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0713",
+    "en": "Anything else?",
+    "vi_hint": "Còn gì nữa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 42,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0714",
+    "en": "Are they the same?",
+    "vi_hint": "Chúng giống nhau không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 44,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0715",
+    "en": "Are you afraid?",
+    "vi_hint": "Bạn sợ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 46,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0716",
+    "en": "Are you going to attend their wedding?",
+    "vi_hint": "Bạn sẽ dự đám cưới của họ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 48,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0717",
+    "en": "Are you married?",
+    "vi_hint": "Bạn có gia đình không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 50,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0718",
+    "en": "Are you okay?",
+    "vi_hint": "Bạn có khỏe không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 52,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0719",
+    "en": "Are you sick?",
+    "vi_hint": "Bạn ốm hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 54,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0720",
+    "en": "Behind the bank.",
+    "vi_hint": "Sau ngân hàng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 24,
+      "line": 56,
+      "section": "XV. NHỮNG CÂU HỎI THÔNG THƯỜNG"
+    },
+    "review_status": "draft"
+  }
+]

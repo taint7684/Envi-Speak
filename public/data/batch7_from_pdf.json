@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0521",
+    "en": "Excuse me.",
+    "vi_hint": "Xin lỗi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 55,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0522",
+    "en": "Give me a call.",
+    "vi_hint": "Gọi điện cho tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 57,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0523",
+    "en": "Has your brother been to California?",
+    "vi_hint": "Anh (em trai) của bạn đã từng tới California chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 60,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0524",
+    "en": "Have they met her yet?",
+    "vi_hint": "Họ gặp cô ta chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 62,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0525",
+    "en": "Have you done this before?",
+    "vi_hint": "Bạn đã làm việc này trước đây chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 64,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0526",
+    "en": "How long have you been here?",
+    "vi_hint": "Bạn đã ở đây bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 66,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0527",
+    "en": "How long have you been in America?",
+    "vi_hint": "Bạn đã ở Mỹ bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 68,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0528",
+    "en": "How long have you lived here?",
+    "vi_hint": "Bạn đã sống ở đây bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 70,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0529",
+    "en": "How many children do you have?",
+    "vi_hint": "Bạn có bao nhiêu người con?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 72,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0530",
+    "en": "How many languages do you speak?",
+    "vi_hint": "Bạn nói bao nhiêu ngôn ngữ?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 74,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0531",
+    "en": "How many people do you have in your family?",
+    "vi_hint": "Bạn có bao nhiêu người trong gia đình?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 5,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0532",
+    "en": "How much would you like?",
+    "vi_hint": "Bạn muốn bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 8,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0533",
+    "en": "How old are you?",
+    "vi_hint": "Bạn bao nhiêu tuổi?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 10,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0534",
+    "en": "I bought a shirt yesterday.",
+    "vi_hint": "Hôm qua tôi mua một cái áo sơ mi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 12,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0535",
+    "en": "I don't feel well.",
+    "vi_hint": "Tôi không cảm thấy khỏe.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 14,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0536",
+    "en": "I have pain in my arm.",
+    "vi_hint": "Tôi bị đau ở tay.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 16,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0537",
+    "en": "I have to wash my clothes.",
+    "vi_hint": "Tôi phải giặt quần áo.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 18,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0538",
+    "en": "I have two sisters.",
+    "vi_hint": "Tôi có 2 người chị (em gái).",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 20,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0539",
+    "en": "I remember.",
+    "vi_hint": "Tôi nhớ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 22,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0540",
+    "en": "I speak a little English.",
+    "vi_hint": "Tôi nói một chút tiếng Anh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 24,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0541",
+    "en": "I'll tell him you called.",
+    "vi_hint": "Tôi sẽ nói với anh ta là bạn đã gọi điện.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 26,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0542",
+    "en": "I'm 32.",
+    "vi_hint": "Tôi 32",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 28,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0543",
+    "en": "I'm 6'2\".",
+    "vi_hint": "Tôi cao 6'2\"",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 30,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0544",
+    "en": "I'm a size 8.",
+    "vi_hint": "Tôi cỡ 8",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 32,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0545",
+    "en": "I'm allergic to seafood.",
+    "vi_hint": "Tôi dị ứng hải sản.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 34,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0546",
+    "en": "I'm American.",
+    "vi_hint": "Tôi là người Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 36,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0547",
+    "en": "I'm fine, and you?",
+    "vi_hint": "Tôi khỏe, còn bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 38,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0548",
+    "en": "I'm not afraid.",
+    "vi_hint": "Tôi không sợ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 40,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0549",
+    "en": "I'm sick.",
+    "vi_hint": "Tôi ốm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 42,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0550",
+    "en": "Is your house like this one?",
+    "vi_hint": "Nhà của bạn có giống căn nhà này không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 44,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0551",
+    "en": "Is your husband also from Boston?",
+    "vi_hint": "Chồng của bạn cũng từ Boston hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 46,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0552",
+    "en": "It's not very expensive.",
+    "vi_hint": "Nó không đắt lắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 48,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0553",
+    "en": "I've been there.",
+    "vi_hint": "Tôi đã ở đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 50,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0554",
+    "en": "Let's share.",
+    "vi_hint": "Chúng ta hãy chia nhau.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 52,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0555",
+    "en": "My daughter is here.",
+    "vi_hint": "Con gái tôi ở đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 54,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0556",
+    "en": "My father has been there.",
+    "vi_hint": "Bố tôi đã ở đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 56,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0557",
+    "en": "My father is a lawyer.",
+    "vi_hint": "Bố tôi là luật sư.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 58,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0558",
+    "en": "My grandmother passed away last year.",
+    "vi_hint": "Bà tôi mất hồi năm ngoái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 60,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0559",
+    "en": "My name is John Smith.",
+    "vi_hint": "Tên tôi là John Smith.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 62,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0560",
+    "en": "My son studies computers.",
+    "vi_hint": "Con trai tôi học máy tính.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 64,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0561",
+    "en": "My son.",
+    "vi_hint": "Con trai tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 66,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0562",
+    "en": "No, I'm American.",
+    "vi_hint": "Không. Tôi là người Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 68,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0563",
+    "en": "No, this is the first time.",
+    "vi_hint": "Không, đây là lần đầu tiên.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 70,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0564",
+    "en": "Our children are in America.",
+    "vi_hint": "Các con tôi ở Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 72,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0565",
+    "en": "She's an expert.",
+    "vi_hint": "Cô ta là chuyên gia.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 19,
+      "line": 74,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0566",
+    "en": "She's older than me.",
+    "vi_hint": "Cô ta lớn tuổi hơn tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 5,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0567",
+    "en": "That car is similar to my car.",
+    "vi_hint": "Chiếc xe đó giống xe của tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 7,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0568",
+    "en": "This is Mrs. Smith.",
+    "vi_hint": "Đây là bà Smith.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 9,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0569",
+    "en": "This is my mother.",
+    "vi_hint": "Đây là mẹ tôi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 11,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0570",
+    "en": "This is the first time I've been here.",
+    "vi_hint": "Đây là lần đầu tiên tôi ở đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 13,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0571",
+    "en": "We have two boys and one girl.",
+    "vi_hint": "Chúng tôi có hai trai và một gái.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 15,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0572",
+    "en": "What are you going to do tonight?",
+    "vi_hint": "Bạn sẽ làm gì tối nay?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 17,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0573",
+    "en": "What are your hobbies?",
+    "vi_hint": "Thú vui của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 19,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0574",
+    "en": "What do you study?",
+    "vi_hint": "Bạn học gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 21,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0575",
+    "en": "What do you want to do?",
+    "vi_hint": "Bạn muốn làm gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 23,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0576",
+    "en": "What school did you go to?",
+    "vi_hint": "Bạn đã đi học trường nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 25,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0577",
+    "en": "What's your favorite movie?",
+    "vi_hint": "Bộ phim ưa thích của bạn là phim gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 27,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0578",
+    "en": "What's your last name?",
+    "vi_hint": "Họ của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 29,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0579",
+    "en": "What's your name?",
+    "vi_hint": "Tên của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 31,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0580",
+    "en": "Where are the t-shirts?",
+    "vi_hint": "Áo thun ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 33,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0581",
+    "en": "Where did you go?",
+    "vi_hint": "Bạn đã đi đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 35,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0582",
+    "en": "Where did you learn English?",
+    "vi_hint": "Bạn đã học tiếng Anh ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 37,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0583",
+    "en": "Where did you work before you worked here?",
+    "vi_hint": "Bạn đã làm việc ở đâu trước khi bạn làm việc ở đây?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 40,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0584",
+    "en": "Where do you live?",
+    "vi_hint": "Bạn sống ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 43,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0585",
+    "en": "Where were you?",
+    "vi_hint": "Bạn đã ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 45,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0586",
+    "en": "Who sent this letter?",
+    "vi_hint": "Ai đã gửi lá thư này?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 47,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0587",
+    "en": "Would you like to buy this?",
+    "vi_hint": "Bạn muốn mua cái này không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 49,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0588",
+    "en": "You speak English very well.",
+    "vi_hint": "Bạn nói tiếng Anh rất giỏi.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 51,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0589",
+    "en": "Your children are very well behaved.",
+    "vi_hint": "Các con của bạn rất ngoan.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 53,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0590",
+    "en": "Your daughter.",
+    "vi_hint": "Con gái của bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 55,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0591",
+    "en": "You're smarter than him.",
+    "vi_hint": "Bạn thông minh hơn anh ta.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 57,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0592",
+    "en": "Are there any concerts?",
+    "vi_hint": "Có buổi hòa nhạc nào không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 60,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0593",
+    "en": "Do you want to go to the movies?",
+    "vi_hint": "Bạn có muốn đi xem phim không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 62,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0594",
+    "en": "Have you seen this movie?",
+    "vi_hint": "Bạn đã xem phim này chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 64,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0595",
+    "en": "He said you like to watch movies.",
+    "vi_hint": "Anh ta nói bạn thích xem phim.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 66,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0596",
+    "en": "How tall are you?",
+    "vi_hint": "Bạn cao bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 68,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0597",
+    "en": "Is the bank far?",
+    "vi_hint": "Ngân hàng có xa không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 20,
+      "line": 70,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0598",
+    "en": "Is there a movie theater nearby?",
+    "vi_hint": "Có rạp chiếu phim gần đây không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 5,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0599",
+    "en": "What do people usually do in the summer in Los Angeles?",
+    "vi_hint": "Người ta thường làm gì vào mùa hè ở Los Angeles?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 8,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0600",
+    "en": "What kind of music do you like?",
+    "vi_hint": "Bạn thích loại nhạc gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 11,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0601",
+    "en": "What time does the movie start?",
+    "vi_hint": "Mấy giờ phim bắt đầu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 13,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0602",
+    "en": "What's your favorite food?",
+    "vi_hint": "Thức ăn ưa thích của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 15,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0603",
+    "en": "Who was your teacher?",
+    "vi_hint": "Ai đã là thày giáo của bạn?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 17,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0604",
+    "en": "Would you like to have dinner with me?",
+    "vi_hint": "Bạn muốn ăn tối với tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 19,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0605",
+    "en": "Would you like to rent a movie?",
+    "vi_hint": "Bạn muốn thuê phim không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 21,
+      "section": "XI. GIẢI TRÍ"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0606",
+    "en": "Can I have a glass of water please?",
+    "vi_hint": "Làm ơn cho một ly nước.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 24,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0607",
+    "en": "Can I use your phone?",
+    "vi_hint": "Tôi có thể sử dụng điện thoại của bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 26,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0608",
+    "en": "Do you have any vacancies?",
+    "vi_hint": "Bạn có chỗ trống không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 28,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0609",
+    "en": "Do you have the number for a taxi?",
+    "vi_hint": "Bạn có số điện thoại để gọi tắc xi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 30,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0610",
+    "en": "Do you know her?",
+    "vi_hint": "Bạn có biết cô ta không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 32,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0611",
+    "en": "Do you know where she is?",
+    "vi_hint": "Bạn có biết cô ấy ở đâu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 34,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0612",
+    "en": "Do you play basketball?",
+    "vi_hint": "Bạn có chơi bóng rổ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 36,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0613",
+    "en": "Fill it up, please.",
+    "vi_hint": "Làm ơn đổ đầy. (cây xăng)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 38,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0614",
+    "en": "He needs some new clothes.",
+    "vi_hint": "Anh ta cần một ít quần áo mới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 40,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0615",
+    "en": "How much is that?",
+    "vi_hint": "Cái đó giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 42,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0616",
+    "en": "How much is this?",
+    "vi_hint": "Cái này giá bao nhiêu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 44,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0617",
+    "en": "I believe you.",
+    "vi_hint": "Tôi tin bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 46,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0618",
+    "en": "I speak two languages.",
+    "vi_hint": "Tôi nói 2 thứ tiếng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 48,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0619",
+    "en": "I thought he said something else.",
+    "vi_hint": "Tôi nghĩ anh ta đã nói một điều gì khác.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 50,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0620",
+    "en": "I usually drink coffee at breakfast.",
+    "vi_hint": "Tôi thường uống cà phê vào bữa điểm tâm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 21,
+      "line": 52,
+      "section": "XII. MUA SẮM"
+    },
+    "review_status": "draft"
+  }
+]

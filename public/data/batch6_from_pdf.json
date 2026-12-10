@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "S-0421",
+    "en": "Can we have some more bread please?",
+    "vi_hint": "Làm ơn cho thêm ít bánh mì.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 53,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0422",
+    "en": "Do you have any money?",
+    "vi_hint": "Bạn có tiền không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 55,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0423",
+    "en": "For how many nights?",
+    "vi_hint": "Cho mấy đêm?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 57,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0424",
+    "en": "How long will you be staying?",
+    "vi_hint": "Bạn sẽ ở bao lâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 59,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0425",
+    "en": "I need a doctor.",
+    "vi_hint": "Tôi cần một bác sĩ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 61,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0426",
+    "en": "I'd like a map of the city.",
+    "vi_hint": "Tôi muốn một tấm bản đồ của thành phố.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 63,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0427",
+    "en": "I'd like a non-smoking room.",
+    "vi_hint": "Tôi muốn một phòng không hút thuốc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 65,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0428",
+    "en": "I'd like a room with two beds please.",
+    "vi_hint": "Tôi muốn một phòng với 2 giường, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 68,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0429",
+    "en": "I'd like a room.",
+    "vi_hint": "Tôi muốn một phòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 70,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0430",
+    "en": "Is there a nightclub in town?",
+    "vi_hint": "Có hộp đêm trong thị xã không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 15,
+      "line": 72,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0431",
+    "en": "Is there a restaurant in the hotel?",
+    "vi_hint": "Trong khách sạn có nhà hàng không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 5,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0432",
+    "en": "Is there a store near here?",
+    "vi_hint": "Có cửa hàng gần đây không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 7,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0433",
+    "en": "Sorry, we don't have any vacancies.",
+    "vi_hint": "Xin lỗi, chúng tôi không còn phòng trống.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 9,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0434",
+    "en": "Take me to the Marriott Hotel.",
+    "vi_hint": "Đưa tôi tới khách sạn Marriott.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 11,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0435",
+    "en": "What time is check out?",
+    "vi_hint": "Mấy giờ trả phòng?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 13,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0436",
+    "en": "What's the charge per night? (Hotel)",
+    "vi_hint": "Giá bao nhiêu một đêm? (Khách sạn)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 15,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0437",
+    "en": "Where is the airport?",
+    "vi_hint": "Phi trường ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 17,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0438",
+    "en": "Where's the mail box?",
+    "vi_hint": "Hộp thư ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 19,
+      "section": "VIII. CHỖ ĂN Ở"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0439",
+    "en": "Are you here alone?",
+    "vi_hint": "Bạn ở đây một mình hả?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 22,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0440",
+    "en": "Can I bring my friend?",
+    "vi_hint": "Tôi có thể mang theo bạn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 24,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0441",
+    "en": "Can I have a receipt please?",
+    "vi_hint": "Làm ơn cho tôi hóa đơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 26,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0442",
+    "en": "Can it be cheaper?",
+    "vi_hint": "Có thể rẻ hơn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 28,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0443",
+    "en": "Can we have a menu please.",
+    "vi_hint": "Làm ơn đưa xem thực đơn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 30,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0444",
+    "en": "Can you hold this for me?",
+    "vi_hint": "Bạn có thể giữ giùm tôi cái này được không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 32,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0445",
+    "en": "Do you have any children?",
+    "vi_hint": "Bạn có con không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 34,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0446",
+    "en": "Do you know how much it costs?",
+    "vi_hint": "Bạn có biết nó giá bao nhiêu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 36,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0447",
+    "en": "Have you eaten at that restaurant?",
+    "vi_hint": "Bạn đã ăn ở nhà hàng này chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 38,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0448",
+    "en": "Have you eaten yet?",
+    "vi_hint": "Bạn đã ăn chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 40,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0449",
+    "en": "Have you ever had Potato soup?",
+    "vi_hint": "Bạn đã từng ăn xúp khoai chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 42,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0450",
+    "en": "He likes juice but he doesn't like milk",
+    "vi_hint": "Anh ta thích nước trái cây nhưng anh ta không thích sữa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 45,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0451",
+    "en": "Here is your salad.",
+    "vi_hint": "Rau của bạn đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 47,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0452",
+    "en": "Here's your order.",
+    "vi_hint": "Đây là món hàng bạn đặt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 49,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0453",
+    "en": "How does it taste?",
+    "vi_hint": "Nó có vị ra sao?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 51,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0454",
+    "en": "How many people?",
+    "vi_hint": "Bao nhiêu người? (nhà hàng)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 53,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0455",
+    "en": "I agree.",
+    "vi_hint": "Tôi đồng ý.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 55,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0456",
+    "en": "I haven't been there.",
+    "vi_hint": "Tôi đã không ở đó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 57,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0457",
+    "en": "I haven't finished eating.",
+    "vi_hint": "Tôi chưa ăn xong.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 59,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0458",
+    "en": "I like it.",
+    "vi_hint": "Tôi thích nó.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 61,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0459",
+    "en": "I only have 5 dollars.",
+    "vi_hint": "Tôi chỉ có 5 đô la.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 63,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0460",
+    "en": "I think I need to see a doctor.",
+    "vi_hint": "Tôi nghĩ tôi cần gặp bác sĩ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 65,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0461",
+    "en": "I understand.",
+    "vi_hint": "Tôi hiểu.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 67,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0462",
+    "en": "I'd like a table near the window.",
+    "vi_hint": "Tôi muốn một phòng gần cửa sổ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 69,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0463",
+    "en": "I'd like to call the United States.",
+    "vi_hint": "Tôi muốn gọi sang Mỹ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 16,
+      "line": 71,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0464",
+    "en": "I'll give you a call.",
+    "vi_hint": "Tôi sẽ gọi điện cho bạn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 5,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0465",
+    "en": "I'll have a cup of tea please.",
+    "vi_hint": "Tôi sẽ uống một tách trà, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 7,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0466",
+    "en": "I'll have a glass of water please.",
+    "vi_hint": "Tôi sẽ uống một ly nước, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 9,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0467",
+    "en": "I'm from America.",
+    "vi_hint": "Tôi từ Mỹ tới.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 11,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0468",
+    "en": "I'm going to bed.",
+    "vi_hint": "Tôi sẽ đi ngủ.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 13,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0469",
+    "en": "I'm here on business.",
+    "vi_hint": "Tôi ở đây để làm ăn.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 15,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0470",
+    "en": "I'm sorry.",
+    "vi_hint": "Tôi rất tiếc.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 17,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0471",
+    "en": "It's August 25th.",
+    "vi_hint": "Hôm nay là 25 tháng 8.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 19,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0472",
+    "en": "June 3rd.",
+    "vi_hint": "Mùng 3 tháng 6.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 21,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0473",
+    "en": "The food was delicious.",
+    "vi_hint": "Thức ăn ngon.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 23,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0474",
+    "en": "There are some apples in the refrigerator.",
+    "vi_hint": "Có vài trái táo trong tủ lạnh.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 25,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0475",
+    "en": "There's a restaurant near here.",
+    "vi_hint": "Có một nhà hàng gần đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 27,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0476",
+    "en": "There's a restaurant over there, but I don't think it's very good.",
+    "vi_hint": "Có một nhà hàng ở đằng kia, nhưng tôi không nghĩ là nó ngon lắm.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 30,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0477",
+    "en": "Waiter!",
+    "vi_hint": "Anh phục vụ!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 33,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0478",
+    "en": "Waitress!",
+    "vi_hint": "Cô phục vụ!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 35,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0479",
+    "en": "We can eat Italian or Chinese food.",
+    "vi_hint": "Chúng tôi có thể ăn thức ăn Ý hoặc Trung Hoa.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 38,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0480",
+    "en": "We'll have two glasses of water please.",
+    "vi_hint": "Chúng tôi sẽ dùng 2 ly nước, xin vui lòng.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 40,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0481",
+    "en": "What are you going to have?",
+    "vi_hint": "Bạn sẽ dùng gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 42,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0482",
+    "en": "What do you recommend?",
+    "vi_hint": "Bạn đề nghị gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 44,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0483",
+    "en": "What would you like to drink?",
+    "vi_hint": "Bạn muốn uống gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 46,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0484",
+    "en": "What would you like to eat?",
+    "vi_hint": "Bạn muốn ăn gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 48,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0485",
+    "en": "What's your email address?",
+    "vi_hint": "Địa chỉ email của bạn là gì?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 50,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0486",
+    "en": "Where is an ATM?",
+    "vi_hint": "Máy rút tiền tự động ở đâu?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 52,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0487",
+    "en": "Where is there a doctor who speaks English?",
+    "vi_hint": "Ở đâu có một bác sĩ nói tiếng Anh?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 54,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0488",
+    "en": "Which one?",
+    "vi_hint": "Cái nào?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 56,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0489",
+    "en": "Would you ask him to come here?",
+    "vi_hint": "Làm ơn nói anh ta tới đây.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 58,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0490",
+    "en": "Would you like a glass of water?",
+    "vi_hint": "Bạn muốn một ly nước không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 60,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0491",
+    "en": "Would you like coffee or tea?",
+    "vi_hint": "Bạn muốn uống cà phê hay trà?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 62,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0492",
+    "en": "Would you like some water?",
+    "vi_hint": "Bạn muốn một ít nước không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 64,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0493",
+    "en": "Would you like some wine?",
+    "vi_hint": "Bạn muốn một ít rượu không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 66,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0494",
+    "en": "Would you like something to drink?",
+    "vi_hint": "Bạn muốn uống thứ gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 68,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0495",
+    "en": "Would you like to go for a walk?",
+    "vi_hint": "Bạn muốn đi dạo không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 70,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0496",
+    "en": "Would you like to watch TV?",
+    "vi_hint": "Bạn muốn xem tivi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 17,
+      "line": 72,
+      "section": "IX. ĂN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0497",
+    "en": "Are you American?",
+    "vi_hint": "Bạn có phải là người Mỹ không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 5,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0498",
+    "en": "Are you coming this evening?",
+    "vi_hint": "Tối nay bạn tới không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 7,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0499",
+    "en": "Are you free tonight?",
+    "vi_hint": "Tối nay bạn rảnh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 9,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0500",
+    "en": "Are you going to take a plane or train?",
+    "vi_hint": "Bạn sẽ đi máy bay hay tàu hỏa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 11,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0501",
+    "en": "Are you hungry?",
+    "vi_hint": "Bạn có đói không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 13,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0502",
+    "en": "Are you sure?",
+    "vi_hint": "Bạn chắc không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 15,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0503",
+    "en": "Are you working Tomorrow?",
+    "vi_hint": "Ngày mai bạn có làm việc không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 17,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0504",
+    "en": "Business is good.",
+    "vi_hint": "Việc làm ăn tốt.",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 19,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0505",
+    "en": "Cheers!",
+    "vi_hint": "Chúc sức khỏe!",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 21,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0506",
+    "en": "Did it snow yesterday?",
+    "vi_hint": "Trời có tuyết hôm qua không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 23,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0507",
+    "en": "Did you get my email?",
+    "vi_hint": "Bạn có nhận được email của tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 25,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0508",
+    "en": "Did you take your medicine?",
+    "vi_hint": "Bạn đã uống thuốc chưa?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 27,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0509",
+    "en": "Do you feel better?",
+    "vi_hint": "Bạn có cảm thấy khỏe hơn không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 29,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0510",
+    "en": "Do you go to Florida often?",
+    "vi_hint": "Bạn có thường đi Florida không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 31,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0511",
+    "en": "Do you have another one?",
+    "vi_hint": "Bạn có cái khác không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 33,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0512",
+    "en": "Do you know where there's a store that sells towels?",
+    "vi_hint": "Bạn có biết ở đâu có cửa hàng bán khăn tắm không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 36,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0513",
+    "en": "Do you like it here?",
+    "vi_hint": "Bạn có thích nơi đây không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 39,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0514",
+    "en": "Do you like the book?",
+    "vi_hint": "Bạn có thích quyển sách này không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 41,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0515",
+    "en": "Do you need anything?",
+    "vi_hint": "Bạn có cần gì không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 43,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0516",
+    "en": "Do you play any sports?",
+    "vi_hint": "Bạn có chơi môn thể thao nào không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 45,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0517",
+    "en": "Do you sell medicine?",
+    "vi_hint": "Bạn có bán dược phẩm không? (cửa hàng)",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 47,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0518",
+    "en": "Do you study English?",
+    "vi_hint": "Bạn có học tiếng Anh không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 49,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0519",
+    "en": "Do you want to come with me?",
+    "vi_hint": "Bạn có muốn đi với tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 51,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  },
+  {
+    "id": "S-0520",
+    "en": "Do you want to go with me?",
+    "vi_hint": "Bạn có muốn đi với tôi không?",
+    "source": {
+      "file": "docs/references/1000 Cụm từ thông dụng.pdf",
+      "page": 18,
+      "line": 53,
+      "section": "X. KẾT BẠN"
+    },
+    "review_status": "draft"
+  }
+]

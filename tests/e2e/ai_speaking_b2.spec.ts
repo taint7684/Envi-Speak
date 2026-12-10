@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+async function openDetails(page: import("@playwright/test").Page, selector: string) {
+  const details = page.locator(selector);
+  if (await details.getAttribute("open") === null) await details.locator(":scope > summary").click();
+}
+
+
 test("Whisper được ưu tiên cho khách và bản chép có thể sửa", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "SpeechRecognition", { value: undefined, configurable: true });
@@ -60,6 +66,7 @@ for (const scenario of [403, 429, 503, "timeout"] as const) {
       return route.fulfill({ status: scenario, json: { fallback: true } });
     });
     await page.goto("/ai-speaking");
+    await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
     await page.getByRole("button", { name: "Luyện với AI" }).click();
     const transcript = page.getByLabel("Bạn đã nói — có thể sửa trực tiếp");
     await transcript.fill("I am work as a business analyst.");
@@ -73,8 +80,10 @@ for (const scenario of [403, 429, 503, "timeout"] as const) {
 
 test("ngân hàng đề B2 và nơi ghi nhận người nghe có thể mở trực tiếp", async ({ page }) => {
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:not(:has(.speaking-picker))");
   await page.getByLabel("Nhiệm vụ").selectOption("monologue");
   await expect(page.getByLabel("Chọn đề").locator("option")).toHaveCount(30);
+  await openDetails(page, ".speaking-task-settings:not(:has(.speaking-picker))");
   await page.getByLabel("Nhiệm vụ").selectOption("workplace");
   const task = page.getByLabel("Tác vụ");
   await expect(task.locator("option")).toHaveCount(5);
@@ -82,6 +91,7 @@ test("ngân hàng đề B2 và nơi ghi nhận người nghe có thể mở tr�
     await task.selectOption(String(index));
     await expect(page.getByLabel("Tình huống").locator("option")).toHaveCount(10);
   }
+  await openDetails(page, ".speaking-task-settings:not(:has(.speaking-picker))");
   await page.getByLabel("Nhiệm vụ").selectOption("fluency");
   await expect(page.getByText(/0 \/ 600 giây/)).toBeVisible();
   await page.goto("/conversation");

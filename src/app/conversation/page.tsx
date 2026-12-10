@@ -154,7 +154,6 @@ export default function ConversationPage() {
   return (
     <PracticeLayout title="Free Talk AI" left={
       <>
-        <section className="welcome-row"><h1>Free Talk AI</h1></section>
         {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
         <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
         <div className="sentence-actions">

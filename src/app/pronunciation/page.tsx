@@ -7,7 +7,6 @@ import { saveRecording } from "@/lib/recordings";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { PracticeLayout } from "@/components/layout/practice-layout";
 
 const drills = [
@@ -56,11 +55,10 @@ export default function PronunciationPage() {
     <PracticeLayout
       title="Phát âm"
       subtitle="Luyện các cặp âm và trọng âm từ/câu. Mỗi bài là một việc chính."
-      currentStep={index + 1}
-      totalSteps={drills.length}
       showBack={false}
       left={
         <div>
+          <p>Bài {index + 1}/{drills.length}</p>
           <Select label="Bài luyện" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
             {drills.map(({ title }, i) => <option value={i} key={title}>{title}</option>)}
           </Select>
@@ -71,7 +69,6 @@ export default function PronunciationPage() {
             </CardHeader>
             <CardContent>
               <Button variant="outline" onClick={listen}>Nghe mẫu</Button>
-              <Badge variant="secondary">Học liệu đang chờ duyệt</Badge>
             </CardContent>
           </Card>
         </div>
@@ -82,12 +79,7 @@ export default function PronunciationPage() {
         </div>
       }
       primaryAction={
-        <Button variant="default" onClick={listen}>Nghe mẫu</Button>
-      }
-      secondaryActions={
-        <div>
-          <Button variant="outline" onClick={() => setIndex((i) => (i + 1) % drills.length)}>Bài kế tiếp</Button>
-        </div>
+        <Button variant="default" onClick={() => setIndex((i) => (i + 1) % drills.length)}>Bài kế tiếp</Button>
       }
     />
   );

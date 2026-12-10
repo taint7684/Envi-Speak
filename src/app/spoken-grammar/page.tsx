@@ -360,7 +360,6 @@ export default function SpokenGrammarPage() {
   return (
     <PracticeLayout title="Ngữ pháp nói" left={
       <>
-        <section className="welcome-row"><h1>Ngữ pháp nói</h1></section>
         <div className="deck-views" role="group" aria-label="Lớp ngữ pháp">
           {sections.map(({ id, label, icon: Icon }) => <button key={id} type="button" aria-pressed={section === id}
             className={section === id ? "button button-primary" : "button button-outline"}

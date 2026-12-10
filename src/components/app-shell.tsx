@@ -154,15 +154,17 @@ function AppShellContent({ children }: { children: ReactNode }) {
               </span>
             </Link>
 
-            <nav className="side-nav">
+            <nav className="side-nav" aria-label="Chọn bài luyện">
               {sidebarGroups.map((group) => (
                 <div key={group.label} className="nav-group">
-                  <h3 className="nav-group-label">{group.label}</h3>
+                  {group.items.length > 1 && <h3 className="nav-group-label">{group.label}</h3>}
                   {group.items.map(({ href, label, icon: Icon }) => (
                     <Link
                       className={`nav-link${isActive(href) ? " is-active" : ""}`}
                       href={href}
                       key={href}
+                      aria-label={label}
+                      title={label}
                       aria-current={isActive(href) ? "page" : undefined}
                     >
                       <Icon size={19} strokeWidth={1.9} aria-hidden="true" />
@@ -177,6 +179,8 @@ function AppShellContent({ children }: { children: ReactNode }) {
               <Link
                 className={`nav-link settings-link${isActive("/settings") ? " is-active" : ""}`}
                 href="/settings"
+                aria-label="Cài đặt"
+                title="Cài đặt"
                 aria-current={isActive("/settings") ? "page" : undefined}
               >
                 <Settings size={19} strokeWidth={1.9} aria-hidden="true" />
@@ -203,6 +207,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
                 className="icon-button settings-button"
                 href="/settings"
                 aria-label="Cài đặt"
+                title="Cài đặt"
               >
                 <Settings size={18} aria-hidden="true" />
               </Link>

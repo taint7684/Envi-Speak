@@ -93,11 +93,8 @@ export function ProgressDashboard() {
 
   return (
     <div className="page-stack">
-      <section className="welcome-row">
-        <h1>Tiến bộ</h1>
-      </section>
       <p>{user?.email ? `Hồ sơ: ${user.email}` : "Hồ sơ học trên thiết bị này"}</p>
-      {data && <p><Link href="/milestones">Hồ sơ B2</Link> · {data.confirmedGates}/5 cổng đủ bằng chứng theo các phiên mới</p>}
+      {data && <p><Link href="/milestones">Mục tiêu B2</Link> · Đã xác nhận {data.confirmedGates}/5 mục</p>}
       {data && <section className="sentence-card">
         <h2>Thời gian nói</h2>
         <dl>

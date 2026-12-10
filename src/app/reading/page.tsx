@@ -25,7 +25,6 @@ function ReadingLesson({ passage, onComplete }: {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [hoveredWord, setHoveredWord] = useState<string | null>(null);
   const grammarFocus = getReadingGrammarFocus(passage.id);
   const questions: { question: string; options: string[]; answer: number; language?: string }[] = [
     ...passage.questions,
@@ -68,10 +67,6 @@ function ReadingLesson({ passage, onComplete }: {
     onComplete(passage.id);
   }
 
-  function toggleWord(word: string) {
-    setHoveredWord(hoveredWord === word ? null : word);
-  }
-
   return <>
     <p aria-label="Tiến trình Reading">Bước {step}/3</p>
     {step === 1 && <section className="reading-lesson">
@@ -81,29 +76,7 @@ function ReadingLesson({ passage, onComplete }: {
           <span className="reading-level">{passage.level} · Reading</span>
         </header>
         <Card className="reading-passage-body">
-          <ReadAloudPlayer text={passage.paragraphs.join(". ")} lang="en-US" />
-          {passage.paragraphs.map((paragraph, pi) => (
-            <p key={pi} lang="en" className="reading-paragraph">
-              {paragraph.split(/\s+/).map((word, wi) => {
-                const clean = word.replace(/[.,!?;:"'()\[\]]/g, "");
-                const isHighlighted = hoveredWord && clean.toLowerCase() === hoveredWord.toLowerCase();
-                return (
-                  <span key={wi}
-                    className={`reading-word${isHighlighted ? " reading-word-hovered" : ""}`}
-                    onClick={() => toggleWord(clean)}
-                    onMouseEnter={() => setHoveredWord(clean)}
-                    onMouseLeave={() => setHoveredWord(null)}
-                    title={isHighlighted ? "Bấm để tra từ" : ""}
-                  >
-                    {word}
-                  </span>
-                );
-              })}
-            </p>
-          ))}
-          {hoveredWord && <div className="reading-tooltip">
-            <strong>{hoveredWord}</strong> — bấm vào từ khác để tra từ mới.
-          </div>}
+          <ReadAloudPlayer text={passage.paragraphs.join(" ")} lang="en-US" />
           <section className="reading-grammar-focus" aria-label="Ngữ pháp vận dụng">
             <h3>{grammarFocus.title}</h3>
             <p lang="vi">{grammarFocus.hint}</p>
@@ -194,7 +167,6 @@ export default function ReadingPage() {
   return (
     <PracticeLayout title="Reading" left={
       <>
-        <section className="welcome-row"><h1>Reading</h1></section>
         <Select label="Bài đọc" value={selected ?? ""} onChange={(event) => setSelected(event.target.value)}>
           {!selected && <option value="" disabled>Đang mở bài đọc…</option>}
           {readingPassages.map(({ id, title, level }) => <option key={id} value={id}>

@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
-import { ArrowLeft, Mic, Volume2, Edit3, CheckCircle2, Send } from "lucide-react";
+import { ArrowLeft, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 interface PracticeLayoutProps {
   title: string;
@@ -17,10 +14,10 @@ interface PracticeLayoutProps {
   primaryAction?: ReactNode;
   secondaryActions?: ReactNode;
   showBack?: boolean;
+  className?: string;
 }
 
-export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left, right, primaryAction, secondaryActions, showBack = true }: PracticeLayoutProps) {
-  const pathname = usePathname();
+export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left, right, primaryAction, secondaryActions, showBack = true, className }: PracticeLayoutProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left,
   }, []);
 
   return (
-    <div className="practice-layout">
+    <div className={["practice-layout", className].filter(Boolean).join(" ")}>
       <header className="practice-layout-header">
         {showBack && (
           <button type="button" className="icon-button" onClick={() => { window.history.back(); }} aria-label="Về trang trước">
@@ -61,17 +58,17 @@ export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left,
         </div>
       )}
 
-      <div className="practice-layout-body">
+      <div className="practice-layout-body" data-columns={right == null ? "one" : "two"}>
         <div className="practice-layout-left">{left}</div>
-        <div className="practice-layout-right">{right}</div>
+        {right != null && <div className="practice-layout-right">{right}</div>}
       </div>
 
-      <footer className={`practice-layout-footer ${scrolled ? "is-visible" : ""}`}>
+      {(primaryAction || secondaryActions) && <footer className={`practice-layout-footer ${scrolled ? "is-visible" : ""}`}>
         <div className="practice-layout-footer-inner">
           <div className="practice-layout-secondary">{secondaryActions}</div>
           <div className="practice-layout-primary">{primaryAction}</div>
         </div>
-      </footer>
+      </footer>}
     </div>
   );
 }

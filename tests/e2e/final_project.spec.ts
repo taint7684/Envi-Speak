@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+async function openDetails(page: import("@playwright/test").Page, selector: string) {
+  const details = page.locator(selector);
+  if (await details.getAttribute("open") === null) await details.locator(":scope > summary").click();
+}
+
+
 test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi chú AI-off", async ({ page }) => {
   const aiRequests: string[] = [];
   page.on("request", (request) => {
@@ -11,6 +17,7 @@ test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi
   const topic = page.getByLabel("Chủ đề", { exact: true });
   const level = page.getByRole("combobox", { name: "Trình độ", exact: true });
   const question = page.getByRole("combobox", { name: "Câu hỏi", exact: true });
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await expect(topic.locator("option")).toHaveCount(30);
   await expect(level.locator("option")).toHaveCount(3);
   await topic.selectOption("8");
@@ -22,13 +29,16 @@ test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi
   await expect(page.locator("section.sentence-card > p[lang=en]")).toContainText("check what a requirement means");
   await expect(page.getByRole("button", { name: "Luyện thường" })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("Could you give me an example?");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByLabel("Ghi chú hoặc cụm để ôn").fill("check what a requirement means");
   await page.getByRole("button", { name: "Lưu để ôn" }).click();
   await expect(page.getByRole("status")).toContainText("Đã lưu vào ghi chú ôn tập.");
   await page.reload();
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await topic.selectOption("8");
   await level.selectOption("2");
   await question.selectOption("1");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await expect(page.getByLabel("Ghi chú hoặc cụm để ôn")).toHaveValue("check what a requirement means");
   expect(aiRequests).toEqual([]);
 });
@@ -36,13 +46,16 @@ test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi
 test("ConnectionGate khóa khi endpoint mất kết nối và mở lại đúng câu", async ({ page, context }) => {
   await page.goto("/ai-speaking");
   const topic = page.getByLabel("Chủ đề", { exact: true });
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await topic.selectOption("8");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByLabel("Ghi chú hoặc cụm để ôn").fill("I need to keep this draft.");
   await context.setOffline(true);
   await expect(page.getByRole("heading", { name: "Đang chờ kết nối mạng" })).toBeVisible();
   await expect(topic).toBeHidden();
   await context.setOffline(false);
   await expect(topic).toHaveValue("8");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await expect(page.getByLabel("Ghi chú hoặc cụm để ôn")).toHaveValue("I need to keep this draft.");
   await page.route("**/api/connection", (route) => route.fulfill({ status: 503, body: "unavailable" }));
   await expect(page.getByRole("heading", { name: "Đang chờ kết nối mạng" })).toBeVisible({ timeout: 12_000 });
@@ -93,9 +106,12 @@ test("Brave không có SpeechRecognition vẫn giữ lượt nói và mở fallb
   const transcript = page.getByLabel("Bạn đã nói — có thể sửa trực tiếp");
   await transcript.fill("Could you explain the requirement clearly?");
   await expect(transcript).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Nghe lại" })).toBeEnabled();
-  await expect(page.getByRole("button", { name: "Nói lại" }).nth(1)).toBeEnabled();
+  await openDetails(page, ".ai-speaking-transcript > details");
+  await expect(page.getByRole("button", { name: "Nghe lại" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Nói lại", exact: true }).last()).toBeEnabled();
+  await openDetails(page, ".ai-speaking-transcript > details");
   await expect(page.getByRole("button", { name: "Sao chép bản chép" })).toBeEnabled();
+  await openDetails(page, ".ai-speaking-transcript > details");
   await expect(page.getByRole("button", { name: "Sao chép lệnh nhờ AI" })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Tự đối chiếu" })).toBeEnabled();
   await page.getByRole("button", { name: "Tự đối chiếu" }).click();
@@ -119,6 +135,7 @@ for (const layout of [
     await expect(page.getByRole("heading", { name: "AI Speaking" })).toBeVisible();
     await page.keyboard.press("Tab");
     await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("Could you explain it again?");
+    await openDetails(page, ".ai-speaking-transcript > details");
     await expect(page.getByRole("button", { name: "Sao chép lệnh nhờ AI" })).toBeEnabled();
     const widths = await page.evaluate(() => ({
       viewport: window.innerWidth,
@@ -133,6 +150,7 @@ test("AI gặp lỗi hoặc timeout chuyển về luồng tự đối chiếu", 
     await route.fulfill({ status: 503, body: JSON.stringify({ fallback: true }), headers: { "Content-Type": "application/json" } });
   });
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I need to check the requirement.");
   await page.getByLabel("Tôi đã soát bản chép").check();
@@ -157,6 +175,7 @@ test("AI 429 và JSON hỏng đều fallback không mất bản chép", async ({
     await route.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ fallback: true, reason: "daily-limit" }) });
   });
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   const field = page.getByLabel("Bạn đã nói — có thể sửa trực tiếp");
   await field.fill("I need to confirm the requirement.");
@@ -169,6 +188,7 @@ test("AI 429 và JSON hỏng đều fallback không mất bản chép", async ({
 test("Luyện thường đủ 5 câu, copy, lưu Sổ tay chống trùng và tóm tắt", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await page.getByLabel("Chủ đề", { exact: true }).selectOption("0");
   await page.getByLabel("Trình độ", { exact: true }).selectOption("1");
   await expect(page.getByText("Câu 1/5")).toBeVisible();
@@ -178,8 +198,10 @@ test("Luyện thường đủ 5 câu, copy, lưu Sổ tay chống trùng và tó
   await page.getByText("Gợi ý & câu mẫu").click();
 
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I can introduce myself and ask about work.");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByRole("button", { name: "Sao chép bản chép" }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("I can introduce myself and ask about work.");
+  await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByRole("button", { name: "Sao chép lệnh nhờ AI" }).click();
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).toContain("Câu hỏi:");
@@ -236,6 +258,7 @@ test("Luyện với AI chép thành công và JSON hỏng được fallback", as
   });
 
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await page.getByRole("button", { name: "Luyện với AI" }).click();
   await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I need to check the requirement.");
   await page.getByLabel("Tôi đã soát bản chép").check();
@@ -294,6 +317,7 @@ test("Luồng dữ liệu mẫu giữ transcript sau Dừng và copy lệnh đ�
     };
   });
   await page.goto("/ai-speaking");
+  await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
   await page.getByLabel("Chủ đề", { exact: true }).selectOption("0");
   await page.getByLabel("Trình độ", { exact: true }).selectOption("0");
   await page.getByRole("button", { name: "Luyện thường" }).click();
@@ -303,6 +327,7 @@ test("Luồng dữ liệu mẫu giữ transcript sau Dừng và copy lệnh đ�
   const field = page.getByLabel("Bạn đã nói — có thể sửa trực tiếp");
   await expect(field).toContainText("");
   await expect(field).toHaveValue(/Hi, my name is Minh|Yesterday I meet/i);
+  await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByRole("button", { name: "Sao chép lệnh nhờ AI" }).click();
   const prompt = await page.evaluate(() => navigator.clipboard.readText());
   expect(prompt).toContain("Câu hỏi:");

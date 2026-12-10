@@ -83,7 +83,6 @@ export default function NotebookPage() {
   return (
     <PracticeLayout title="Sổ tay" left={
       <>
-        <section className="welcome-row"><h1>Sổ tay</h1></section>
         <div className="deck-views" role="group" aria-label="Loại mục">
           <Button variant={tab === "vocab" ? "default" : "outline"} aria-pressed={tab === "vocab"} onClick={() => setTab("vocab")}>Từ vựng mới</Button>
           <Button variant={tab === "error" ? "default" : "outline"} aria-pressed={tab === "error"} onClick={() => setTab("error")}>Lỗi thường gặp</Button>

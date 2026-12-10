@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 
 export type YouTubeErrorCode = 2 | 5 | 100 | 101 | 150 | string;
 
@@ -26,6 +26,7 @@ type YouTubeAPI = {
       origin: string;
       rel: number;
       enablejsapi: number;
+      start: number;
       cc_load_policy?: number;
       modestbranding?: number;
     };
@@ -37,13 +38,16 @@ type YouTubeAPI = {
   }) => YouTubePlayback;
 };
 
-export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
+export function YouTubePlayer({ videoId, startSeconds = 0, onReady, onError, subtitles }: {
   videoId: string;
+  startSeconds?: number;
   onReady: (player: YouTubePlayback | null) => void;
   onError: (code: YouTubeErrorCode) => void;
   subtitles?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  const publishPlayer = useEffectEvent(onReady);
+  const reportError = useEffectEvent(onError);
   useEffect(() => {
     const node = host.current;
     if (!node) return;
@@ -51,7 +55,7 @@ export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
     let timer: number | undefined;
     let disposed = false;
     let scriptReady = false;
-    const deadline = window.setTimeout(() => { if (!disposed) onError("timeout"); }, 8000);
+    const deadline = window.setTimeout(() => { if (!disposed) reportError("timeout"); }, 8000);
 
     const cleanup = () => {
       disposed = true;
@@ -59,7 +63,7 @@ export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
       window.clearTimeout(timer);
       try { player?.destroy(); } catch {}
       player = undefined;
-      onReady(null);
+      publishPlayer(null);
     };
 
     const initPlayer = () => {
@@ -76,16 +80,16 @@ export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
         player = new api.Player(element, {
           videoId, width: "100%", height: "280", host: "https://www.youtube-nocookie.com",
           playerVars: {
-            playsinline: 1, origin: window.location.origin, rel: 0, enablejsapi: 1,
+            playsinline: 1, origin: window.location.origin, rel: 0, enablejsapi: 1, start: startSeconds,
             modestbranding: 1,
             ...(subtitles ? { cc_load_policy: 1 } : {}),
           },
           events: {
-            onReady: ({ target }) => { if (!disposed) { window.clearTimeout(deadline); onReady(target); } },
-            onError: ({ data }) => { if (!disposed) { window.clearTimeout(deadline); onError(data as YouTubeErrorCode); } },
+            onReady: ({ target }) => { if (!disposed) { window.clearTimeout(deadline); publishPlayer(target); } },
+            onError: ({ data }) => { if (!disposed) { window.clearTimeout(deadline); reportError(data); } },
           },
         });
-      } catch { if (!disposed) onError("player-create"); }
+      } catch { if (!disposed) reportError("player-create"); }
     };
 
     if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
@@ -93,7 +97,7 @@ export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
       script.src = "https://www.youtube.com/iframe_api";
       script.async = true;
       script.onload = () => { scriptReady = true; initPlayer(); };
-      script.onerror = () => { if (!disposed) onError("script-load"); };
+      script.onerror = () => { script.remove(); if (!disposed) reportError("script-load"); };
       document.head.append(script);
     } else {
       scriptReady = true;
@@ -101,6 +105,6 @@ export function YouTubePlayer({ videoId, onReady, onError, subtitles }: {
     }
 
     return cleanup;
-  }, [videoId, onReady, onError, subtitles]);
+  }, [videoId, startSeconds, subtitles]);
   return <div ref={host} />;
 }

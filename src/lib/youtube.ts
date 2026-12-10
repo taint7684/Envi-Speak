@@ -28,3 +28,13 @@ export function stripYouTubeParams(input: string): string {
   if (!id) return input;
   return `https://www.youtube.com/watch?v=${id}`;
 }
+
+export function getYouTubeStartSeconds(input: string): number {
+  try {
+    const url = new URL(input);
+    const value = url.searchParams.get("t") ?? url.searchParams.get("start") ?? "";
+    if (/^\d{1,9}$/.test(value)) return Number(value);
+    const match = value.match(/^(?:(\d{1,5})h)?(?:(\d{1,5})m)?(?:(\d{1,5})s)?$/);
+    return match ? Number(match[1] ?? 0) * 3600 + Number(match[2] ?? 0) * 60 + Number(match[3] ?? 0) : 0;
+  } catch { return 0; }
+}

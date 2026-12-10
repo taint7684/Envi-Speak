@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import lessons from "../../../data/shadowing_P7.json";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
 import { YouTubePlayer, type YouTubePlayback } from "@/components/youtube-player";
-import { getYouTubeId, stripYouTubeParams } from "@/lib/youtube";
+import { getYouTubeId, getYouTubeStartSeconds, stripYouTubeParams } from "@/lib/youtube";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { saveClip, type YouTubeClip } from "@/lib/db";
@@ -26,6 +26,7 @@ export default function ShadowingPage() {
   const [level, setLevel] = useState(0);
   const [link, setLink] = useState("");
   const [videoId, setVideoId] = useState<string | null>(null);
+  const [startSeconds, setStartSeconds] = useState(0);
   const [transcript, setTranscript] = useState("");
   const [notice, setNotice] = useState("");
   const [rate, setRate] = useState(1);
@@ -88,7 +89,8 @@ export default function ShadowingPage() {
       if (!json.embeddable) {
         setNotice("Video này không được nhúng. Dùng bài audio có sẵn."); setVideoId(null); return;
       }
-      setA(null); setB(null); setLoop(false); setNotice(""); setVideoId(id);
+      setA(null); setB(null); setLoop(false); setNotice("");
+      setStartSeconds(getYouTubeStartSeconds(link)); setVideoId(id);
       setClipSaved(false);
     } catch { setNotice("Không thể mở video. Dùng bài audio có sẵn."); setVideoId(null); }
   }
@@ -169,13 +171,17 @@ export default function ShadowingPage() {
                   />
                   <Button type="submit" variant="outline">Mở video</Button>
                 </form>
-              {notice && <p className="shadowing-notice" role="status">{notice}</p>}
+              {notice && <div className="shadowing-notice">
+                <p role="status">{notice}</p>
+                {getYouTubeId(link) && <a href={`${stripYouTubeParams(link)}&t=${getYouTubeStartSeconds(link)}s`} target="_blank" rel="noreferrer">Mở trên YouTube</a>}
+              </div>}
               {videoId ? (
                 <div>
                   <p>Video: <code>{videoId}</code> · {availableRates.length ? `tốc độ: ${availableRates.join(", ")}` : ""}</p>
                   <label><input type="checkbox" checked={subtitles} onChange={(e) => setSubtitles(e.target.checked)} /> Phụ đề YouTube (nấc 1)</label>
-                  <YouTubePlayer videoId={videoId} onReady={setVideo} onError={(code) => {
-                    setNotice(`Lỗi player YouTube (${code}). Dùng bài audio có sẵn.`);
+                  <YouTubePlayer videoId={videoId} startSeconds={startSeconds} onReady={setVideo} onError={() => {
+                    setNotice("YouTube chưa phát được video trong trang này. Bạn có thể mở trên YouTube hoặc dùng bài audio có sẵn.");
+                    setVideo(null);
                     setVideoId(null);
                   }} subtitles={subtitles} />
                   {clipSaved && <p role="status">Đã lưu clip vào bộ sưu tập cục bộ.</p>}

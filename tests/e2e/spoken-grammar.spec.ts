@@ -10,7 +10,7 @@ test("Ngữ pháp: xây câu và học đủ 50 bài cho sáu thì, năm chủ �
   await page.getByRole("navigation", { name: "Chọn bài luyện" }).getByRole("link", { name: "Ngữ pháp nói" }).click();
   await expect(page).toHaveURL(/\/spoken-grammar$/);
   const select = page.getByRole("combobox", { name: "Chọn bài ngữ pháp" });
-  await expect(select.locator("option")).toHaveCount(5);
+  await expect(select.locator("option")).toHaveCount(6);
   await select.selectOption("4");
   const buildItems = page.getByTestId("grammar-build-item");
   await expect(buildItems).toHaveCount(50);
@@ -26,14 +26,16 @@ test("Ngữ pháp: xây câu và học đủ 50 bài cho sáu thì, năm chủ �
   await expect(page.getByRole("button", { name: "Bài tiếp theo" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "6 thì để nói" }).click();
-  await expect(select.locator("option")).toHaveCount(6);
+  await expect(select.locator("option")).toHaveCount(7);
   for (const [i, lesson] of tenses.entries()) {
     await select.selectOption(String(i));
     await expect(page.getByText(lesson.uses[0].example, { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Bỏ qua lý thuyết/ }).click();
     await expect(page.getByTestId("grammar-question-item")).toHaveCount(50);
     await expect(page.getByText("Câu 1 / 50", { exact: true })).toBeVisible();
   }
   await select.selectOption("0");
+  await page.getByRole("button", { name: /Bỏ qua lý thuyết/ }).click();
   const firstQuestion = page.getByTestId("grammar-question-item").nth(0);
   const firstQuestionData = tenses[0].questions[0];
   const wrongAnswer = firstQuestionData.options.find((option) => option !== firstQuestionData.answer)!;
@@ -46,20 +48,19 @@ test("Ngữ pháp: xây câu và học đủ 50 bài cho sáu thì, năm chủ �
     .fill(`  ${fillQuestion.answer.toUpperCase()} `);
   await page.getByRole("button", { name: "Kiểm tra 50 câu" }).click();
   await expect(page.getByText(/Đúng 2\/50 · Sai 1 · Chưa làm 47/).first()).toBeVisible();
-  await expect(firstQuestion.locator(".grammar-result")).toContainText("Chưa đúng");
+  await expect(firstQuestion.locator(".grammar-explanation")).toContainText("Đáp án đúng");
   await expect(firstQuestion.getByText(completedSentence(firstQuestionData.frame, firstQuestionData.answer), { exact: true })).toBeVisible();
-  await expect(secondQuestion.locator(".grammar-result")).toContainText("Đúng");
-  await expect(page.getByTestId("grammar-question-item").nth(fillIndex).locator(".grammar-result")).toContainText("Đúng");
+  await expect(secondQuestion.locator(".grammar-explanation")).toContainText("Đúng");
+  await expect(page.getByTestId("grammar-question-item").nth(fillIndex).locator(".grammar-explanation")).toContainText("Đúng");
 
   await page.getByRole("button", { name: "Ngữ pháp B2", exact: true }).click();
-  await expect(select.locator("option")).toHaveCount(5);
+  await expect(select.locator("option")).toHaveCount(6);
   for (const [i, lesson] of b2Grammar.entries()) {
     await select.selectOption(String(i));
     await expect(page.getByText(lesson.uses[0].example, { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Bỏ qua lý thuyết/ }).click();
     await expect(page.getByTestId("grammar-question-item")).toHaveCount(50);
   }
-  await page.getByText("Giải thích kỹ và lỗi thường gặp", { exact: true }).click();
-  await expect(page.getByText(b2Grammar[4].explanations[0], { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Bật mic" })).toHaveCount(0);
   expect(ai).toEqual([]);
 });
@@ -69,6 +70,7 @@ test("Grammar fill-in answers are checked with the full set", async ({ page }) =
   await page.getByRole("button", { name: "6 thì để nói" }).click();
   const select = page.getByRole("combobox", { name: "Chọn bài ngữ pháp" });
   await select.selectOption("0");
+  await page.getByRole("button", { name: /Bỏ qua lý thuyết/ }).click();
 
   const fillIndex = tenses[0].questions.findIndex(({ mode }) => mode === "fill");
   const question = tenses[0].questions[fillIndex];
@@ -76,8 +78,9 @@ test("Grammar fill-in answers are checked with the full set", async ({ page }) =
   await expect(input).toBeVisible();
   await input.fill(`  ${question.answer.toUpperCase()} `);
   await page.getByRole("button", { name: "Kiểm tra 50 câu" }).click();
-  await expect(page.getByTestId("grammar-question-item").nth(fillIndex).locator(".grammar-result")).toContainText("Đúng");
-  await expect(page.getByText(completedSentence(question.frame, question.answer), { exact: true })).toBeVisible();
+  const result = page.getByTestId("grammar-question-item").nth(fillIndex).locator(".grammar-explanation");
+  await expect(result).toContainText("Đúng");
+  await expect(result).toContainText(completedSentence(question.frame, question.answer));
 });
 
 for (const [size, viewport] of Object.entries({ desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } })) {

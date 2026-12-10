@@ -12,6 +12,7 @@ import { getReviewProgress } from "@/lib/reviews";
 import { getActiveProfileId } from "@/lib/profile";
 import { appendEvent } from "@/lib/db";
 import { PracticeLayout } from "@/components/layout/practice-layout";
+import { GrammarReview } from "@/components/grammar-review";
 
 type Section = "build" | "tenses" | "b2";
 const sections = [
@@ -370,9 +371,10 @@ export default function SpokenGrammarPage() {
         <section className="sentence-card speaking-form">
           <label>Chọn bài ngữ pháp <select aria-label="Chọn bài ngữ pháp" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
             {choices.map(({ title }, i) => <option key={title} value={i}>{section === "build" ? `${i + 1}. ` : ""}{title}</option>)}
+            <option value={choices.length}>Bài tập tổng hợp · 100 câu</option>
           </select></label>
         </section>
-        {section === "build" ? <BuildSentence key={index} layerIndex={index} /> :
+        {index === choices.length ? <GrammarReview key={section} section={section} /> : section === "build" ? <BuildSentence key={index} layerIndex={index} /> :
           <Lesson key={`${section}:${index}`} lesson={(section === "tenses" ? tenses : b2Grammar)[index]} />}
       </>
     } right={null} />

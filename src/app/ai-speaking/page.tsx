@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { cloudChanged, saveAccountPreference, saveNotebookItems } from "@/lib/account-data";
 import { Volume2 } from "lucide-react";
 import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recorder";
-import { connectionLost } from "@/components/connection-gate";
 import { askAi } from "@/lib/ai-client";
 import { appendEvent, getLocalDb, type NotebookItem } from "@/lib/db";
 import { downloadSpeechModel, localModelEnabled, transcribeTurn, type SpeechEngine } from "@/lib/speech-engines";
@@ -152,12 +151,6 @@ export default function SpeakingPage() {
       setNote(value?.note ?? "");
     }).catch(() => {});
   }, [profileId, topic.id, level, questionIndex, noteDirty]);
-
-  useEffect(() => {
-    const fallback = () => setMode("normal");
-    window.addEventListener(connectionLost, fallback);
-    return () => window.removeEventListener(connectionLost, fallback);
-  }, []);
 
   useEffect(() => {
     const keydown = (event: KeyboardEvent) => {
@@ -822,7 +815,7 @@ export default function SpeakingPage() {
               }}
             />
             <p className="speaking-mic-state">{recordingStatus === "recording" ? "Đang ghi âm" : recordingStatus === "processing" ? "Đang xử lý" : recordingStatus === "recorded" ? "Đã ghi âm" : "Sẵn sàng"}</p>
-            <p className="speaking-mic-tip">Bấm mic hoặc nhấn <kbd>Space</kbd></p>
+            <p className="speaking-mic-tip">Bấm mic<span className="speaking-keyboard-tip"> hoặc nhấn <kbd>Space</kbd></span></p>
             {!modelReady && (
               <Button variant="outline" disabled={download !== undefined || recordingStatus === "recording"} onClick={() => void downloadModel()}>
                 Tải mô hình giọng nói (một lần)

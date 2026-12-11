@@ -6,7 +6,6 @@ import { PracticeRecorder, type CapturedTurn } from "@/components/practice-recor
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { askAi, transcribeWithAi } from "@/lib/ai-client";
-import { connectionLost } from "@/components/connection-gate";
 import type { ConversationMode } from "@/lib/ai-router";
 import { appendEvent } from "@/lib/db";
 import { InteractionEvidence } from "@/components/b2-evidence";
@@ -45,17 +44,7 @@ export default function ConversationPage() {
   const active = useRef<AbortController | null>(null);
   const enabledRef = useRef(false);
   const context = useRef<Message[]>([]);
-  useEffect(() => {
-    const pause = () => {
-      if (!enabledRef.current) return;
-      active.current?.abort();
-      enabledRef.current = false;
-      setEnabled(false);
-      setNotice("Bạn có thể tiếp tục với Luyện thường.");
-    };
-    window.addEventListener(connectionLost, pause);
-    return () => { window.removeEventListener(connectionLost, pause); active.current?.abort(); };
-  }, []);
+  useEffect(() => () => active.current?.abort(), []);
 
   function toggle(value: boolean) {
     enabledRef.current = value;

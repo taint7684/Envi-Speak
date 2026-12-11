@@ -8,7 +8,6 @@ import { getYouTubeId, getYouTubeStartSeconds, stripYouTubeParams } from "@/lib/
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { saveClip, type YouTubeClip } from "@/lib/db";
-import { connectionLost } from "@/components/connection-gate";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
@@ -40,12 +39,6 @@ export default function ShadowingPage() {
   const [video, setVideo] = useState<YouTubePlayback | null>(null);
   const lesson = lessons[index];
   const loopTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    const pause = () => video?.pauseVideo();
-    window.addEventListener(connectionLost, pause);
-    return () => window.removeEventListener(connectionLost, pause);
-  }, [video]);
 
   const clearLoop = useCallback(() => {
     if (loopTimer.current !== null) { window.clearInterval(loopTimer.current); loopTimer.current = null; }

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "@playwright/test";
 
 for (const width of [1366, 1920]) {
   test(`AI Speaking fits the core practice in the first viewport at ${width}px`, async ({ page }, testInfo) => {
@@ -39,4 +39,32 @@ test("AI Speaking changes the complete sample with the selected level", async ({
     if ((await panel.getAttribute("open")) === null) await panel.locator("summary").click();
     await expect(panel.locator(".speaking-model-answer p")).toContainText(opening);
   }
+});
+
+test("Mobile routes stay within the viewport and the feature menu opens Notebook", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  for (const route of ["/", "/practice", "/ai-speaking", "/picture-talk", "/conversation", "/shadowing", "/pronunciation", "/flashcards", "/vocabulary", "/spoken-grammar", "/reading", "/progress", "/notebook", "/guide", "/settings", "/milestones", "/study-plan"]) {
+    await page.goto(route);
+    await expect(page.locator("main h1:visible").first(), route).toBeVisible({ timeout: 15_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(360);
+    if (["/ai-speaking", "/progress", "/notebook", "/guide"].includes(route)) {
+      await page.screenshot({ path: testInfo.outputPath(`mobile-${route.slice(1)}.png`) });
+    }
+  }
+  await page.getByRole("button", { name: "Thêm", exact: true }).click();
+  const menu = page.getByRole("dialog", { name: "Các chức năng" });
+  await expect(menu).toBeVisible();
+  await menu.getByRole("link", { name: "Sổ tay" }).click();
+  await expect(page).toHaveURL(/\/notebook$/);
+  await expect(menu).toBeHidden();
+});
+
+test("Mobile AI Speaking shows the prompt and mic, then accepts a transcript", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/ai-speaking");
+  await expect(page.locator(".ai-speaking-question h2")).toBeInViewport();
+  await expect(page.getByRole("button", { name: "Bật mic", exact: true })).toBeInViewport({ ratio: 1 });
+  await page.getByLabel("Bạn đã nói — có thể sửa trực tiếp").fill("I explain what I do and ask about their work.");
+  await page.getByRole("button", { name: "Tự đối chiếu", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Câu tiếp theo", exact: true })).toBeVisible();
 });

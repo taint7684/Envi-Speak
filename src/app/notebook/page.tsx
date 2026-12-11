@@ -81,11 +81,11 @@ export default function NotebookPage() {
   const labels = { new: "Mới", review: "Cần ôn", known: "Đã thuộc" } as const;
 
   return (
-    <PracticeLayout title="Sổ tay" left={
+    <PracticeLayout title="Sổ tay" subtitle="Xem lại cụm đã lưu và những điểm cần luyện thêm." className="personal-workspace notebook-workspace" left={
       <>
         <div className="deck-views" role="group" aria-label="Loại mục">
-          <Button variant={tab === "vocab" ? "default" : "outline"} aria-pressed={tab === "vocab"} onClick={() => setTab("vocab")}>Từ vựng mới</Button>
-          <Button variant={tab === "error" ? "default" : "outline"} aria-pressed={tab === "error"} onClick={() => setTab("error")}>Lỗi thường gặp</Button>
+          <Button variant={tab === "vocab" ? "default" : "outline"} aria-pressed={tab === "vocab"} onClick={() => setTab("vocab")}>Từ vựng ({items.filter((item) => item.kind === "vocab").length})</Button>
+          <Button variant={tab === "error" ? "default" : "outline"} aria-pressed={tab === "error"} onClick={() => setTab("error")}>Điểm cần luyện ({items.filter((item) => item.kind === "error").length})</Button>
         </div>
         {status && <p role="status">{status}</p>}
         {tab === "error" && top.length > 0 && <Card className="sentence-card">
@@ -95,13 +95,13 @@ export default function NotebookPage() {
         {visible.length === 0 && <Card className="sentence-card"><p>Chưa có mục nào trong mục này.</p></Card>}
         <div className="notebook-list">
           {visible.map((item) => <article className={`sentence-card notebook-item`} key={item.id}>
-            <Card className="notebook-item-card">
+            <div className="notebook-item-card">
               <h2 lang="en">{item.content}</h2>
               {item.meaning && <p>{item.meaning}</p>}
               {item.sourceSentence && <p lang="en">Ví dụ: {item.sourceSentence}</p>}
               <p className="notebook-source">{item.topic} · {item.sourceQuestion}</p>
               <p><strong>Trạng thái:</strong> {labels[item.status]}</p>
-            </Card>
+            </div>
             <div className="sentence-actions">
               <Button variant="outline" onClick={() => void updateStatus(item, "review")}>Cần ôn</Button>
               <Button variant="outline" onClick={() => void updateStatus(item, "known")}>Đã thuộc</Button>

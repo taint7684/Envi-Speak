@@ -3,6 +3,6 @@ import { PracticeLayout } from "@/components/layout/practice-layout";
 
 export default function ProgressPage() {
   return (
-    <PracticeLayout title="Tiến bộ" left={<ProgressDashboard />} right={null} />
+    <PracticeLayout title="Tiến bộ" subtitle="Theo dõi thời gian nói, lịch sử luyện và các mốc B2." className="personal-workspace" left={<ProgressDashboard />} right={null} />
   );
 }

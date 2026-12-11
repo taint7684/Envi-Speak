@@ -9,7 +9,7 @@ EnVi Speak là ứng dụng luyện nói tiếng Anh A2–B1–B2 trên web và 
 Các nguyên tắc bắt buộc:
 
 - Học được ở chế độ khách. Đăng nhập Google là tùy chọn để đồng bộ hồ sơ học giữa các thiết bị.
-- Chỉ học đầy đủ khi có mạng; mất mạng khóa giao diện và giữ lượt đang học.
+- Ưu tiên học qua mạng. Khi mạng yếu hoặc mất tạm thời, bài đã mở vẫn thao tác và ghi âm được trên máy. AI, video trực tuyến và đồng bộ cần mạng. Dữ liệu đã lưu cục bộ sẽ được đồng bộ khi kết nối trở lại.
 - AI là tùy chọn, mặc định tắt và không bắt buộc.
 - Không màu đỏ, không điểm số áp lực trong lúc nói.
 - Không dùng dịch vụ thu phí. AI dùng provider free-tier qua API server.

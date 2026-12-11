@@ -8,7 +8,6 @@ import type { Sentence } from "@/lib/content";
 import { getActiveProfileId } from "@/lib/profile";
 import { saveRecording } from "@/lib/recordings";
 import { syncSignedInAccount } from "@/lib/sync";
-import { connectionLost } from "@/components/connection-gate";
 
 const errorCopy = {
   permission:
@@ -30,12 +29,8 @@ export function SpeechSession({ sentence }: { sentence: Sentence }) {
   const savedBlobsRef = useRef(new WeakSet<Blob>());
 
   useEffect(() => {
-    const pause = () => audioRef.current?.pause();
-    window.addEventListener(connectionLost, pause);
-    return () => {
-      pause();
-      window.removeEventListener(connectionLost, pause);
-    };
+    const audio = audioRef.current;
+    return () => audio?.pause();
   }, []);
 
   useEffect(() => {

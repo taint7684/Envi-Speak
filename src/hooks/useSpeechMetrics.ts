@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RmsVoiceDetector } from "@/lib/speech-metrics";
-import { connectionLost } from "@/components/connection-gate";
 import { getLocalDb } from "@/lib/db";
 
 type AudioDraft = { blob: Blob; onset: number | null; duration: number; longest: number; pauses?: number; elapsed?: number };
@@ -54,7 +53,6 @@ export function useSpeechMetrics(draftKey?: string) {
   const lastLevelUpdateRef = useRef(0);
   const stoppingRef = useRef(false);
   const interruptedRef = useRef(false);
-  const connectionPausedRef = useRef(false);
   const startedRef = useRef(false);
   const onsetRef = useRef<number | null>(null);
 
@@ -122,7 +120,6 @@ export function useSpeechMetrics(draftKey?: string) {
 
       setStatus("requesting");
       startedRef.current = true;
-      connectionPausedRef.current = false;
       onsetRef.current = null;
       setError(null);
       setOnsetLatencyMs(null);
@@ -251,7 +248,7 @@ export function useSpeechMetrics(draftKey?: string) {
             type: recorder.mimeType || "audio/webm",
           });
           setRecordingBlob(blob);
-          if (draftKey && connectionPausedRef.current && blob.size && speakingDetectedRef.current) {
+          if (draftKey && !navigator.onLine && blob.size && speakingDetectedRef.current) {
             void getLocalDb().preferences.put({
               profileId: "device", key: `audio-draft:${draftKey}`,
               value: { blob, onset: onsetRef.current, duration: voicedMs / 1000, longest: longestVoicedMs / 1000, pauses, elapsed },
@@ -405,21 +402,9 @@ export function useSpeechMetrics(draftKey?: string) {
         stop();
       }
     };
-    const pauseForConnection = () => {
-      if (recorderRef.current?.state === "recording") {
-        connectionPausedRef.current = true;
-        stop();
-      }
-      else if (contextRef.current && !recorderRef.current) {
-        releaseMedia();
-        setStatus("idle");
-      }
-    };
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener(connectionLost, pauseForConnection);
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener(connectionLost, pauseForConnection);
       window.speechSynthesis?.cancel();
       if (recordingUrl) URL.revokeObjectURL(recordingUrl);
       releaseMedia();

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { ServiceWorkerRegistration } from "@/components/sw-register";
 import { SyncRuntime, useSyncAccount } from "@/components/sync-runtime";
 import { ConnectionGate } from "@/components/connection-gate";
@@ -106,6 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function AppShellContent({ children }: { children: ReactNode }) {
   const { ready, user } = useSyncAccount();
+  const moreMenu = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const pathname = usePathname();
   const isPractice = false as boolean; void PRACTICE_ROUTES;
@@ -232,42 +233,22 @@ function AppShellContent({ children }: { children: ReactNode }) {
                   <span>{label}</span>
                 </Link>
               ))}
-              <button type="button" className="mobile-nav-link mobile-nav-more" aria-label="Thêm" onClick={() => { document.getElementById("mobile-more-sheet")?.classList.remove("hidden"); }}>
+              <button type="button" className="mobile-nav-link mobile-nav-more" aria-label="Thêm" aria-haspopup="dialog" onClick={() => moreMenu.current?.showModal()}>
                 <Layers size={20} strokeWidth={1.9} aria-hidden="true" />
                 <span>Thêm</span>
               </button>
-              <SheetMobile id="mobile-more-sheet" links={mobileMoreLinks} isActive={isActive} />
+              <dialog ref={moreMenu} className="mobile-menu" aria-labelledby="mobile-menu-title">
+                <header><h2 id="mobile-menu-title">Các chức năng</h2><button type="button" className="icon-button" aria-label="Đóng" onClick={() => moreMenu.current?.close()}><X size={20} aria-hidden="true" /></button></header>
+                <div className="mobile-menu-links">
+                  {mobileMoreLinks.map(({ href, label, icon: Icon }) => <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} onClick={() => moreMenu.current?.close()}>
+                    <Icon size={19} aria-hidden="true" />{label}
+                  </Link>)}
+                </div>
+              </dialog>
             </nav>
           </div>
         </>
       )}
-    </div>
-  );
-}
-
-function SheetMobile({ id, links, isActive }: { id: string; links: typeof mobileMoreLinks; isActive: (href: string) => boolean }) {
-  return (
-    <div id={id} className="mobile-more-panel fixed inset-0 z-50 hidden flex-col bg-surface">
-      <div className="absolute right-4 top-4">
-        <button type="button" className="icon-button" onClick={() => { document.getElementById(id)?.classList.add("hidden"); }} aria-label="Đóng">
-          <X size={18} aria-hidden="true" />
-        </button>
-      </div>
-      <nav className="flex-1 flex flex-col p-6 space-y-4 border-b border-line pb-6">
-        <h3 className="text-sm font-semibold text-ink-soft uppercase tracking-wider">Thêm</h3>
-        {links.map(({ href, label, icon: Icon }) => (
-          <Link
-            className={`flex items-center gap-10 px-3 py-2.5 rounded-xl text-ink hover:bg-surface-soft hover:text-teal-600 dark:hover:text-teal-400 transition-colors ${isActive(href) ? "bg-teal-light text-teal-dark font-semibold" : ""}`}
-            href={href}
-            key={href}
-            aria-current={isActive(href) ? "page" : undefined}
-            onClick={() => document.getElementById(id)?.classList.add("hidden")}
-          >
-            <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
-            <span>{label}</span>
-          </Link>
-        ))}
-      </nav>
     </div>
   );
 }

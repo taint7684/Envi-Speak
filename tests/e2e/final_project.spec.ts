@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "@playwright/test";
 
 async function openDetails(page: import("@playwright/test").Page, selector: string) {
   const details = page.locator(selector);
@@ -43,7 +43,7 @@ test("AI Speaking có 30 chủ đề, 3 tầng, 5 câu mỗi tầng và lưu ghi
   expect(aiRequests).toEqual([]);
 });
 
-test("ConnectionGate khóa khi endpoint mất kết nối và mở lại đúng câu", async ({ page, context }) => {
+test("Mất mạng và endpoint chậm vẫn giữ bài cùng bản nháp", async ({ page, context }) => {
   await page.goto("/ai-speaking");
   const topic = page.getByLabel("Chủ đề", { exact: true });
   await openDetails(page, ".speaking-task-settings:has(.speaking-picker)");
@@ -51,15 +51,17 @@ test("ConnectionGate khóa khi endpoint mất kết nối và mở lại đúng 
   await openDetails(page, ".ai-speaking-transcript > details");
   await page.getByLabel("Ghi chú hoặc cụm để ôn").fill("I need to keep this draft.");
   await context.setOffline(true);
-  await expect(page.getByRole("heading", { name: "Đang chờ kết nối mạng" })).toBeVisible();
-  await expect(topic).toBeHidden();
+  await expect(page.locator(".connection-notice")).toBeVisible();
+  await expect(topic).toBeVisible();
+  await page.getByLabel("Ghi chú hoặc cụm để ôn").fill("I can keep writing offline.");
   await context.setOffline(false);
   await expect(topic).toHaveValue("8");
   await openDetails(page, ".ai-speaking-transcript > details");
-  await expect(page.getByLabel("Ghi chú hoặc cụm để ôn")).toHaveValue("I need to keep this draft.");
+  await expect(page.getByLabel("Ghi chú hoặc cụm để ôn")).toHaveValue("I can keep writing offline.");
   await page.route("**/api/connection", (route) => route.fulfill({ status: 503, body: "unavailable" }));
-  await expect(page.getByRole("heading", { name: "Đang chờ kết nối mạng" })).toBeVisible({ timeout: 12_000 });
+  await expect(page.locator(".connection-notice")).toBeVisible({ timeout: 12_000 });
   await page.unroute("**/api/connection");
+  await expect(page.locator(".connection-notice")).toBeHidden({ timeout: 12_000 });
   await expect(topic).toBeVisible({ timeout: 12_000 });
   await expect(topic).toHaveValue("8");
 });
@@ -223,7 +225,7 @@ test("Luyện thường đủ 5 câu, copy, lưu Sổ tay chống trùng và tó
   await expect(page.getByRole("heading", { name: "Buổi AI Speaking gần đây" })).toBeVisible();
   await page.goto("/notebook");
   await expect(page.getByRole("heading", { name: "Sổ tay" })).toBeVisible();
-  await page.getByRole("button", { name: "Từ vựng mới" }).click();
+  await page.getByRole("button", { name: /^Từ vựng \(/ }).click();
   await expect(page.getByText("introduce yourself to someone new", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Luyện lại nhanh" }).first()).toBeEnabled();
 });
@@ -395,7 +397,7 @@ for (const layout of [{ width: 1280, height: 800 }, { width: 1440, height: 900 }
   }
 }
 
-test("Mất mạng giữa lượt dừng mic và giữ bản ghi nháp trong Dexie", async ({ page, context }) => {
+test("Mất mạng giữa lượt vẫn ghi âm và giữ bản ghi nháp trong Dexie", async ({ page, context }) => {
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = async () => {
       const context = new AudioContext();
@@ -414,9 +416,11 @@ test("Mất mạng giữa lượt dừng mic và giữ bản ghi nháp trong Dex
   await expect(page.getByRole("button", { name: "Dừng ghi" })).toBeVisible();
   await page.waitForTimeout(700);
   await context.setOffline(true);
-  await expect(page.getByRole("heading", { name: "Đang chờ kết nối mạng" })).toBeVisible();
-  await context.setOffline(false);
+  await expect(page.locator(".connection-notice")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Dừng ghi" })).toBeVisible();
+  await page.getByRole("button", { name: "Dừng ghi" }).click();
   await expect(page.getByRole("button", { name: "Lưu lượt nói" })).toBeVisible();
+  await context.setOffline(false);
   await page.reload();
   await expect(page.getByRole("button", { name: "Lưu lượt nói" })).toBeVisible();
   await page.getByRole("button", { name: "Lưu lượt nói" }).click();

@@ -27,3 +27,16 @@ test("Reading renders one passage with intact word spacing at 768px", async ({ p
   await expect(page.getByText("I wanted to leave home on time.", { exact: true })).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
 });
+
+test("AI Speaking changes the complete sample with the selected level", async ({ page }) => {
+  await page.goto("/ai-speaking");
+  for (const [index, opening] of ["I smile and say", "Last month", "People often focus"].entries()) {
+    const settings = page.locator(".speaking-task-settings:has(.speaking-picker)");
+    if ((await settings.getAttribute("open")) === null) await settings.locator("summary").click();
+    await page.getByLabel("Trình độ", { exact: true }).selectOption(String(index));
+    await settings.locator("summary").click();
+    const panel = page.locator(".speaking-model-panel");
+    if ((await panel.getAttribute("open")) === null) await panel.locator("summary").click();
+    await expect(panel.locator(".speaking-model-answer p")).toContainText(opening);
+  }
+});

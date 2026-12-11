@@ -4388,7 +4388,30 @@ p {
 .ai-speaking-workspace .ai-speaking-transcript textarea { min-height: 88px; }
 .ai-speaking-workspace .ai-speaking-transcript { margin-block-start: 12px; }
 .ai-speaking-workspace .practice-layout-right { top: 72px; }
+.speaking-header-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.speaking-header-controls .speaking-task-settings { position: relative; margin: 0; }
+.speaking-header-controls summary { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.speaking-header-controls details[open] { z-index: 3; }
+.speaking-header-controls details[open] > :not(summary) { padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.speaking-segmented-progress { display: flex; gap: 6px; align-items: center; margin: 0 0 16px; }
+.speaking-segmented-progress strong { margin-inline-end: 8px; }
+.speaking-segmented-progress span { flex: 1; height: 6px; border-radius: 5px; background: var(--line); }
+.speaking-segmented-progress span[data-active="true"] { background: var(--teal); }
+.ai-speaking-workspace .ai-speaking-recording { text-align: center; }
+.ai-speaking-workspace .ai-speaking-recording .large-mic {
+  margin-inline: auto;
+  box-shadow: 0 0 0 6px var(--surface-soft);
+}
+.speaking-mic-state { margin: 6px 0 0; font-weight: 650; }
+.speaking-mic-tip { margin: 4px 0 10px; color: var(--ink-soft); }
+.speaking-model-panel { margin-top: 16px; }
+.speaking-question-label { font-size: 13px; font-weight: 650; color: var(--ink-soft); }
+.speaking-model-answer { margin-block: 12px; }
+.speaking-chunk, .speaking-feedback-placeholder { background: var(--surface-soft); padding: 8px 12px; border-radius: 8px; }
+.speaking-chunk { display: inline-block; }
+.speaking-feedback-placeholder { margin: 0; color: var(--ink-soft); }
 @media (min-width: 1024px) {
+  .speaking-header-controls details[open] > :not(summary) { position: absolute; inset-inline-end: 0; top: 100%; width: min(380px, 38vw); }
   .ai-speaking-workspace .practice-layout-body[data-columns="two"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 

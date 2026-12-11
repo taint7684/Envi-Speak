@@ -38,6 +38,8 @@ test("Cụm từ phản xạ hợp nhất 1.000 câu và chuyển hướng Refle
   await expect(learningNav.getByRole("link", { name: "Cụm từ phản xạ" })).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Kiểm tra mốc" })).toBeVisible();
   expect(fetchedBatches.size).toBe(10);
+  await page.getByRole("button", { name: "Học từ câu đầu PDF" }).click();
+  await expect(page.getByText("Lái xe cẩn thận.", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "Danh sách", exact: true }).click();
   const cards = page.locator(".deck-list li");

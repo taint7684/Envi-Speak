@@ -395,7 +395,8 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
         .filter(({ latestRating }) => latestRating < 3)
         .map(({ sentenceId }) => sentenceId));
       const hasUnknown = all.some(({ id }) => unknownIds.has(id));
-      const initialFilter: Filter = hasUnknown ? "unknown" : "today";
+      const resumeUnknown = mode !== "conversation" && hasUnknown;
+      const initialFilter: Filter = resumeUnknown ? "unknown" : "today";
       const milestoneResults = localEvents
         .map(parsePhraseMilestoneResult)
         .filter((result): result is PhraseMilestoneResult => result !== null)
@@ -407,9 +408,9 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
         milestoneResults,
         flip: typeof preference?.value === "string" ? preference.value : undefined,
       });
-      setView(hasUnknown ? "list" : "cards");
+      setView(resumeUnknown ? "list" : "cards");
       setFilter(initialFilter);
-      setListFilter(hasUnknown ? "unknown" : "all");
+      setListFilter(resumeUnknown ? "unknown" : "all");
       setQueue(makeQueue(all, progress, initialFilter, DEFAULT_DAILY_NEW_PHRASES, mode === "conversation"));
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
@@ -509,6 +510,11 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
       )}
       {view !== "milestone" && (
         <div className="sentence-actions" role="group" aria-label="Chọn thẻ">
+          {mode === "conversation" && data.all.some(isSourceSentence) && (
+            <button type="button" className="button button-outline" onClick={() => select("cards", "all")}>
+              Học từ câu đầu PDF
+            </button>
+          )}
           {([
             ["today", mode === "conversation" ? `Đến hạn + ${newPhrasesRemaining} câu mới` : "Đến hạn + 10 thẻ mới"],
             ["unknown", "Ôn thẻ chưa biết"],

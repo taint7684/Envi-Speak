@@ -20,7 +20,7 @@ import { createUuid } from "@/lib/db";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
-import { Progress } from "@/components/ui/progress";
+import { speakingModelAnswer } from "@/lib/speaking-model-answers";
 import { Badge } from "@/components/ui/badge";
 import { PracticeLayout } from "@/components/layout/practice-layout";
 
@@ -642,10 +642,15 @@ export default function SpeakingPage() {
     );
   }
 
+  const standardQuestion = task === "daily" && item.question === topic.levels[level][questionIndex]?.question;
+  const fullSample = task !== "daily" ? null : standardQuestion
+    ? speakingModelAnswer(topicIndex, level, questionIndex, item.chunk)
+    : item.model.trim().split(/\s+/).length >= 15 && !/…|\.\.\.|___/.test(item.model) ? item.model : null;
+  const displayedQuestion = item.question.replace("people often miss when they try to introduce yourself", "people often miss when they try to introduce themselves");
   const dailyProgress = task === "daily" ? (
-    <div>
-      <Progress value={questionIndex + 1} max={5} aria-label="Tiến độ 5 câu" />
-      <p className="ai-speaking-count">Câu {questionIndex + 1}/5</p>
+    <div className="speaking-segmented-progress" role="progressbar" aria-label="Tiến độ 5 câu" aria-valuemin={0} aria-valuemax={5} aria-valuenow={questionIndex + 1}>
+      <strong>Câu {questionIndex + 1}/5</strong>
+      {Array.from({ length: 5 }, (_, index) => <span key={index} data-active={index <= questionIndex} />)}
     </div>
   ) : null;
 
@@ -653,9 +658,10 @@ export default function SpeakingPage() {
     <PracticeLayout
       title="AI Speaking"
       className="ai-speaking-workspace"
-      showBack={false}
-      left={
-        <div>
+      subtitle="Luyện trả lời theo chủ đề và trình độ của bạn."
+      progress={dailyProgress}
+      headerExtra={
+        <div className="speaking-header-controls">
           <details className="speaking-task-settings" open={task === "fluency" || undefined}>
             <summary>Đổi nhiệm vụ</summary>
           <Select
@@ -669,30 +675,9 @@ export default function SpeakingPage() {
             <option value="fluency">Fluency 10 phút</option>
           </Select>
           </details>
-          {task === "fluency" ? <FluencyPractice prompts={fluentPrompts} /> : (
-            <div>
-              {task === "monologue" && (
-                <Select label="Chọn đề" value={taskIndex} onChange={(event) => changeTask(task, Number(event.target.value))}>
-                  {monologueTopics.map((title, index) => <option key={title} value={index}>{title}</option>)}
-                </Select>
-              )}
-              {task === "workplace" && (
-                <Card className="ai-speaking-task-card">
-                  <CardHeader>
-                    <CardTitle>Tác vụ</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <Select aria-label="Tác vụ" value={taskIndex} onChange={(event) => changeTask(task, Number(event.target.value))}>
-                      {workplaceTasks.map(({ label: lbl }, i) => <option key={lbl} value={i}>{lbl}</option>)}
-                    </Select>
-                    <Select label="Tình huống" value={sceneIndex} onChange={(event) => changeTask(task, taskIndex, Number(event.target.value))}>
-                      {workplace.scenes.map((scene, i) => <option key={scene} value={i}>{scene}</option>)}
-                    </Select>
-                  </CardContent>
-                </Card>
-              )}
-              <details className="speaking-task-settings">
-                <summary>{task === "daily" ? topic.title : "Cấu hình bài nói"} · {speakingLevels[level].label}</summary>
+          {task !== "fluency" && (
+            <details className="speaking-task-settings">
+                <summary>{task === "daily" ? topic.title : "Cấu hình bài nói"} · {speakingLevels[level].label} <strong>Đổi bài</strong></summary>
               <section className="speaking-picker" aria-label="Chọn bài nói">
                 {task === "daily" && (
                   <Select aria-label="Chủ đề" value={topicIndex} onChange={(event) => {
@@ -752,16 +737,55 @@ export default function SpeakingPage() {
                   </Button>
                 )}
               </section>
-              </details>
-              {task === "daily" && dailyProgress}
+            </details>
+          )}
+        </div>
+      }
+      showBack={false}
+      left={
+        <div>
+          {task === "fluency" ? <FluencyPractice prompts={fluentPrompts} /> : (
+            <div>
+              {task === "monologue" && (
+                <Select label="Chọn đề" value={taskIndex} onChange={(event) => changeTask(task, Number(event.target.value))}>
+                  {monologueTopics.map((title, index) => <option key={title} value={index}>{title}</option>)}
+                </Select>
+              )}
+              {task === "workplace" && (
+                <Card className="ai-speaking-task-card">
+                  <CardHeader>
+                    <CardTitle>Tác vụ</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Select aria-label="Tác vụ" value={taskIndex} onChange={(event) => changeTask(task, Number(event.target.value))}>
+                      {workplaceTasks.map(({ label: lbl }, i) => <option key={lbl} value={i}>{lbl}</option>)}
+                    </Select>
+                    <Select label="Tình huống" value={sceneIndex} onChange={(event) => changeTask(task, taskIndex, Number(event.target.value))}>
+                      {workplace.scenes.map((scene, i) => <option key={scene} value={i}>{scene}</option>)}
+                    </Select>
+                  </CardContent>
+                </Card>
+              )}
               <section className="sentence-card ai-speaking-question">
-                <h2 lang="en">{item.question}</h2>
-                <Button variant="outline" type="button" disabled={recordingStatus === "recording"} onClick={() => listenText(item.question)}>Nghe câu hỏi</Button>
+                {task === "daily" && <p className="speaking-question-label">Câu hỏi {questionIndex + 1}</p>}
+                <h2 lang="en">{displayedQuestion}</h2>
+                <div className="sentence-actions">
+                <Button variant="outline" type="button" disabled={recordingStatus === "recording"} onClick={() => listenText(displayedQuestion)}>Nghe câu hỏi</Button>
+                <details><summary>Xem nghĩa tiếng Việt</summary><p lang="vi">{item.vi}</p></details>
+                </div>
                 {framework.length > 0 && (
                   <ul className="sentence-actions" lang="en">{framework.map((part) => <li key={part}>{part}</li>)}</ul>
                 )}
-                <p lang="en">{item.chunk}</p>
-                <details ref={sample}><summary>Gợi ý & câu mẫu</summary><p lang="en">{item.model} · {item.chunk}</p><p lang="vi">{item.vi}</p></details>
+                <details className="speaking-model-panel" ref={sample}><summary>Gợi ý & câu mẫu</summary>
+                  {fullSample !== item.model && <p lang="en">{item.model}</p>}
+                  {fullSample && <div className="speaking-model-answer">
+                    <h3>Câu trả lời mẫu · {speakingLevels[level].label}</h3>
+                    <p lang="en">{fullSample}</p>
+                    <Button variant="outline" type="button" disabled={recordingStatus === "recording"}
+                      onClick={() => listenText(fullSample)}>Nghe câu trả lời mẫu</Button>
+                  </div>}
+                  <span className="speaking-chunk" lang="en">{item.chunk}</span>
+                </details>
               </section>
             </div>
           )}
@@ -772,7 +796,7 @@ export default function SpeakingPage() {
           <section className="sentence-card ai-speaking-recording">
             <PracticeRecorder
               key={item.question}
-              cue={item.question}
+              cue={displayedQuestion}
               onSave={saveTurn}
               pauseHints
               autoSave
@@ -797,6 +821,8 @@ export default function SpeakingPage() {
                 setSttFallback("Ghi âm dưới 1 giây hoặc không phát hiện giọng. Nói lại hoặc gõ bản chép thủ công.");
               }}
             />
+            <p className="speaking-mic-state">{recordingStatus === "recording" ? "Đang ghi âm" : recordingStatus === "processing" ? "Đang xử lý" : recordingStatus === "recorded" ? "Đã ghi âm" : "Sẵn sàng"}</p>
+            <p className="speaking-mic-tip">Bấm mic hoặc nhấn <kbd>Space</kbd></p>
             {!modelReady && (
               <Button variant="outline" disabled={download !== undefined || recordingStatus === "recording"} onClick={() => void downloadModel()}>
                 Tải mô hình giọng nói (một lần)
@@ -808,6 +834,7 @@ export default function SpeakingPage() {
             <label className="transcript-label" htmlFor="speaking-transcript">Bạn đã nói — có thể sửa trực tiếp</label>
             <textarea id="speaking-transcript" data-clarity-mask="true" value={transcript} maxLength={8000} onChange={(event) => { edited.current = true; setReviewed(false); setTranscript(event.target.value); }}
               placeholder="Bản chép lời sẽ tự hiện ở đây…" />
+            {!feedbackOpen && <p className="speaking-feedback-placeholder">Sau khi kiểm tra bản chép, chọn {mode === "ai" ? "Nhận góp ý" : "Tự đối chiếu"} để xem phần phản hồi.</p>}
             {mode === "ai" && <label className="transcript-reviewed"><input type="checkbox" checked={reviewed} onChange={(event) => setReviewed(event.target.checked)} /> Tôi đã soát bản chép</label>}
             {(status || sttFallback || engine !== "Nhập tay") && <p role="status" className="stt-note">{status || sttFallback || `Đã chép lời bằng ${engine}.`}</p>}
             <div className="sentence-actions" aria-label="Hành động chính">

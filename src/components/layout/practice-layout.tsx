@@ -15,9 +15,11 @@ interface PracticeLayoutProps {
   secondaryActions?: ReactNode;
   showBack?: boolean;
   className?: string;
+  headerExtra?: ReactNode;
+  progress?: ReactNode;
 }
 
-export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left, right, primaryAction, secondaryActions, showBack = true, className }: PracticeLayoutProps) {
+export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left, right, primaryAction, secondaryActions, showBack = true, className, headerExtra, progress }: PracticeLayoutProps) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -38,12 +40,13 @@ export function PracticeLayout({ title, subtitle, currentStep, totalSteps, left,
           <h1 className="practice-layout-title">{title}</h1>
           {subtitle && <p className="practice-layout-subtitle">{subtitle}</p>}
         </div>
-        <div className="practice-layout-header-actions">
+        {headerExtra ?? <div className="practice-layout-header-actions">
           <Button variant="ghost" size="icon" aria-label="Cài đặt">
             <Volume2 size={18} aria-hidden="true" />
           </Button>
-        </div>
+        </div>}
       </header>
+      {progress}
 
       {currentStep !== undefined && totalSteps !== undefined && (
         <div className="practice-layout-stepper">

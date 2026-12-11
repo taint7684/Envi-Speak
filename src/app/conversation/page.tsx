@@ -37,6 +37,7 @@ export default function ConversationPage() {
   const [prompt, setPrompt] = useState(scenarios.free.opening);
   const [notice, setNotice] = useState("");
   const [reply, setReply] = useState("");
+  const [visibleTurns, setVisibleTurns] = useState<Message[]>([]);
   const [turn, setTurn] = useState(0);
   const [learnerSeconds, setLearnerSeconds] = useState(0);
   const [partnerSeconds, setPartnerSeconds] = useState(0);
@@ -68,6 +69,7 @@ export default function ConversationPage() {
     setMode(value);
     setPrompt(value === "mission" ? missions[index].opening : scenarios[value].opening);
     setReply("");
+    setVisibleTurns([]);
     setNotice("");
     setTurn(0);
     setLearnerSeconds(0);
@@ -134,6 +136,7 @@ export default function ConversationPage() {
       const text = await askAi({ enabled: true, mode, missionId, messages, level: replyLevel }, controller.signal);
       if (!enabledRef.current || controller.signal.aborted) return;
       context.current = [...messages, { role: "assistant", content: text }];
+      setVisibleTurns(messages);
       setReply(text);
       setNotice("");
       if (mode !== "coach") {
@@ -152,9 +155,9 @@ export default function ConversationPage() {
 
   const total = learnerSeconds + partnerSeconds;
   return (
-    <PracticeLayout title="Free Talk AI" left={
-      <>
-        {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
+    <PracticeLayout title="Free Talk AI" subtitle="Luyện phản hồi tự nhiên qua từng lượt nói." className="conversation-workspace lesson-workspace" left={
+      <section className="sentence-card conversation-panel">
+        <div className="conversation-toolbar">
         <label><input type="checkbox" checked={enabled} onChange={(event) => toggle(event.target.checked)} /> Luyện với AI</label>
         <div className="sentence-actions">
           {(["free", "coach", "mission"] as const).map((value, index) =>
@@ -176,35 +179,43 @@ export default function ConversationPage() {
           <option value="intermediate">B1</option>
           <option value="advanced">B2</option>
         </select></label>}
-        {mode === "free" && <details className="speaking-hints"><summary>Cụm từ giữ nhịp hội thoại</summary>
-          <ul lang="en">
-            <li>Could you say that again?</li>
-            <li>Do you mean that …?</li>
-            <li>What does that word mean?</li>
-            <li>It’s the thing you use to …</li>
-          </ul>
-        </details>}
+        </div>
         {notice && <p role="status">{notice}</p>}
         {!ended && <>
-          <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} />
-          <Button variant="outline" onClick={() => speak(prompt)}>Nghe lượt này</Button>
+          <div className="conversation-thread">
+            {visibleTurns.map(({ role, content }, i) => <p key={i}
+              className={`conversation-bubble${role === "user" ? " conversation-bubble-user" : ""}`}
+              lang="en" data-clarity-mask="true">{content}</p>)}
+            <div className="conversation-bubble"><p lang="en">{prompt}</p><Button variant="outline" onClick={() => speak(prompt)}>Nghe lượt này</Button></div>
+            {reply && mode === "coach" && <p className="conversation-bubble" data-clarity-mask="true" lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
+          </div>
+          <div className="conversation-composer">
           {!enabled && <div className="sentence-actions">
             <Button variant="outline" onClick={() => localBranch(0)}>Nói thêm chi tiết</Button>
             <Button variant="outline" onClick={() => localBranch(1)}>Nêu phương án khác</Button>
           </div>}
-          {reply && mode === "coach" && <p data-clarity-mask="true" lang="en" style={{ whiteSpace: "pre-line" }}>{reply}</p>}
+          <PracticeRecorder key={`${mode}:${missionIndex}:${turn}`} cue={prompt} onSave={save} hideCue />
           <Button variant="outline" onClick={() => {
             active.current?.abort();
             setEnded(true);
           }}>Kết thúc hội thoại</Button>
+          </div>
         </>}
-        <p>Tỷ lệ thời gian nói ước tính: {total ? `${Math.round(100 * learnerSeconds / total)}%` : "—"}</p>
         {ended && <ol lang="en">
           <li>Recall one idea you expressed clearly.</li>
           <li>Choose one answer to make more specific.</li>
           <li>Reuse this phrase: Let me give you an example.</li>
         </ol>}
-      </>
-    } right={null} />
+      </section>
+    } right={<aside className="lesson-panel">
+      {mode === "free" && <section className="sentence-card"><h2>Cụm từ giữ nhịp hội thoại</h2>
+        <ul className="lesson-phrases" lang="en"><li>Could you say that again?</li><li>Do you mean that …?</li>
+          <li>What does that word mean?</li><li>It’s the thing you use to …</li></ul>
+      </section>}
+      <section className="sentence-card"><h2>Buổi này</h2>
+        {total ? <p>Tỷ lệ thời gian nói ước tính: {Math.round(100 * learnerSeconds / total)}%</p> : <p>Thống kê sẽ hiện sau lượt nói đầu tiên.</p>}
+      </section>
+      {mode === "free" && <InteractionEvidence recordingIds={recordingIds} />}
+    </aside>} />
   );
 }

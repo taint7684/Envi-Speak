@@ -247,7 +247,7 @@ function AppShellContent({ children }: { children: ReactNode }) {
 
 function SheetMobile({ id, links, isActive }: { id: string; links: typeof mobileMoreLinks; isActive: (href: string) => boolean }) {
   return (
-    <div id={id} className="fixed inset-0 z-50 hidden flex-col bg-surface sm:flex">
+    <div id={id} className="mobile-more-panel fixed inset-0 z-50 hidden flex-col bg-surface">
       <div className="absolute right-4 top-4">
         <button type="button" className="icon-button" onClick={() => { document.getElementById(id)?.classList.add("hidden"); }} aria-label="Đóng">
           <X size={18} aria-hidden="true" />
@@ -261,6 +261,7 @@ function SheetMobile({ id, links, isActive }: { id: string; links: typeof mobile
             href={href}
             key={href}
             aria-current={isActive(href) ? "page" : undefined}
+            onClick={() => document.getElementById(id)?.classList.add("hidden")}
           >
             <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
             <span>{label}</span>

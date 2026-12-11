@@ -367,6 +367,7 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
   const [index, setIndex] = useState(0);
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
+  const [detailId, setDetailId] = useState<string>();
   const [limit, setLimit] = useState(30);
   const [newLimit, setNewLimit] = useState(DEFAULT_DAILY_NEW_PHRASES);
   const [attempt, setAttempt] = useState(0);
@@ -588,18 +589,26 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
           });
         }}
       />
-    ) : view === "list" ? <section className="sentence-card speaking-form">
+    ) : view === "list" ? <div className={mode === "ngsl" ? "vocabulary-browser" : undefined}>
+      <section className="sentence-card speaking-form">
       <label>Tìm từ hoặc câu <input type="search" value={search} onChange={(event) => { setSearch(event.target.value); setLimit(30); }} /></label>
       {visible.length === 0 && <p>Chưa có thẻ phù hợp.</p>}
       <ul className="deck-list">
         {visible.slice(0, limit).map((item) => {
           const { id, en, vi_hint, ipa } = item;
           const due = data.progress.cards.get(id)?.due;
-          return <li key={id}>
+          return <li key={id} data-selected={mode === "ngsl" && (detailId ?? visible[0]?.id) === id}>
             <div><strong lang="en">{en}</strong>{ipa && <small> {ipa}</small>}<p>{vi_hint}</p></div>
             <div>
               <small>{(levels.get(id) ?? 3) < 3 ? "Chưa biết" : due ? "Biết" : "Thẻ mới"}{due ? ` · ${nextReview(due)}` : ""}</small>
               <div className="sentence-actions">
+                {mode === "ngsl" && <button type="button" className="button button-outline"
+                  aria-pressed={(detailId ?? visible[0]?.id) === id} onClick={() => {
+                    setDetailId(id);
+                    if (window.matchMedia("(max-width: 1023px)").matches) {
+                      requestAnimationFrame(() => document.getElementById("vocabulary-detail")?.scrollIntoView({ block: "start" }));
+                    }
+                  }}>Xem chi tiết</button>}
                 <button className="button button-outline" type="button" onClick={() => {
                   setNotice("");
                   setData({ ...data, flip: undefined });
@@ -627,7 +636,26 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
         })}
       </ul>
       {visible.length > limit && <button type="button" className="button button-outline" onClick={() => setLimit(limit + 30)}>Xem thêm</button>}
-    </section> : !card ? <section className="sentence-card">
+    </section>
+      {mode === "ngsl" && visible.length > 0 && (() => {
+        const item = visible.slice(0, limit).find(({ id }) => id === detailId) ?? visible[0];
+        return <aside id="vocabulary-detail" className="sentence-card vocabulary-detail" data-expanded={Boolean(detailId)}>
+          <p className="lesson-kicker">Chi tiết từ</p>
+          <h2 lang="en">{item.en}</h2>
+          {item.ipa && <p>{item.ipa}{item.part_of_speech && ` · ${item.part_of_speech}`}</p>}
+          <p>{item.vi_hint}</p>
+          {item.example_en && <p lang="en">{item.example_en}</p>}
+          {item.example_vi && <p>{item.example_vi}</p>}
+          <button type="button" className="button button-outline" onClick={() => {
+            if (!window.speechSynthesis) return;
+            const utterance = new SpeechSynthesisUtterance(item.en);
+            utterance.lang = "en-US";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+          }}>Nghe phát âm</button>
+        </aside>;
+      })()}
+    </div> : !card ? <section className="sentence-card">
       <p>{filter === "unknown" ? "Bạn đã ôn hết thẻ chưa biết trong lượt này." : "Bạn đã luyện hết lượt này."}</p>
       {mode === "conversation" && filter === "today" && unseenPhraseCount > 0 ? (
         <button
@@ -652,8 +680,10 @@ export function StudyDeck({ mode }: { mode: DeckMode }) {
         </button>
       )}
     </section> : <>
-      <progress value={index + 1} max={queue.length} aria-label="Tiến độ lượt học" />
-      <p>Thẻ {index + 1} / {queue.length}</p>
+      <div className="lesson-progress deck-lesson-progress">
+        <strong>Thẻ {index + 1} / {queue.length}</strong>
+        <progress value={index + 1} max={queue.length} aria-label="Tiến độ lượt học" />
+      </div>
       {view === "quiz" ? <Quiz key={card.id} card={card} all={data.all}
         onRate={(rating) => saveRating(card, rating)} onNext={() => setIndex(index + 1)} /> :
         <ActiveCard key={card.id} card={card} initiallyBack={data.flip === card.id}

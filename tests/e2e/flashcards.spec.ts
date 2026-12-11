@@ -45,6 +45,7 @@ test("Flashcards cho xem nghĩa, lật đáp án và lưu lịch ôn FSRS", asyn
   await page.getByRole("button", { name: "Danh sách chưa biết", exact: true }).click();
   await expect(page.locator(".deck-list").getByText(first.en, { exact: true })).toBeVisible();
   await page.reload();
+  await page.getByRole("button", { name: "Danh sách chưa biết", exact: true }).click();
   await expect(page.locator(".deck-list").getByText(first.en, { exact: true })).toBeVisible();
 });
 
@@ -93,7 +94,7 @@ test("Từ vựng riêng, ôn thẻ chưa biết và trắc nghiệm cập nhậ
   await page.getByRole("button", { name: "Danh sách", exact: true }).click();
   await page.getByRole("button", { name: "Tất cả", exact: true }).click();
   await page.getByRole("searchbox").fill(vocabulary.at(-1).en);
-  await expect(page.getByText(vocabulary.at(-1).en, { exact: true })).toBeVisible();
+  await expect(page.locator(".deck-list").getByText(vocabulary.at(-1).en, { exact: true })).toBeVisible();
 });
 
 test("Kiểm tra mốc chọn ngẫu nhiên câu đã đánh dấu biết và chỉ hiện gợi ý tiếng Việt", async ({ page }) => {

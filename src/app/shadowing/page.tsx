@@ -144,11 +144,16 @@ export default function ShadowingPage() {
     <PracticeLayout
       title="Shadowing & Retell"
       subtitle="Nhại theo video hoặc bài audio mẫu, sau đó kể lại bằng lời của bạn."
-      currentStep={step + 1}
-      totalSteps={stages.length}
+      className="shadowing-workspace lesson-workspace"
+      progress={<div className="sentence-actions lesson-tabs" role="group" aria-label="Bước học">
+        {stages.map((stage, i) => (
+          <Button key={stage} type="button" variant={step === i ? "default" : "outline"} aria-pressed={step === i} aria-label={stage}
+            onClick={() => { if (i === 3) { audio.current?.pause(); video?.pauseVideo(); } setStep(i); }}>{i + 1}. {stage}</Button>
+        ))}
+      </div>}
       showBack={false}
       left={
-        <div>
+        <div className="lesson-panel">
           <div className="shadowing-label">Bài mẫu</div>
           <Select label="Bài audio" value={index} onChange={(event) => {
             setIndex(Number(event.target.value));
@@ -161,6 +166,7 @@ export default function ShadowingPage() {
               <CardTitle>Dùng video YouTube</CardTitle>
             </CardHeader>
             <CardContent>
+              {!videoId && <audio key={lesson.id} ref={audio} controls preload="metadata" src={`/shadowing/${lesson.id}.wav`} />}
                 <form onSubmit={(event) => { event.preventDefault(); void openVideo(); }}>
                   <input
                     type="text"
@@ -187,9 +193,7 @@ export default function ShadowingPage() {
                   {clipSaved && <p role="status">Đã lưu clip vào bộ sưu tập cục bộ.</p>}
                   <Button type="button" className="shadowing-save-clip" variant="outline" onClick={saveClipToDb} disabled={!videoId || clipSaved}>Lưu clip cục bộ</Button>
                 </div>
-              ) : (
-                <audio key={lesson.id} ref={audio} controls preload="metadata" src={`/shadowing/${lesson.id}.wav`} />
-              )}
+              ) : null}
             </CardContent>
           </Card>
           <div className="sentence-actions">
@@ -229,18 +233,13 @@ export default function ShadowingPage() {
         </div>
       }
       right={
-        <div>
-          <div className="sentence-actions" role="group" aria-label="Bước học">
-            {stages.map((stage, i) => (
-              <Button key={stage} type="button" variant="outline" aria-pressed={step === i} onClick={() => { if (i === 3) { audio.current?.pause(); video?.pauseVideo(); } setStep(i); }}>{stage}</Button>
-            ))}
-          </div>
+        <section className="sentence-card lesson-panel shadowing-practice">
           {step === 0 && (
             <details open><summary>Lời mẫu</summary><ol data-clarity-mask={videoId ? "true" : undefined} lang="en">{videoId ? transcript.split("\n").filter(Boolean) : lesson.lines.map((line, i) => <li key={i}>{line}</li>)}</ol></details>
           )}
           {step === 3 && (
             <div>
-              <div className="shadowing-label">Mức kê lại</div>
+              <div className="shadowing-label">Mức kể lại</div>
               <Select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
                 <option value={0}>Một cụm</option><option value={1}>Một ý</option><option value={2}>Cả đoạn</option>
               </Select>
@@ -253,7 +252,7 @@ export default function ShadowingPage() {
             retell[level],
           ][step]} onSave={save} silent={step !== 3} />
           {step === 3 && <details><summary>So với bài mẫu</summary><p data-clarity-mask={videoId ? "true" : undefined} lang="en">{videoId ? transcript : lesson.lines.join(" ")}</p></details>}
-        </div>
+        </section>
       }
       primaryAction={
         step === 3 ? <Button variant="default" onClick={() => { audio.current?.pause(); video?.pauseVideo(); }}>Kết thúc Retell</Button> : <Button variant="outline" onClick={() => { audio.current?.pause(); video?.pauseVideo(); setStep((s) => Math.min(s + 1, stages.length - 1)); }}>Tiếp theo</Button>

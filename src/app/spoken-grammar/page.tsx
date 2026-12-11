@@ -55,13 +55,14 @@ export default function SpokenGrammarPage() {
   const checking = tab === 3;
   const mixed = !checking && choice === count;
   const topics = checking || mixed ? Array.from({ length: count }, (_, i) => start + i) : [start + choice];
-  return <PracticeLayout title="Ngữ pháp nói" right={null} left={<div className="page-stack">
-    <div className="sentence-actions" role="group" aria-label="Nhóm ngữ pháp">
+  return <PracticeLayout title="Ngữ pháp nói" subtitle="Hiểu cấu trúc, làm từng câu, rồi nói thành tiếng."
+    className="grammar-lesson-workspace lesson-workspace"
+    headerExtra={<div className="sentence-actions lesson-tabs" role="group" aria-label="Nhóm ngữ pháp">
       {tabs.map(({ label, icon: Icon }, i) => <Button key={label} type="button" aria-pressed={tab === i}
         variant={tab === i ? "default" : "outline"} onClick={() => {
           if (i !== tab) { setTab(i); setChoice(0); setTheory(true); }
         }}><Icon size={18} aria-hidden="true" />{label}</Button>)}
-    </div>
+    </div>} left={<div className="lesson-panel">
     {!checking && <section className="sentence-card speaking-form">
       <label>Chọn bài ngữ pháp <select value={choice} onChange={(event) => { setChoice(Number(event.target.value)); setTheory(true); }}>
         {grammarTopics.slice(start, start + count).map(({ title }, i) => <option key={title} value={i}>{title}</option>)}
@@ -71,8 +72,10 @@ export default function SpokenGrammarPage() {
         <Button variant={theory ? "default" : "outline"} aria-pressed={theory} onClick={() => setTheory(true)}>Lý thuyết</Button>
         <Button variant={!theory ? "default" : "outline"} aria-pressed={!theory} onClick={() => setTheory(false)}>Bài tập · 15 câu</Button>
       </div>}
+      {!mixed && <div className="lesson-callout"><p className="lesson-kicker">Cấu trúc đang học</p><strong>{grammarTopics[topics[0]].title}</strong><p>{grammarTopics[topics[0]].rule}</p></div>}
     </section>}
     {checking && <p>Bài kiểm tra có 24 câu, phủ đủ 16 chủ điểm.</p>}
+  </div>} right={<div className="lesson-panel">
     {!checking && !mixed && theory ? <Theory key={topics[0]} id={topics[0]} /> :
       <SpeakingGrammarSession key={`${tab}:${choice}`} topics={topics} size={checking ? 24 : mixed ? 30 : 15} />}
   </div>} />;

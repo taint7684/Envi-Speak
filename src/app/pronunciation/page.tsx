@@ -43,8 +43,8 @@ export default function PronunciationPage() {
     });
   }
 
-  function listen() {
-    const utterance = new SpeechSynthesisUtterance(drill.cue.replace(" / ", " "));
+  function listen(text: string) {
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-US";
     utterance.rate = 0.86;
     window.speechSynthesis?.cancel();
@@ -55,31 +55,41 @@ export default function PronunciationPage() {
     <PracticeLayout
       title="Phát âm"
       subtitle="Luyện các cặp âm và trọng âm từ/câu. Mỗi bài là một việc chính."
+      className="pronunciation-workspace lesson-workspace"
       showBack={false}
+      progress={<div className="lesson-progress"><strong>Bài {index + 1}/{drills.length}</strong><progress value={index + 1} max={drills.length} aria-label="Tiến độ phát âm" /></div>}
+      headerExtra={<div className="lesson-header-picker">
+        <Select label="Đổi bài phát âm" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+          {drills.map(({ title }, i) => <option value={i} key={title}>{title}</option>)}
+        </Select>
+      </div>}
       left={
-        <div>
-          <p>Bài {index + 1}/{drills.length}</p>
-          <Select label="Bài luyện" value={index} onChange={(event) => setIndex(Number(event.target.value))}>
-            {drills.map(({ title }, i) => <option value={i} key={title}>{title}</option>)}
-          </Select>
+        <section className="sentence-card lesson-panel">
+          <p className="lesson-kicker">Bước 1 · Nghe và nhìn khẩu hình</p>
           <Card className="pronunciation-card">
             <CardHeader>
-              <CardTitle lang="en">{drill.pair}</CardTitle>
+              <CardTitle>Cặp từ luyện</CardTitle>
+              <div className="pronunciation-pair">
+                {drill.pair.split(" · ").map((word) => <div className="pronunciation-word" key={word}>
+                  <strong lang="en">{word}</strong>
+                  <Button variant="outline" onClick={() => listen(word)}>Nghe <span lang="en">{word}</span></Button>
+                </div>)}
+              </div>
               <CardDescription>{drill.tip}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button variant="outline" onClick={listen}>Nghe mẫu</Button>
+              <Button variant="outline" onClick={() => listen(drill.cue.replace(" / ", " "))}>Nghe mẫu</Button>
             </CardContent>
           </Card>
-        </div>
+        </section>
       }
       right={
-        <div>
-          <PracticeRecorder key={index} cue={drill.cue} onSave={save} silent />
-        </div>
-      }
-      primaryAction={
-        <Button variant="default" onClick={() => setIndex((i) => (i + 1) % drills.length)}>Bài kế tiếp</Button>
+        <section className="sentence-card lesson-panel">
+          <p className="lesson-kicker">Bước 2 · Nói thành câu</p>
+          <div className="pronunciation-cue" lang="en">{drill.cue.split(" / ").map((sentence) => <p key={sentence}>{sentence}</p>)}</div>
+          <PracticeRecorder key={index} cue={drill.cue} onSave={save} silent hideCue />
+          <div className="lesson-panel-end"><Button variant="default" onClick={() => setIndex((i) => (i + 1) % drills.length)}>Bài kế tiếp →</Button></div>
+        </section>
       }
     />
   );

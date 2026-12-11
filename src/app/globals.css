@@ -4410,6 +4410,80 @@ p {
 .speaking-chunk, .speaking-feedback-placeholder { background: var(--surface-soft); padding: 8px 12px; border-radius: 8px; }
 .speaking-chunk { display: inline-block; }
 .speaking-feedback-placeholder { margin: 0; color: var(--ink-soft); }
+
+.lesson-workspace .practice-layout-header { gap: 16px; margin-block-end: 12px; }
+.lesson-workspace .lesson-panel { display: grid; gap: 14px; min-width: 0; }
+.lesson-panel .sentence-card { min-width: 0; }
+.lesson-kicker { margin: 0; font-size: 13px; font-weight: 650; color: var(--ink-soft); }
+.lesson-tabs { padding-block-end: 12px; }
+.lesson-progress { display: flex; align-items: center; gap: 12px; margin-block-end: 16px; }
+.lesson-progress progress { flex: 1; min-width: 0; accent-color: var(--teal); }
+.deck-lesson-progress { width: min(100%, 720px); margin: 0 auto; }
+.shadowing-youtube-card audio { display: block; width: 100%; margin-block-end: 12px; }
+.shadowing-youtube-card form { display: flex; flex-wrap: wrap; gap: 8px; }
+.lesson-header-picker { width: min(100%, 320px); }
+.lesson-panel-end { display: flex; justify-content: flex-end; }
+.pronunciation-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 12px; }
+.pronunciation-word { display: grid; justify-items: center; gap: 8px; min-width: 0; padding: 12px 6px; border: 1px solid var(--line); border-radius: 10px; }
+.pronunciation-word strong { font-size: clamp(1.25rem, 3vw, 2rem); overflow-wrap: anywhere; }
+.pronunciation-word .button { white-space: normal; }
+.pronunciation-cue p { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 650; margin: 0 0 6px; }
+.lesson-callout, .conversation-bubble { border-radius: 10px; padding: 14px; background: var(--surface-soft); }
+.conversation-panel { padding: 0; overflow: hidden; }
+.conversation-toolbar, .conversation-composer { display: grid; gap: 12px; padding: 16px; }
+.conversation-toolbar { border-bottom: 1px solid var(--line); }
+.conversation-composer { border-top: 1px solid var(--line); }
+.conversation-thread { display: grid; justify-items: start; gap: 14px; min-height: 245px; padding: 20px; }
+.conversation-bubble { max-width: min(100%, 55ch); align-self: start; overflow-wrap: anywhere; }
+.conversation-bubble p { margin-top: 0; }
+.conversation-bubble-user { justify-self: end; background: var(--teal-light); }
+.lesson-phrases { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.lesson-phrases li { padding: 6px 10px; border-radius: 999px; background: var(--surface-soft); }
+.shadowing-workspace audio, .shadowing-workspace iframe { max-width: 100%; }
+.shadowing-practice ol { display: grid; gap: 8px; padding-inline-start: 26px; }
+.reflex-workspace .deck-workspace { max-width: 980px; }
+.reflex-workspace .flashcard { width: 100%; max-width: 720px; margin-inline: auto; }
+.vocabulary-workspace .deck-workspace { max-width: none; padding-inline: 0; }
+.vocabulary-browser { display: grid; gap: 16px; min-width: 0; }
+.vocabulary-detail { align-self: start; scroll-margin-top: 72px; }
+.vocabulary-detail h2 { margin-block: 8px; }
+.vocabulary-browser .deck-list li[data-selected="true"] { background: var(--surface-soft); }
+.vocabulary-browser .deck-list li { padding-inline: 10px; }
+.mobile-more-panel:not(.hidden) { display: flex; overflow-y: auto; }
+@media (min-width: 1024px) {
+  .grammar-lesson-workspace .practice-layout-body[data-columns="two"] { grid-template-columns: minmax(245px, 3fr) minmax(0, 7fr); }
+  .conversation-workspace .practice-layout-body[data-columns="two"] { grid-template-columns: minmax(0, 3fr) minmax(240px, 1fr); }
+  .vocabulary-browser { grid-template-columns: minmax(0, 3fr) minmax(230px, 1fr); align-items: start; }
+  .vocabulary-detail { position: sticky; top: 72px; }
+}
+@media (max-width: 1023px) {
+  .lesson-workspace .practice-layout-header { flex-wrap: wrap; }
+  .lesson-workspace .practice-layout-header > * { min-width: 0; }
+  .lesson-workspace .practice-layout-right { position: static; }
+  .lesson-workspace .page-stack { padding-inline: 0; }
+  .lesson-workspace .practice-layout-footer { bottom: calc(65px + env(safe-area-inset-bottom)); }
+  .vocabulary-detail { grid-row: 1; }
+  .vocabulary-detail[data-expanded="false"] { display: none; }
+}
+@media (max-width: 540px) {
+  .lesson-workspace .sentence-card { padding: 14px; }
+  .lesson-workspace .conversation-panel { padding: 0; }
+  .conversation-thread { min-height: 150px; padding: 14px; }
+  .lesson-workspace .deck-views, .lesson-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lesson-workspace .deck-views button, .lesson-tabs button { min-width: 0; min-height: 44px; white-space: normal; }
+  .lesson-workspace .deck-list li { display: grid; gap: 8px; }
+  .lesson-workspace .flashcard h2 { font-size: clamp(1.35rem, 6vw, 1.75rem); overflow-wrap: anywhere; }
+  .lesson-workspace .flashcard-ratings > * { min-width: 0; white-space: normal; }
+  .lesson-workspace .mistake-table { table-layout: fixed; width: 100%; overflow-wrap: anywhere; }
+  .mobile-nav-link { text-align: center; font-size: 12px; }
+  .reflex-workspace .deck-controls .sentence-actions {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-block-end: 4px;
+  }
+  .reflex-workspace .deck-controls .sentence-actions .button { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+  .reflex-workspace .flashcard .button { min-height: 44px; }
+  .reflex-workspace .deck-controls { display: block; }
+  .reflex-workspace .flashcard { min-height: 0; }
+}
 @media (min-width: 1024px) {
   .speaking-header-controls details[open] > :not(summary) { position: absolute; inset-inline-end: 0; top: 100%; width: min(380px, 38vw); }
   .ai-speaking-workspace .practice-layout-body[data-columns="two"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
